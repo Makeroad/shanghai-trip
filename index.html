@@ -107,6 +107,14 @@ h1{font-size:22px;margin:16px 0 8px}
 .hroom{font-size:15px;color:var(--sub)}
 .haddr{font-size:30px;font-weight:900;line-height:1.3;margin:12px 0 14px;word-break:break-all;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .showbtn{width:100%;min-height:56px;margin-top:10px;border-radius:12px;border:0;background:#000;color:#fff;font-size:18px;font-weight:800}
+.hsub{font-size:16px;font-weight:800;margin:16px 0 6px}
+.hsub small{font-size:12px;font-weight:600;color:var(--sub);margin-left:4px}
+.hlist{margin:0;padding-left:22px;font-size:16px}
+.hlist li{margin-bottom:4px}
+.priv{background:#FAFAFA}
+.plabel{display:block;font-size:14px;font-weight:700;color:var(--sub);margin:8px 0 4px}
+.pinput{width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:0 12px;font-size:18px;font-family:inherit;color:var(--text);background:#fff;-webkit-appearance:none}
+.pinput:focus{outline:none;border-color:var(--accent)}
 .hwarn{margin-top:12px;color:var(--warn);font-weight:700;font-size:15px}
 .sec{font-size:18px;font-weight:800;margin:22px 0 10px}
 .flight .fl{font-size:14px;font-weight:800;color:var(--accent)}
@@ -235,12 +243,25 @@ const PAYMENT = {
 const HOTEL = {
   name: 'The Bund River View Prelude Apartment',
   room: '복합단지 내 레지던스 · 호실 번호는 아래 메모에 적어 두세요',
-  amap: '上海市虹口区武昌路258号 恒升半岛国际中心大厦',
-  apple: '恒升半岛国际中心大厦',
-  apple_alt: '武昌路258号',
-  google: 'Hengsheng Peninsula International Center',
-  google_alt: '258 Wuchang Rd, Hongkou District, Shanghai',
-  warning: '같은 단지 호텔동은 吴淞路205号 (Hengsheng Peninsula International Hotel). 택시 하차는 무창루 258호 우선!'
+  amap: '上海市虹口区吴淞路205号 恒升半岛国际中心',
+  apple: '吴淞路205号 恒升半岛国际中心',
+  google: '205 Wusong Rd, Hongkou District, Shanghai',
+  google_alt: 'Hengsheng Peninsula International Hotel',
+  room: '복합단지 내 레지던스 · 12층 24시간 프론트',
+  warning: '武昌路258号는 지하 주차장 입구! 택시 하차는 吴淞路205号. 1층 桔子酒店 프론트로 가지 말 것.',
+  // 入室手順（部屋番号は公開ファイルに含めない）
+  entry: [
+    '위쪽 금색 「205」 문패가 있는 유리 정문으로 들어가 직진',
+    '왼쪽 초록색 「丰巢」 택배함을 지나서',
+    '가운데 엘리베이터로 12층 (카드키 불필요)',
+    '12층 24시간 프론트 (호실 번호는 아래 🔒 비공개 정보)'
+  ],
+  terms: [
+    '여권 실물로 숙박 등록',
+    '보증금 없음',
+    '오전 도착·퇴실 후 무료 짐 보관',
+    '1/1 이른 퇴실: 집사에게 메시지로 알리고 바로 출발'
+  ]
 };
 
 // 'HOTEL' はホテル情報を参照する目印
@@ -264,7 +285,7 @@ const DAYS = [
       { name: '월도프 아스토리아', amap: '上海外滩华尔道夫酒店', apple: '上海外滩华尔道夫酒店', google: 'Waldorf Astoria Shanghai on the Bund' },
       { name: '외탄', amap: '外滩', apple: '外滩', google: 'The Bund' },
       { name: '난징동루', amap: '南京东路步行街', apple: '南京东路步行街', google: 'Nanjing Road Pedestrian Street' } ] },
-    { time: '20:30 ~', title: '숙소 복귀', memo: '디디로 무창루 258호 하차', places: ['HOTEL'] }
+    { time: '20:30 ~', title: '숙소 복귀', memo: '디디로 우쑹루 205호(吴淞路205号) 하차 — 무창루 258호는 지하주차장 입구', places: ['HOTEL'] }
   ]},
   { day: 2, date: '2026-12-29', label: '12/29(화)', title: '임시정부 · 프랑스 조계지 · 정안사', items: [
     { time: '09:40 ~ 10:30', title: '대한민국 임시정부 유적지', memo: '★여권 실물 필수 지참', places: [
@@ -334,7 +355,7 @@ const PHRASES = {
     { zh: '请问车内可以不要抽烟吗？谢谢您。', ko: '실례지만 차 안에서 담배를 피우지 않아 주실 수 있을까요? 감사합니다.' },
     { zh: '请问后备箱放得下三个大行李箱吗？', ko: '트렁크에 큰 캐리어 3개가 들어갈까요?' },
     { zh: '麻烦您送到虹桥机场一号航站楼（T1）国际出发，谢谢您。', ko: '홍차오 공항 제1터미널(T1) 국제선 출발층으로 부탁드립니다. 감사합니다.' },
-    { zh: '请问往「武昌路258号恒升半岛国际中心大厦」怎么走？谢谢您。', ko: "실례지만 '무창루 258호 헝성 반도 국제센터 빌딩'으로 가려면 어느 쪽으로 가야 하나요? 감사합니다." }
+    { zh: '请问往「吴淞路205号恒升半岛国际中心」怎么走？谢谢您。', ko: "실례지만 '우쑹루 205호 헝성 반도 국제센터'로 가려면 어느 쪽으로 가야 하나요? 감사합니다." }
   ],
   food: [
     { zh: '我们有三位，请问方便安排安静一点、舒适的座位吗？谢谢您。', ko: '3명입니다. 실례지만 조금 조용하고 편한 자리로 안내해 주실 수 있을까요? 감사합니다.' },
@@ -428,7 +449,7 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':
 
 // 'HOTEL' 参照を実際の場所オブジェクトに解決する
 function resolvePlace(p) {
-  if (p === 'HOTEL') return { name: '숙소 (무창루 258호)', amap: HOTEL.amap, apple: HOTEL.apple, google: HOTEL.google };
+  if (p === 'HOTEL') return { name: '숙소 (우쑹루 205호)', amap: HOTEL.amap, apple: HOTEL.apple, google: HOTEL.google };
   return p;
 }
 
@@ -653,13 +674,20 @@ function renderInfo() {
   h += '<div class="hlabel">🏨 택시 기사님께 보여줄 주소</div>';
   h += '<div class="haddr" data-long="1" data-zh="' + esc(HOTEL.amap) + '" data-ko="숙소 주소">' + esc(HOTEL.amap) + '</div>';
   h += copyButtons(HOTEL);
-  h += '<div class="altrow">' +
-       '<button class="cbtn apple" data-act="copy" data-v="' + esc(HOTEL.apple_alt) + '">애플맵(도로명)</button>' +
-       '<button class="cbtn google" data-act="copy" data-v="' + esc(HOTEL.google_alt) + '">구글맵(도로명)</button></div>';
+  h += '<div class="altrow" style="grid-template-columns:1fr">' +
+       '<button class="cbtn google" data-act="copy" data-v="' + esc(HOTEL.google_alt) + '">구글맵 참고 핀 (호텔명)</button></div>';
   h += '<button class="showbtn" data-act="show" data-zh="' + esc(HOTEL.amap) + '" data-ko="숙소: ' + esc(HOTEL.name) + '">🚕 기사님께 보여주기</button>';
   h += '<div class="hwarn">⚠️ ' + esc(HOTEL.warning) + '</div>';
   h += '<div style="margin-top:12px"><div class="hname">' + esc(HOTEL.name) + '</div><div class="hroom">' + esc(HOTEL.room) + '</div></div>';
+  h += '<div class="hsub">🚪 입실 방법</div><ol class="hlist">' + HOTEL.entry.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol>';
+  h += '<div class="hsub">📋 조건</div><ul class="hlist">' + HOTEL.terms.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>';
   h += '</div>';
+
+  // 🔒 非公開情報：端末の localStorage のみに保存（公開リポジトリには含めない）
+  h += '<div class="card priv"><div class="hsub" style="margin-top:0">🔒 비공개 정보 <small>이 휴대폰에만 저장</small></div>' +
+       '<label class="plabel">프론트 호실</label><input class="pinput" id="pvRoom" placeholder="예: 12층 ○○○○호" autocomplete="off">' +
+       '<label class="plabel">집사 연락처 (WeChat / WhatsApp)</label><input class="pinput" id="pvTel" type="tel" placeholder="+86 …" autocomplete="off">' +
+       '<button class="cbtn apple" style="width:100%;margin-top:10px" data-act="copytel">연락처 복사</button></div>';
 
   h += '<div class="sec">✈️ 항공편</div>';
   FLIGHTS.forEach((f) => {
@@ -680,6 +708,12 @@ function renderInfo() {
   h += '<div class="card"><div>기간: ' + esc(TRIP.period) + '</div><div>인원: ' + esc(TRIP.people) + '</div><div>스타일: ' + esc(TRIP.style) + '</div></div>';
 
   $('#infoBody').innerHTML = h;
+
+  [['#pvRoom', 'pv:room'], ['#pvTel', 'pv:tel']].forEach(([sel, key]) => {
+    const el = $(sel);
+    el.value = store.get(key, '');
+    el.addEventListener('input', () => store.set(key, el.value));
+  });
 
   const memo = $('#memo');
   memo.value = store.get('memo', '');
@@ -844,6 +878,11 @@ document.addEventListener('click', (e) => {
       if (i >= 0) fav.splice(i, 1); else fav.push(t.dataset.id);
       store.set('fav2', fav.slice());
       renderPhrases();
+      break;
+    }
+    case 'copytel': {
+      const tel = String(store.get('pv:tel', '')).trim();
+      if (tel) copyText(tel); else toast('먼저 연락처를 입력하세요');
       break;
     }
     case 'show':
