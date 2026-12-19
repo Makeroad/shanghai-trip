@@ -78,6 +78,10 @@ h1{font-size:22px;margin:16px 0 8px}
 .preview b{color:var(--text);font-size:15px}
 .preview .hint{display:block;font-size:12px;color:#888;margin-top:2px}
 
+.ncat{font-size:20px;font-weight:800;margin:16px 0 8px}
+.nmemo{font-size:15px;margin:0 0 6px}
+.nwarn{font-size:15px;color:var(--warn);font-weight:700;margin:0 0 6px}
+.area{display:inline-block;font-size:13px;font-weight:800;color:var(--accent);background:#E8EFFF;border-radius:6px;padding:1px 8px;margin-bottom:4px}
 .excluded{background:#F2F2F2;border-color:#E0E0E0;text-align:center;padding:32px 16px}
 .excluded .big{font-size:22px;font-weight:800;margin-bottom:6px}
 
@@ -91,6 +95,7 @@ h1{font-size:22px;margin:16px 0 8px}
 .pzh{font-size:22px;font-weight:800;line-height:1.35;word-break:break-all}
 .pko{font-size:15px;color:var(--sub);margin-top:3px}
 .tag{display:inline-block;font-size:12px;font-weight:700;color:#666;background:#EEE;border-radius:6px;padding:1px 7px;margin-top:5px}
+.pnote{font-size:14px;color:#777;margin-top:3px}
 .star{flex:0 0 52px;border:0;background:transparent;font-size:26px;color:#C8C8C8;padding:0}
 .star[aria-pressed="true"]{color:#F5B400}
 .empty{text-align:center;color:var(--sub);padding:40px 0}
@@ -122,7 +127,7 @@ textarea.memo-free:focus{outline:none;border-color:var(--accent)}
 
 /* ===== 下部タブバー ===== */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabbar button{flex:1;min-height:var(--tabh);border:0;background:transparent;font-size:14px;font-weight:800;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tabbar button{flex:1;min-width:0;min-height:var(--tabh);border:0;background:transparent;font-size:13px;font-weight:800;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .tabbar button .ic{font-size:24px;line-height:1}
 .tabbar button.on{color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
 
@@ -136,6 +141,9 @@ textarea.memo-free:focus{outline:none;border-color:var(--accent)}
 .mstage{position:relative;flex:1;overflow:hidden}
 .minner{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;transform:translate(-50%,-50%)}
 .minner.rot{transform:translate(-50%,-50%) rotate(90deg)}
+.mopen{flex:0 0 auto;width:100%;text-align:center;padding-bottom:14px;margin-bottom:16px;border-bottom:2px solid #333}
+.mopen-zh{font-weight:900;color:#FFE14D;white-space:nowrap;line-height:1.2;font-size:32px}
+.mopen-ko{font-size:14px;color:#888;margin-top:4px}
 .mzh{font-weight:900;line-height:1.25;text-align:center;word-break:break-all;overflow-wrap:anywhere;font-size:40px}
 .mko{flex:0 0 auto;margin-top:16px;color:#AAA;font-size:16px;text-align:center}
 .mbar{display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
@@ -162,6 +170,12 @@ textarea.memo-free:focus{outline:none;border-color:var(--accent)}
     <ul class="plist" id="plist"></ul>
   </section>
 
+  <!-- 🛍 周辺タブ -->
+  <section id="view-near" class="view" hidden>
+    <div class="sticky" id="nearSticky"><div class="chips" id="nearChips"></div></div>
+    <div id="nearBody"></div>
+  </section>
+
   <!-- 🏨 宿泊・メモタブ -->
   <section id="view-info" class="view" hidden>
     <div id="infoBody"></div>
@@ -171,6 +185,7 @@ textarea.memo-free:focus{outline:none;border-color:var(--accent)}
 <nav class="tabbar" id="tabbar">
   <button data-tab="plan"><span class="ic">📅</span>일정</button>
   <button data-tab="talk"><span class="ic">💬</span>회화</button>
+  <button data-tab="near"><span class="ic">🛍</span>주변</button>
   <button data-tab="info"><span class="ic">🏨</span>숙소·메모</button>
 </nav>
 
@@ -180,6 +195,7 @@ textarea.memo-free:focus{outline:none;border-color:var(--accent)}
   <div class="mtap">화면 아무 곳이나 탭하면 닫힘</div>
   <div class="mstage" id="mstage">
     <div class="minner" id="minner">
+      <div class="mopen" id="mopen"><div class="mopen-zh" id="mopenZh"></div><div class="mopen-ko" id="mopenKo"></div></div>
       <div class="mzh" id="mzh"></div>
       <div class="mko" id="mko"></div>
     </div>
@@ -302,48 +318,81 @@ const CATS = [
   { id: 'taxi', label: '택시·이동' },
   { id: 'food', label: '식당·주문' },
   { id: 'pay',  label: '결제·카페' },
-  { id: 'etc',  label: '관광·마트·비상' },
+  { id: 'etc',  label: '관광·마트·화장실' },
+  { id: 'more', label: '찻집·핸드크림·우천' },
   { id: 'fav',  label: '⭐즐겨찾기' }
 ];
 
+// モーダル最上部に常に表示する固定オープニング文
+const OPENING = { zh: '您好，我不会说中文。', ko: '안녕하세요, 저는 중국어를 못 합니다.' };
+
+// 丁寧語版（個人的な理由は削除済み）。note は補足（小さく灰色で表示）
 const PHRASES = {
   taxi: [
-    { zh: '请送到这个地址，谢谢。', ko: '이 주소로 가 주세요, 감사합니다.' },
-    { zh: '请在这里停车，谢谢。', ko: '여기에서 세워 주세요, 감사합니다.' },
-    { zh: '车内可以不抽烟吗？父母闻不了烟味。', ko: '차 안에서 담배 안 피우실 수 있나요? 부모님이 담배 냄새를 못 맡으셔서요.' },
-    { zh: '请问后备箱能放下三个大行李箱吗？', ko: '트렁크에 큰 캐리어 3개가 들어갈까요?' },
-    { zh: '我要去虹桥机场T1（一号航站楼），国际出发。', ko: '홍차오 공항 1터미널(T1) 국제선 출발층으로 가 주세요.' },
-    { zh: '请问到「武昌路258号恒升半岛国际中心大厦」怎么走？', ko: "'무창루 258호 헝성 반도 국제센터 빌딩'으로 가려면 어디로 가야 하나요?" }
+    { zh: '麻烦您送到这个地址，谢谢您。', ko: '이 주소로 모셔다 주시면 감사하겠습니다.' },
+    { zh: '麻烦您在这里停一下，谢谢您。', ko: '여기에서 잠시 세워 주시겠어요? 감사합니다.' },
+    { zh: '请问车内可以不要抽烟吗？谢谢您。', ko: '실례지만 차 안에서 담배를 피우지 않아 주실 수 있을까요? 감사합니다.' },
+    { zh: '请问后备箱放得下三个大行李箱吗？', ko: '트렁크에 큰 캐리어 3개가 들어갈까요?' },
+    { zh: '麻烦您送到虹桥机场一号航站楼（T1）国际出发，谢谢您。', ko: '홍차오 공항 제1터미널(T1) 국제선 출발층으로 부탁드립니다. 감사합니다.' },
+    { zh: '请问往「武昌路258号恒升半岛国际中心大厦」怎么走？谢谢您。', ko: "실례지만 '무창루 258호 헝성 반도 국제센터 빌딩'으로 가려면 어느 쪽으로 가야 하나요? 감사합니다." }
   ],
   food: [
-    { zh: '我们有三位，能安排安静一点、方便坐的座位吗？', ko: '3명인데, 조용하고 앉기 편한 자리로 주실 수 있나요?' },
-    { zh: '请问有图片菜单或可以扫码点餐吗？', ko: '사진 메뉴판이 있거나 QR로 주문할 수 있나요?' },
-    { zh: '请不要放香菜，谢谢。', ko: '고수는 빼 주세요, 감사합니다.' },
-    { zh: '麻烦做清淡一点，少油少盐，不要辣。', ko: '덜 기름지고 덜 짜게, 안 맵게 만들어 주세요.' },
-    { zh: '请问有温水或热水吗？', ko: '미지근한 물이나 따뜻한 물 있나요?' },
-    { zh: '麻烦帮我们打包一下，谢谢。', ko: '남은 음식 포장 부탁드립니다.' },
-    { zh: '你好，买单！', ko: '여기 계산해 주세요!' },
-    { zh: '今天晚上的饭，父母同行，希望能安排靠近江景的窗边座位。', ko: '오늘 저녁 부모님과 함께인데, 강변 뷰 창가 자리로 부탁드립니다.', tag: '호공관' },
-    { zh: '请问四季民福的取号现在还有吗？我们三位。', ko: '지금 번호표(웨이팅) 아직 받을 수 있나요? 3명입니다.', tag: '사계민복' }
+    { zh: '我们有三位，请问方便安排安静一点、舒适的座位吗？谢谢您。', ko: '3명입니다. 실례지만 조금 조용하고 편한 자리로 안내해 주실 수 있을까요? 감사합니다.' },
+    { zh: '请问有图片菜单吗？或者可以扫码点餐吗？', ko: '실례지만 사진 메뉴판이 있거나 QR로 주문할 수 있을까요?' },
+    { zh: '麻烦您不要放香菜，谢谢您。', ko: '고수는 빼 주시면 감사하겠습니다.' },
+    { zh: '麻烦您做得清淡一点，少油少盐，不要辣，谢谢您。', ko: '덜 기름지고 덜 짜게, 안 맵게 조리해 주시면 감사하겠습니다.' },
+    { zh: '请问有温水或热水吗？谢谢您。', ko: '실례지만 미지근한 물이나 따뜻한 물이 있을까요? 감사합니다.' },
+    { zh: '麻烦您帮我们打包一下，谢谢您。', ko: '남은 음식 포장 부탁드립니다. 감사합니다.' },
+    { zh: '您好，麻烦您帮我们买单，谢谢。', ko: '계산 부탁드립니다. 감사합니다.' },
+    { zh: '我们有三位，请问方便安排靠窗能看到江景的座位吗？非常感谢。', ko: '3명입니다. 강변이 보이는 창가 자리로 배정해 주시면 대단히 감사하겠습니다.', tag: '호공관' },
+    { zh: '请问四季民福现在还可以取号吗？我们三位，谢谢您。', ko: '실례지만 지금 사계민복 대기 번호표 받을 수 있을까요? 3명입니다. 감사합니다.', tag: '사계민복' }
   ],
   pay: [
-    { zh: '请问可以用支付宝扫码支付吗？', ko: '알리페이 QR 스캔으로 결제할 수 있나요?' },
-    { zh: '我要扫码付，请扫我的付款码。', ko: '제 결제 바코드를 스캔해 주세요.', tag: '카카오페이 200위안 초과' },
-    { zh: '因为超过200元，我可以分开两单付吗？', ko: '200위안이 넘어서 두 번에 나눠 계산할 수 있을까요?' },
-    { zh: '我自己带了杯子，麻烦做热美式。', ko: '텀블러 가져왔어요. 따뜻한 아메리카노로 주세요.', tag: '매너커피' },
-    { zh: '少冰 / 去冰 / 热的', ko: '얼음 적게 / 얼음 빼고 / 뜨겁게' },
-    { zh: '请给我一个塑料袋 / 纸袋。', ko: '비닐봉투 / 종이봉투 하나 주세요.' }
+    { zh: '请问可以用支付宝扫码支付吗？', ko: '알리페이 QR 스캔으로 결제할 수 있을까요?' },
+    { zh: '麻烦您扫一下我的付款码，谢谢您。', ko: '제 결제 바코드를 스캔해 주시겠어요? 감사합니다.', tag: '카카오페이 등 바코드 제시' },
+    { zh: '请问可以分开两单付款吗？谢谢您。', ko: '실례지만 두 번에 나눠 결제할 수 있을까요? 감사합니다.', tag: '200위안 초과 분할 결제' },
+    { zh: '我自带了杯子，麻烦您做一杯热美式，谢谢您。', ko: '텀블러를 가져왔습니다. 따뜻한 아메리카노 한 잔 부탁드립니다. 감사합니다.', note: '필요 시 去冰 얼음 빼고 / 少冰 얼음 적게' },
+    { zh: '麻烦您给我一个袋子，谢谢您。', ko: '봉투 하나 주실 수 있을까요? 감사합니다.', note: '비닐 塑料袋 / 종이 纸袋' }
   ],
   etc: [
-    { zh: '请问洗手间在哪里？有没有坐便器（马桶）？', ko: '화장실이 어디인가요? 양변기가 있나요?' },
-    { zh: '请问哪里有电梯？父母腿脚不太方便。', ko: '엘리베이터가 어디 있나요? 부모님 다리가 조금 불편하셔서요.' },
-    { zh: '请问今天这里营业到几点？', ko: '오늘 여기 몇 시까지 영업하나요?' },
-    { zh: '请问可以把这个寄存在这里一会儿吗？', ko: '이것 좀 잠시 여기 맡길 수 있을까요?' },
-    { zh: '不好意思，我们是外国游客，不会说中文，可以打字用翻译软件吗？', ko: '외국인 관광객이라 중국어를 못 합니다. 번역 앱으로 써서 보여드려도 될까요?' },
-    { zh: '请问大润发超市的出口和打车点在哪里？', ko: '따룬파 마트 출구와 택시 타는 곳이 어디인가요?' },
-    { zh: '这是我的护照，请问可以参观大韩民国临时政府旧址吗？', ko: '여권 여기 있습니다. 임시정부 유적지 관람 가능할까요?', tag: '임시정부' }
+    { zh: '请问洗手间在哪里？里面有坐便器吗？谢谢您。', ko: '실례지만 화장실이 어디에 있나요? 양변기가 있을까요? 감사합니다.' },
+    { zh: '请问电梯在哪里？谢谢您。', ko: '실례지만 엘리베이터가 어디에 있나요? 감사합니다.' },
+    { zh: '请问今天营业到几点？谢谢您。', ko: '실례지만 오늘 몇 시까지 영업하나요? 감사합니다.' },
+    { zh: '请问可以把这个寄存在这里一会儿吗？谢谢您。', ko: '실례지만 이것을 잠시 맡겨둘 수 있을까요? 감사합니다.' },
+    { zh: '我想用翻译软件给您看文字，可以吗？谢谢您。', ko: '번역기 앱으로 글자를 보여드려도 될까요? 감사합니다.' },
+    { zh: '请问大润发超市的出口和打车点在哪里？谢谢您。', ko: '실례지만 따룬파 마트 출구와 택시 타는 곳이 어디인가요? 감사합니다.' },
+    { zh: '这是我的护照，请问可以参观大韩民国临时政府旧址吗？谢谢您。', ko: '여권 여기 있습니다. 대한민국 임시정부 유적지 관람이 가능할까요? 감사합니다.', tag: '임시정부' }
+  ],
+  more: [
+    { zh: '请问这附近有没有暖和、安静的地方可以坐下喝热茶？谢谢您。', ko: '실례지만 이 근처에 따뜻하고 조용하게 앉아서 차를 마실 만한 곳이 있을까요? 감사합니다.' },
+    { zh: '请问有不苦、口感温和一点的茶吗？比如茉莉花茶或乌龙茶。谢谢您。', ko: '실례지만 쓰지 않고 부드러운 차가 있을까요? 재스민차나 우롱차 같은 종류로요. 감사합니다.' },
+    { zh: '麻烦您帮我们续点热水，谢谢您。', ko: '따뜻한 물 조금 더 보충해 주실 수 있을까요? 감사합니다.' },
+    { zh: '请问生日护手霜「X月X日」的款式在哪里？可以试闻一下吗？谢谢您。', ko: "실례지만 'X월 X일' 생일 핸드크림은 어디에 있나요? 향을 먼저 맡아볼 수 있을까요? 감사합니다.", tag: '칭즈' },
+    { zh: '请问可以免费刻字或包装成礼盒吗？谢谢您。', ko: '실례지만 무료 각인이나 선물 포장이 가능할까요? 감사합니다.', tag: '칭즈' },
+    { zh: '我要作为礼物带走，麻烦您帮我单独装袋，谢谢您。', ko: '선물로 가져갈 예정입니다. 봉투에 따로 담아주시면 감사하겠습니다.' },
+    { zh: '请问这个保质期多久？可以带上飞机吗？谢谢您。', ko: '실례지만 이 제품 유통기한이 얼마나 되나요? 기내 반입이 가능할까요? 감사합니다.' },
+    { zh: '外面下雨了，请问最近的商场入口或打车点在哪里？谢谢您。', ko: '밖에 비가 오네요. 실례지만 가장 가까운 쇼핑몰 입구나 택시 타는 곳이 어디인가요? 감사합니다.' }
   ]
 };
+
+// 周辺スポット（カテゴリ別）。addr があれば住所コピーボタンも出す
+const NEARBY = [
+  {
+    id: 'handcream', label: '핸드크림', title: '🧴 칭즈 핸드크림 (青稚护手霜 / Qingzhi)',
+    memo: '365일 생일별 날짜·탄생화 핸드크림 (45g 약 55위안, 미니 10위안, 대용량 약 100위안). 동선상 가장 가까운 1곳만 방문.',
+    warns: [
+      '※유사 매장 주의 — QINGZHI / 青稚 정품 간판 확인!',
+      '※구글맵의 외곽(嘉定区)·오피스(张杨路) 핀은 동선과 무관하니 사용 금지. 푸둥 上海东方明珠一店은 폐업 표시됨.'
+    ],
+    shops: [
+      { name: '青稚护手霜 (南京东路66号)', area: '1일차 난징동루·외탄', memo: '난징동루역 7번 출구 도보 약 7분', amap: '青稚护手霜(上海南京东路店)', addr: '上海市黄浦区南京东路66号', apple: '青稚护手霜 南京东路66号', google: '66 Nanjing Rd E, Huangpu' },
+      { name: '青稚护手霜 (南京东路558号)', area: '1일차 난징동루', memo: '보행자거리 내 안내 주소', amap: '青稚护手霜', addr: '上海市黄浦区南京东路558号', apple: '南京东路558号', google: '558 Nanjing Rd E, Huangpu' },
+      { name: '青稚护手霜 (上海豫园店)', area: '1일차 예원', memo: '현장 지도 검색으로 가까운 정품 매장 방문', amap: '青稚护手霜 豫园', apple: '青稚护手霜 豫园', google: 'Yuyuan Old Street' },
+      { name: '青稚护手霜 (田子坊店)', area: '2일차 티엔즈팡', memo: '※一店·四店 등 이용 (三店은 폐업 표시 주의)', amap: '青稚护手霜(上海田子坊一店)', addr: '上海市黄浦区泰康路2弄3-6号', apple: '青稚护手霜 田子坊', google: 'Tianzifang' },
+      { name: '青稚护手霜 (安福路二店)', area: '2일차 우캉루 인근', memo: '09:30~21:30 안내, 안푸루 거리', amap: '青稚护手霜(上海安福路二店)', addr: '上海市徐汇区安福路55-57号', apple: '青稚护手霜 安福路55号', google: 'Anfu Road, Xuhui' }
+    ]
+  }
+];
 
 /* =========================================================
    ストレージ（localStorage が使えない環境ではメモリにフォールバック）
@@ -435,10 +484,12 @@ async function copyText(text) {
 /* =========================================================
    状態
    ========================================================= */
+const TABS = ['plan', 'talk', 'near', 'info'];
 const state = {
   tab: store.get('tab', 'plan'),
   day: store.get('day', 1),
   cat: store.get('cat', 'all'),
+  ncat: store.get('ncat', NEARBY[0].id),
   q: ''
 };
 // 旅行期間中なら今日の日次を自動選択
@@ -446,7 +497,9 @@ const TODAY = todayStr();
 const todayDay = DAYS.find((d) => d.date === TODAY);
 if (todayDay) state.day = todayDay.day;
 if (!DAYS.some((d) => d.day === state.day)) state.day = 1;
-if (!['plan', 'talk', 'info'].includes(state.tab)) state.tab = 'plan';
+if (!TABS.includes(state.tab)) state.tab = 'plan';
+if (!CATS.some((c) => c.id === state.cat)) state.cat = 'all';
+if (!NEARBY.some((c) => c.id === state.ncat)) state.ncat = NEARBY[0].id;
 
 /* =========================================================
    タブ切り替え
@@ -454,7 +507,7 @@ if (!['plan', 'talk', 'info'].includes(state.tab)) state.tab = 'plan';
 function setTab(tab) {
   state.tab = tab;
   store.set('tab', tab);
-  ['plan', 'talk', 'info'].forEach((t) => { $('#view-' + t).hidden = t !== tab; });
+  TABS.forEach((t) => { $('#view-' + t).hidden = t !== tab; });
   document.querySelectorAll('#tabbar button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
   window.scrollTo(0, 0);
 }
@@ -535,12 +588,12 @@ function renderCats() {
 }
 
 function renderPhrases() {
-  const fav = store.get('fav', []);
+  const fav = store.get('fav2', []);
   const q = norm(state.q);
   const list = ALL_PHRASES.filter((p) => {
     if (state.cat === 'fav' && !fav.includes(p.id)) return false;
     if (state.cat !== 'all' && state.cat !== 'fav' && p.cat !== state.cat) return false;
-    if (q && !(norm(p.zh).includes(q) || norm(p.ko).includes(q) || norm(p.tag).includes(q))) return false;
+    if (q && !(norm(p.zh).includes(q) || norm(p.ko).includes(q) || norm(p.tag).includes(q) || norm(p.note).includes(q))) return false;
     return true;
   });
   if (!list.length) {
@@ -552,11 +605,42 @@ function renderPhrases() {
     return '<li class="pitem">' +
       '<button class="pbody" data-act="show" data-zh="' + esc(p.zh) + '" data-ko="' + esc(p.ko) + '">' +
         '<div class="pzh">' + esc(p.zh) + '</div><div class="pko">' + esc(p.ko) + '</div>' +
+        (p.note ? '<div class="pnote">' + esc(p.note) + '</div>' : '') +
         (p.tag ? '<span class="tag">' + esc(p.tag) + '</span>' : '') +
       '</button>' +
       '<button class="star" data-act="fav" data-id="' + p.id + '" aria-pressed="' + on + '" aria-label="즐겨찾기">' + (on ? '★' : '☆') + '</button>' +
     '</li>';
   }).join('');
+}
+
+/* =========================================================
+   🛍 周辺タブ
+   ========================================================= */
+function renderNear() {
+  // カテゴリが1つだけならチップ列は隠す
+  $('#nearSticky').hidden = NEARBY.length < 2;
+  $('#nearChips').innerHTML = NEARBY.map((c) =>
+    '<button class="chip' + (c.id === state.ncat ? ' on' : '') + '" data-act="ncat" data-ncat="' + c.id + '">' + esc(c.label) + '</button>'
+  ).join('');
+  const c = NEARBY.find((x) => x.id === state.ncat);
+  let h = '<div class="ncat">' + esc(c.title) + '</div>';
+  if (c.memo) h += '<p class="nmemo">' + esc(c.memo) + '</p>';
+  (c.warns || []).forEach((w) => { h += '<p class="nwarn">' + esc(w) + '</p>'; });
+  c.shops.forEach((s) => {
+    const warn = /^[★※]/.test(s.memo || '');
+    h += '<div class="card">';
+    h += '<span class="area">' + esc(s.area) + '</span>';
+    h += '<div class="ptitle">' + esc(s.name) + '</div>';
+    if (s.memo) h += '<p class="memo' + (warn ? ' warn' : '') + '">' + esc(s.memo) + '</p>';
+    h += '<div class="place">' + copyButtons(s);
+    if (s.addr) h += '<div class="altrow" style="grid-template-columns:1fr"><button class="cbtn amap" data-act="copy" data-v="' + esc(s.addr) + '">고덕/디디 주소로 복사</button></div>';
+    h += '<div class="preview" data-long="1" data-zh="' + esc(s.addr || s.amap) + '" data-ko="' + esc(s.name) + '">' +
+         '<b>' + esc(s.amap) + '</b>' + (s.addr ? '<br>주소: ' + esc(s.addr) : '') +
+         '<br>Apple: ' + esc(s.apple) + '<br>Google: ' + esc(s.google) +
+         '<span class="hint">길게 누르면 크게 보여주기</span></div>';
+    h += '</div></div>';
+  });
+  $('#nearBody').innerHTML = h;
 }
 
 /* =========================================================
@@ -624,7 +708,7 @@ function releaseWake() {
 // 二分探索で枠に収まる最大フォントサイズを求める
 function fitModal() {
   if (!modal.open) return;
-  const stage = $('#mstage'), inner = $('#minner'), zh = $('#mzh'), ko = $('#mko');
+  const stage = $('#mstage'), inner = $('#minner'), zh = $('#mzh'), ko = $('#mko'), op = $('#mopenZh');
   const sw = stage.clientWidth, sh = stage.clientHeight;
   const W = modal.rot ? sh : sw;
   const H = modal.rot ? sw : sh;
@@ -633,7 +717,15 @@ function fitModal() {
   inner.classList.toggle('rot', modal.rot);
   const pad = 32;
   const availW = W - pad;
-  const availH = H - pad - ko.offsetHeight - 16;
+  // 固定オープニング文は1行で幅いっぱい（24〜56px）
+  let olo = 24, ohi = 56, obest = 24;
+  while (olo <= ohi) {
+    const m = (olo + ohi) >> 1;
+    op.style.fontSize = m + 'px';
+    if (op.scrollWidth <= availW) { obest = m; olo = m + 1; } else { ohi = m - 1; }
+  }
+  op.style.fontSize = obest + 'px';
+  const availH = H - pad - ko.offsetHeight - 16 - $('#mopen').offsetHeight - 16;
   zh.style.width = availW + 'px';
   let lo = 40, hi = 260, best = 40;
   while (lo <= hi) {
@@ -645,6 +737,8 @@ function fitModal() {
 }
 
 function openModal(zh, ko) {
+  $('#mopenZh').textContent = OPENING.zh;
+  $('#mopenKo').textContent = OPENING.ko;
   $('#mzh').textContent = zh;
   $('#mko').textContent = ko || '';
   modal.open = true;
@@ -739,11 +833,16 @@ document.addEventListener('click', (e) => {
       renderCats();
       renderPhrases();
       break;
+    case 'ncat':
+      state.ncat = t.dataset.ncat;
+      store.set('ncat', state.ncat);
+      renderNear();
+      break;
     case 'fav': {
-      const fav = store.get('fav', []);
+      const fav = store.get('fav2', []);
       const i = fav.indexOf(t.dataset.id);
       if (i >= 0) fav.splice(i, 1); else fav.push(t.dataset.id);
-      store.set('fav', fav.slice());
+      store.set('fav2', fav.slice());
       renderPhrases();
       break;
     }
@@ -761,6 +860,7 @@ $('#q').addEventListener('input', (e) => { state.q = e.target.value; renderPhras
 renderPlan();
 renderCats();
 renderPhrases();
+renderNear();
 renderInfo();
 setTab(state.tab);
 

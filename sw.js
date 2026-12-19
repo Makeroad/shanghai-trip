@@ -1,6 +1,6 @@
 // 上海旅行アプリ用 Service Worker（https ホスティング時のみ使用）
 // データを更新したら CACHE のバージョンを上げること
-const CACHE = 'trip-v1';
+const CACHE = 'trip-v2';
 const ASSETS = ['./', './index.html'];
 
 // インストール時にアプリ本体をキャッシュ
@@ -17,10 +17,28 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// キャッシュ優先 → 失敗時はネットワーク
+// ページ本体：ネットワーク優先（3秒でタイムアウト）→ 失敗時はキャッシュ
+// それ以外：キャッシュ優先 → 失敗時はネットワーク
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request))
-  );
+  const req = e.request;
+  if (req.method !== 'GET') return;
+
+  if (req.mode === 'navigate') {
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const res = await Promise.race([
+          fetch(req),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 3000))
+        ]);
+        if (res && res.ok) cache.put('./index.html', res.clone());
+        return res;
+      } catch (err) {
+        return (await cache.match('./index.html')) || (await cache.match('./')) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));
 });
