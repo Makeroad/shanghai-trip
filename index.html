@@ -152,7 +152,11 @@ textarea.memo-free:focus{outline:none;border-color:var(--accent)}
 .mopen{flex:0 0 auto;width:100%;text-align:center;padding-bottom:14px;margin-bottom:16px;border-bottom:2px solid #333}
 .mopen-zh{font-weight:900;color:#FFE14D;white-space:nowrap;line-height:1.2;font-size:32px}
 .mopen-ko{font-size:14px;color:#888;margin-top:4px}
-.mzh{font-weight:900;line-height:1.25;text-align:center;word-break:break-all;overflow-wrap:anywhere;font-size:40px}
+.mzh{font-weight:900;line-height:1.25;text-align:center;word-break:normal;overflow-wrap:anywhere;font-size:40px}
+.mext{flex:0 0 auto;width:100%;text-align:center;margin-top:16px;padding-top:14px;border-top:2px solid #333}
+.mext[hidden]{display:none}
+.mext-zh{font-weight:900;color:#7FD4FF;white-space:nowrap;line-height:1.2;font-size:30px}
+.mext-ko{font-size:14px;color:#888;margin-top:4px}
 .mko{flex:0 0 auto;margin-top:16px;color:#AAA;font-size:16px;text-align:center}
 .mbar{display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 .mbar button{flex:1;min-height:56px;border-radius:12px;font-size:18px;font-weight:800;border:2px solid #444;background:#1A1A1A;color:#fff}
@@ -205,6 +209,7 @@ textarea.memo-free:focus{outline:none;border-color:var(--accent)}
     <div class="minner" id="minner">
       <div class="mopen" id="mopen"><div class="mopen-zh" id="mopenZh"></div><div class="mopen-ko" id="mopenKo"></div></div>
       <div class="mzh" id="mzh"></div>
+      <div class="mext" id="mext" hidden><div class="mext-zh" id="mextZh"></div><div class="mext-ko" id="mextKo"></div></div>
       <div class="mko" id="mko"></div>
     </div>
   </div>
@@ -345,6 +350,8 @@ const CATS = [
 ];
 
 // モーダル最上部に常に表示する固定オープニング文
+// 宿泊先を見せる時に住所の下へ追加表示（DiDi の乗車確認用・電話番号下4桁）
+const TAIL = { zh: '我的手机尾号是0347。', ko: '제 휴대폰 뒷번호는 0347입니다.' };
 const OPENING = { zh: '您好，我不会说中文。', ko: '안녕하세요, 저는 중국어를 못 합니다.' };
 
 // 丁寧語版（個人的な理由は削除済み）。note は補足（小さく灰色で表示）
@@ -677,11 +684,11 @@ function renderInfo() {
   h += '<h1>숙소</h1>';
   h += '<div class="card hotel">';
   h += '<div class="hlabel">🏨 택시 기사님께 보여줄 주소</div>';
-  h += '<div class="haddr" data-long="1" data-zh="' + esc(HOTEL.amap) + '" data-ko="숙소 주소">' + esc(HOTEL.amap) + '</div>';
+  h += '<div class="haddr" data-long="1" data-zh="' + esc(HOTEL.amap) + '" data-ko="숙소 주소" data-ext="tail">' + esc(HOTEL.amap) + '</div>';
   h += copyButtons(HOTEL);
   h += '<div class="altrow" style="grid-template-columns:1fr">' +
        '<button class="cbtn google" data-act="copy" data-v="' + esc(HOTEL.google_alt) + '">구글맵 참고 핀 (호텔명)</button></div>';
-  h += '<button class="showbtn" data-act="show" data-zh="' + esc(HOTEL.amap) + '" data-ko="숙소: ' + esc(HOTEL.name) + '">🚕 기사님께 보여주기</button>';
+  h += '<button class="showbtn" data-act="show" data-zh="' + esc(HOTEL.amap) + '" data-ko="숙소: ' + esc(HOTEL.name) + '" data-ext="tail">🚕 기사님께 보여주기</button>';
   h += '<div class="hwarn">⚠️ ' + esc(HOTEL.warning) + '</div>';
   h += '<div style="margin-top:12px"><div class="hname">' + esc(HOTEL.name) + '</div><div class="hroom">' + esc(HOTEL.room) + '</div></div>';
   h += '<div class="hsub">🚪 입실 방법</div><ol class="hlist">' + HOTEL.entry.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol>';
@@ -756,15 +763,21 @@ function fitModal() {
   inner.classList.toggle('rot', modal.rot);
   const pad = 32;
   const availW = W - pad;
-  // 固定オープニング文は1行で幅いっぱい（24〜56px）
-  let olo = 24, ohi = 56, obest = 24;
-  while (olo <= ohi) {
-    const m = (olo + ohi) >> 1;
-    op.style.fontSize = m + 'px';
-    if (op.scrollWidth <= availW) { obest = m; olo = m + 1; } else { ohi = m - 1; }
-  }
-  op.style.fontSize = obest + 'px';
-  const availH = H - pad - ko.offsetHeight - 16 - $('#mopen').offsetHeight - 16;
+  // 1行で幅いっぱいに収まる最大サイズを設定する
+  const fitLine = (el, min, max) => {
+    let lo = min, hi = max, best = min;
+    while (lo <= hi) {
+      const m = (lo + hi) >> 1;
+      el.style.fontSize = m + 'px';
+      if (el.scrollWidth <= availW) { best = m; lo = m + 1; } else { hi = m - 1; }
+    }
+    el.style.fontSize = best + 'px';
+  };
+  fitLine(op, 24, 56); // 固定オープニング文
+  const ext = $('#mext');
+  if (!ext.hidden) fitLine($('#mextZh'), 22, 48); // 追加行（電話番号下4桁）
+  const extH = ext.hidden ? 0 : ext.offsetHeight + 16;
+  const availH = H - pad - ko.offsetHeight - 16 - $('#mopen').offsetHeight - 16 - extH;
   zh.style.width = availW + 'px';
   let lo = 40, hi = 260, best = 40;
   while (lo <= hi) {
@@ -775,7 +788,11 @@ function fitModal() {
   zh.style.fontSize = best + 'px';
 }
 
-function openModal(zh, ko) {
+function openModal(zh, ko, extKey) {
+  const ext = extKey === 'tail' ? TAIL : null;
+  $('#mext').hidden = !ext;
+  $('#mextZh').textContent = ext ? ext.zh : '';
+  $('#mextKo').textContent = ext ? ext.ko : '';
   $('#mopenZh').textContent = OPENING.zh;
   $('#mopenKo').textContent = OPENING.ko;
   $('#mzh').textContent = zh;
@@ -821,7 +838,7 @@ document.addEventListener('pointerdown', (e) => {
   lp = { x: e.clientX, y: e.clientY, timer: setTimeout(() => {
     lp = null;
     try { navigator.vibrate && navigator.vibrate(30); } catch (err) {}
-    openModal(el.dataset.zh, el.dataset.ko);
+    openModal(el.dataset.zh, el.dataset.ko, el.dataset.ext);
   }, 500) };
 });
 const cancelLp = () => { if (lp) { clearTimeout(lp.timer); lp = null; } };
@@ -891,7 +908,7 @@ document.addEventListener('click', (e) => {
       break;
     }
     case 'show':
-      openModal(t.dataset.zh, t.dataset.ko);
+      openModal(t.dataset.zh, t.dataset.ko, t.dataset.ext);
       break;
   }
 });
