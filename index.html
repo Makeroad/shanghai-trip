@@ -350,6 +350,7 @@ const OPENING = { zh: '您好，我不会说中文。', ko: '안녕하세요, �
 // 丁寧語版（個人的な理由は削除済み）。note は補足（小さく灰色で表示）
 const PHRASES = {
   taxi: [
+    { id: 'taxi:tail', zh: '您好，我的手机尾号是0347。', ko: '안녕하세요, 제 휴대폰 뒷번호는 0347입니다.', tag: '디디 탑승 확인', note: '읽는 법: 零三四七 (líng sān sì qī · 링 싼 쓰 치)' },
     { zh: '麻烦您送到这个地址，谢谢您。', ko: '이 주소로 모셔다 주시면 감사하겠습니다.' },
     { zh: '麻烦您在这里停一下，谢谢您。', ko: '여기에서 잠시 세워 주시겠어요? 감사합니다.' },
     { zh: '请问车内可以不要抽烟吗？谢谢您。', ko: '실례지만 차 안에서 담배를 피우지 않아 주실 수 있을까요? 감사합니다.' },
@@ -599,7 +600,11 @@ function renderPlan() { renderChips(); renderDay(); }
    💬 会話タブ
    ========================================================= */
 const ALL_PHRASES = [];
-Object.keys(PHRASES).forEach((cat) => PHRASES[cat].forEach((p, i) => ALL_PHRASES.push(Object.assign({ id: cat + ':' + i, cat }, p))));
+// 明示 id がない文は「カテゴリ:連番」（明示 id の文は連番に数えない＝既存のお気に入りがずれない）
+Object.keys(PHRASES).forEach((cat) => {
+  let n = 0;
+  PHRASES[cat].forEach((p) => ALL_PHRASES.push(Object.assign({ cat }, p, { id: p.id || cat + ':' + (n++) })));
+});
 const norm = (s) => String(s || '').replace(/\s+/g, '').toLowerCase();
 
 function renderCats() {
