@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="상하이 여행">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="format-detection" content="telephone=no">
+<title>상하이 여행</title>
+<style>
+/* ===== 基本トークン（ライト固定・高コントラスト） ===== */
+:root{
+  --bg:#FFFFFF; --text:#111; --sub:#555; --accent:#0057FF; --warn:#D10000;
+  --notice:#FFF3B0; --line:#DDD; --soft:#F4F5F7; --green:#0A8A3A;
+  --tabh:64px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+body{
+  font-family:-apple-system,"PingFang SC","Apple SD Gothic Neo","Noto Sans CJK SC",sans-serif;
+  font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%;
+  padding-top:env(safe-area-inset-top);
+}
+button{font-family:inherit;color:inherit;cursor:pointer}
+main{padding:0 16px calc(var(--tabh) + 28px + env(safe-area-inset-bottom))}
+.view[hidden]{display:none}
+h1{font-size:22px;margin:16px 0 8px}
+
+/* ===== 上部固定エリア ===== */
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -16px;padding:10px 16px 8px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:700;white-space:nowrap;line-height:1.15}
+.chip small{display:block;font-size:12px;font-weight:600;color:var(--sub)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.on small{color:#DDE7FF}
+.chip.gray{background:#EEE;color:#888;border-color:#E2E2E2}
+.chip.gray.on{background:#777;border-color:#777;color:#fff}
+.chip.gray.on small{color:#EEE}
+.chip .today{display:inline-block;margin-left:4px;font-size:11px;padding:0 5px;border-radius:6px;background:var(--warn);color:#fff;vertical-align:1px}
+
+.dayhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 10px}
+.dayhead h2{font-size:19px;margin:0;line-height:1.3}
+.smallbtn{flex:0 0 auto;min-height:44px;padding:0 12px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:14px;font-weight:700;color:var(--sub)}
+
+.banner{background:var(--notice);border:1px solid #E8D46A;border-radius:12px;padding:12px 14px;font-weight:700;margin-bottom:12px}
+
+/* ===== カード ===== */
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card.done{opacity:.5}
+.card.done .ptitle,.card.done .ttime{text-decoration:line-through}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-6px -6px 0 0}
+.ttime{font-size:18px;font-weight:800}
+.check{width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0}
+.check span{width:28px;height:28px;border:2px solid #999;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff}
+.check[aria-pressed="true"] span{background:var(--accent);border-color:var(--accent)}
+.ptitle{font-size:22px;font-weight:800;line-height:1.3;margin:2px 0 4px}
+.memo{font-size:16px;color:var(--text);margin:0 0 4px}
+.memo.warn{color:var(--warn);font-weight:700}
+.place{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.place:first-of-type{border-top:0;padding-top:4px}
+.pname{font-size:16px;font-weight:800;margin-bottom:8px}
+.pname::before{content:"📍 "}
+
+.copyrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cbtn{min-height:48px;border-radius:10px;font-size:17px;font-weight:800;letter-spacing:-.3px;padding:0 4px;border:2px solid transparent;line-height:1.1}
+.cbtn.amap{background:var(--accent);color:#fff}
+.cbtn.apple{background:#111;color:#fff}
+.cbtn.google{background:#fff;color:#333;border-color:#BBB}
+.cbtn:active{transform:scale(.97)}
+.altrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.altrow .cbtn{font-size:14px;min-height:44px}
+
+.preview{margin-top:8px;font-size:13px;color:var(--sub);background:var(--soft);border-radius:8px;padding:8px 10px;line-height:1.45;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;word-break:break-all}
+.preview b{color:var(--text);font-size:15px}
+.preview .hint{display:block;font-size:12px;color:#888;margin-top:2px}
+
+.excluded{background:#F2F2F2;border-color:#E0E0E0;text-align:center;padding:32px 16px}
+.excluded .big{font-size:22px;font-weight:800;margin-bottom:6px}
+
+/* ===== 会話タブ ===== */
+.search{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;font-size:17px;font-family:inherit;background:#fff;color:var(--text);-webkit-appearance:none;appearance:none}
+.search:focus{outline:none;border-color:var(--accent)}
+.sticky .chips{margin-top:8px}
+.plist{list-style:none;margin:10px 0 0;padding:0}
+.pitem{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+.pbody{flex:1;min-width:0;text-align:left;background:transparent;border:0;padding:14px 4px 14px 0}
+.pzh{font-size:22px;font-weight:800;line-height:1.35;word-break:break-all}
+.pko{font-size:15px;color:var(--sub);margin-top:3px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#666;background:#EEE;border-radius:6px;padding:1px 7px;margin-top:5px}
+.star{flex:0 0 52px;border:0;background:transparent;font-size:26px;color:#C8C8C8;padding:0}
+.star[aria-pressed="true"]{color:#F5B400}
+.empty{text-align:center;color:var(--sub);padding:40px 0}
+
+/* ===== 宿泊・メモタブ ===== */
+.hotel{border:2px solid var(--accent);padding:16px}
+.hlabel{font-size:14px;font-weight:800;color:var(--accent)}
+.hname{font-size:17px;font-weight:700;margin:2px 0}
+.hroom{font-size:15px;color:var(--sub)}
+.haddr{font-size:30px;font-weight:900;line-height:1.3;margin:12px 0 14px;word-break:break-all;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.showbtn{width:100%;min-height:56px;margin-top:10px;border-radius:12px;border:0;background:#000;color:#fff;font-size:18px;font-weight:800}
+.hwarn{margin-top:12px;color:var(--warn);font-weight:700;font-size:15px}
+.sec{font-size:18px;font-weight:800;margin:22px 0 10px}
+.flight .fl{font-size:14px;font-weight:800;color:var(--accent)}
+.flight .fno{font-size:24px;font-weight:900}
+.flight .fdate{font-size:15px;color:var(--sub)}
+.flight .froute{font-size:17px;font-weight:700;margin-top:4px}
+.flight .fbag{font-size:14px;color:var(--sub);margin-top:2px}
+.pay{border-radius:12px;padding:12px 14px;margin-bottom:8px;color:#fff}
+.pay.low{background:var(--accent)}
+.pay.high{background:var(--green)}
+.pay .r{font-size:18px;font-weight:900}
+.pay .m{font-size:16px;font-weight:700;margin-top:2px}
+.pay .e{font-size:14px;opacity:.9;margin-top:2px}
+.paynote{font-size:15px;color:var(--sub)}
+textarea.memo-free{width:100%;min-height:180px;border:2px solid var(--line);border-radius:12px;padding:12px;font-size:16px;font-family:inherit;color:var(--text);resize:vertical;-webkit-appearance:none}
+textarea.memo-free:focus{outline:none;border-color:var(--accent)}
+.saved{font-size:13px;color:var(--sub);margin-top:4px;min-height:18px}
+
+/* ===== 下部タブバー ===== */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar button{flex:1;min-height:var(--tabh);border:0;background:transparent;font-size:14px;font-weight:800;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tabbar button .ic{font-size:24px;line-height:1}
+.tabbar button.on{color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+
+/* ===== トースト ===== */
+.toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 16px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);z-index:40;max-width:calc(100% - 32px);background:#111;color:#fff;padding:12px 18px;border-radius:12px;font-size:16px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== 全画面モーダル ===== */
+.modal{position:fixed;inset:0;z-index:50;background:#000;color:#fff;display:flex;flex-direction:column}
+.modal[hidden]{display:none}
+.mstage{position:relative;flex:1;overflow:hidden}
+.minner{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;transform:translate(-50%,-50%)}
+.minner.rot{transform:translate(-50%,-50%) rotate(90deg)}
+.mzh{font-weight:900;line-height:1.25;text-align:center;word-break:break-all;overflow-wrap:anywhere;font-size:40px}
+.mko{flex:0 0 auto;margin-top:16px;color:#AAA;font-size:16px;text-align:center}
+.mbar{display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.mbar button{flex:1;min-height:56px;border-radius:12px;font-size:18px;font-weight:800;border:2px solid #444;background:#1A1A1A;color:#fff}
+.mbar button.close{background:#fff;color:#000;border-color:#fff}
+.mtap{position:absolute;top:calc(8px + env(safe-area-inset-top));left:0;right:0;text-align:center;color:#555;font-size:12px;pointer-events:none}
+</style>
+</head>
+<body>
+
+<main>
+  <!-- 📅 日程タブ -->
+  <section id="view-plan" class="view">
+    <div class="sticky"><div class="chips" id="dayChips"></div></div>
+    <div id="dayBody"></div>
+  </section>
+
+  <!-- 💬 会話タブ -->
+  <section id="view-talk" class="view" hidden>
+    <div class="sticky">
+      <input id="q" class="search" type="search" placeholder="검색 (한국어 / 中文)" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+      <div class="chips" id="catChips"></div>
+    </div>
+    <ul class="plist" id="plist"></ul>
+  </section>
+
+  <!-- 🏨 宿泊・メモタブ -->
+  <section id="view-info" class="view" hidden>
+    <div id="infoBody"></div>
+  </section>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="plan"><span class="ic">📅</span>일정</button>
+  <button data-tab="talk"><span class="ic">💬</span>회화</button>
+  <button data-tab="info"><span class="ic">🏨</span>숙소·메모</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="mtap">화면 아무 곳이나 탭하면 닫힘</div>
+  <div class="mstage" id="mstage">
+    <div class="minner" id="minner">
+      <div class="mzh" id="mzh"></div>
+      <div class="mko" id="mko"></div>
+    </div>
+  </div>
+  <div class="mbar">
+    <button id="mrot" type="button">가로로 보기</button>
+    <button id="mclose" class="close" type="button">닫기</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* =========================================================
+   データ（すべて内蔵・外部リクエストなし）
+   ========================================================= */
+
+const TRIP = {
+  period: '2026-12-28(월) ~ 2027-01-01(금)',
+  people: '성인 3명 (60대 부모님 동반)',
+  style: '체력 최소화, 디디 택시 위주'
+};
+
+const FLIGHTS = [
+  { label: '가는 편', no: '대한항공', date: '2026-12-28(월)', route: '08:25 GMP 김포 → 09:45 SHA 홍차오 T1', baggage: '수하물 1개/인' },
+  { label: '오는 편', no: '대한항공', date: '2027-01-01(금)', route: '10:55 SHA 홍차오 T1 → 14:00 GMP 김포', baggage: '수하물 1개/인' }
+];
+
+const PAYMENT = {
+  rules: [
+    { level: 'low',  rule: '건당 200위안 이하', method: '알리페이 (Wise 연동)', examples: '디디, 카페, 간식' },
+    { level: 'high', rule: '건당 200위안 초과', method: '카카오페이 (Alipay+ 가맹점 바코드 스캔, 3% 수수료 면제)', examples: '대형 식당, 따룬파 마트' }
+  ],
+  note: '현금 불필요. 모든 지도 앱은 중국어 주소 복사 활용.'
+};
+
+const HOTEL = {
+  name: 'The Bund River View Prelude Apartment',
+  room: '복합단지 내 레지던스 · 호실 번호는 아래 메모에 적어 두세요',
+  amap: '上海市虹口区武昌路258号 恒升半岛国际中心大厦',
+  apple: '恒升半岛国际中心大厦',
+  apple_alt: '武昌路258号',
+  google: 'Hengsheng Peninsula International Center',
+  google_alt: '258 Wuchang Rd, Hongkou District, Shanghai',
+  warning: '같은 단지 호텔동은 吴淞路205号 (Hengsheng Peninsula International Hotel). 택시 하차는 무창루 258호 우선!'
+};
+
+// 'HOTEL' はホテル情報を参照する目印
+const DAYS = [
+  { day: 1, date: '2026-12-28', label: '12/28(월)', title: '북와이탄 · 예원 야경 · 외탄', items: [
+    { time: '09:45 ~ 10:45', title: '홍차오 국제공항 T1 도착', memo: '입국 수속 후 픽업 미팅 또는 디디 (P1 주차장 B2)', places: [
+      { name: '홍차오 공항 T1', amap: '上海虹桥国际机场1号航站楼', apple: '上海虹桥国际机场1号航站楼', google: 'Shanghai Hongqiao International Airport Terminal 1' } ] },
+    { time: '10:45 ~ 11:20', title: '숙소 도착 · 짐 보관', memo: '14:00 체크인 전 짐 보관 (호스트 확인)', places: ['HOTEL'] },
+    { time: '11:30 ~ 13:00', title: '사계민복 외백도교점 (점심)', memo: '베이징덕 / 10:30부터 번호표 발급 (오픈 직후 받기)', places: [
+      { name: '사계민복 외백도교점', amap: '四季民福烤鸭店(外滩外白渡桥店)', apple: '四季民福烤鸭店 外白渡桥店', google: '130 Wusong Rd, Hongkou' } ] },
+    { time: '13:00 ~ 14:30', title: '북와이탄 항해공원 · 매너커피', memo: '외백도교 거쳐 강변 평지 산책 / 텀블러 지참 시 커피 5위안 할인', places: [
+      { name: '북와이탄 항해공원', amap: '北外滩航海公园', apple: '北外滩国客中心', google: 'North Bund Green Land' },
+      { name: '매너커피 (백옥란광장)', amap: '东长治路588号', apple: 'Manner Coffee 白玉兰广场', google: 'Manner Coffee Baiyulan Plaza' } ] },
+    { time: '14:30 ~ 16:00', title: '숙소 휴식 또는 따룬파 1차 장보기', memo: '부모님 컨디션 따라 휴식 우선 / 마트 09:00~22:00', places: [
+      { name: '따룬파 핑싱관점', amap: '大润发(平型关店)', apple: '大润发 平型关店', google: "11 Yujinggang Rd, Jing'an" } ] },
+    { time: '16:20 ~ 17:45', title: '호공관 외탄·예원점 (이른 저녁)', memo: '강변 뷰 (외탄 22호 2층) / 200위안 초과 시 카카오페이', places: [
+      { name: '호공관', amap: '沪公馆·上海菜(外滩豫园店)', apple: '外滩22号', google: 'The Bund No. 22' } ] },
+    { time: '17:50 ~ 19:00', title: '예원 옛거리 야경', memo: '※월요일은 예원 유료 정원 휴관! 외부 상점가 조명만 감상', places: [
+      { name: '예원 옛거리', amap: '豫园老街', apple: '豫园老街', google: 'Yuyuan Old Street' } ] },
+    { time: '19:10 ~ 20:30', title: '월도프 아스토리아 · 외탄 · 난징동루', memo: '로비 트리 관람 후 외탄 야경 산책 / 체력 따라 난징동루 선택', places: [
+      { name: '월도프 아스토리아', amap: '上海外滩华尔道夫酒店', apple: '上海外滩华尔道夫酒店', google: 'Waldorf Astoria Shanghai on the Bund' },
+      { name: '외탄', amap: '外滩', apple: '外滩', google: 'The Bund' },
+      { name: '난징동루', amap: '南京东路步行街', apple: '南京东路步行街', google: 'Nanjing Road Pedestrian Street' } ] },
+    { time: '20:30 ~', title: '숙소 복귀', memo: '디디로 무창루 258호 하차', places: ['HOTEL'] }
+  ]},
+  { day: 2, date: '2026-12-29', label: '12/29(화)', title: '임시정부 · 프랑스 조계지 · 정안사', items: [
+    { time: '09:40 ~ 10:30', title: '대한민국 임시정부 유적지', memo: '★여권 실물 필수 지참', places: [
+      { name: '임시정부 유적지', amap: '大韩民国临时政府旧址', apple: '大韩民国临时政府旧址', google: '306 Madang Rd, Huangpu' } ] },
+    { time: '10:40 ~ 12:15', title: '신천지 · 점도덕 (점심)', memo: '딤섬 (홍미창펀 등) / 신천지 남리 산책 겸 환우회점 이용', places: [
+      { name: '점도덕 환우회점', amap: '点都德(中海环宇荟店)', apple: '点都德 中海环宇荟店', google: '838 Huangpi Rd S, Huangpu' },
+      { name: '신천지', amap: '上海新天地', apple: '新天地', google: 'Xintiandi' } ] },
+    { time: '12:20 ~ 13:20', title: '시난 맨션', memo: '디디 이동, 근대 양옥 거리 가벼운 산책', places: [
+      { name: '시난 맨션', amap: '思南公馆', apple: '思南公馆', google: 'Sinan Mansions' } ] },
+    { time: '13:30 ~ 14:20', title: '티엔즈팡', memo: '디디 이동, 기념품·골목 구경 (무리 금지)', places: [
+      { name: '티엔즈팡', amap: '田子坊', apple: '田子坊', google: 'Tianzifang' } ] },
+    { time: '14:30 ~ 15:20', title: '우캉루 · 우캉맨션', memo: '디디 이동, 포토존 촬영 후 카페 휴식', places: [
+      { name: '우캉맨션', amap: '武康大楼', apple: '武康大楼', google: 'Wukang Mansion' } ] },
+    { time: '15:30 ~ 16:10', title: 'WYSH 페이위에리', memo: '디디 이동, 쉬어가기 좋은 복합 문화공간', places: [
+      { name: 'WYSH 페이위에리', amap: 'WYSH翡悦里', apple: 'WYSH翡悦里', google: '168 Wuyi Rd, Changning' } ] },
+    { time: '16:15 ~ 16:45', title: '정안사', memo: '운영 07:30~17:00, 입장 마감 전 도착 (외관 위주도 OK)', places: [
+      { name: '정안사', amap: '静安寺', apple: '静安寺', google: "Jing'an Temple" } ] },
+    { time: '16:50 ~ 18:15', title: '싱예 타이구후이 인근 (이른 저녁)', memo: '※4일차 오후와 중복 구역 (타 식당 변경 가능)', places: [
+      { name: '싱예 타이구후이', amap: '兴业太古汇', apple: '兴业太古汇', google: 'HKRI Taikoo Hui' } ] },
+    { time: '18:30 ~', title: '숙소 복귀', memo: '디디 택시', places: ['HOTEL'] }
+  ]},
+  { day: 3, date: '2026-12-30', label: '12/30(수)', title: '우전(乌镇) 당일 투어 — 별도 진행', excluded: true, items: [] },
+  { day: 4, date: '2026-12-31', label: '12/31(목)', title: '루자쭈이 · 난징시루 · 마트 2차',
+    notice: '※연말 밤 외탄·난징동루는 대규모 인파 통제 + 택시 마비. 19:30 이전 숙소 복귀 유지!', items: [
+    { time: '10:00', title: '숙소 출발 → 푸둥 루자쭈이', memo: '전날 투어 피로 고려해 여유 출발 (디디)', places: [
+      { name: 'IFC 몰', amap: '上海国金中心商场', apple: '上海国金中心商场', google: 'IFC Mall Shanghai' } ] },
+    { time: '10:30 ~ 12:00', title: '루자쭈이 IFC 몰 (이른 점심)', memo: '영업 10:00~22:00, 점심 피크 전 식사', places: [
+      { name: 'IFC 몰', amap: '上海国金中心商场', apple: '上海国金中心商场', google: 'IFC Mall Shanghai' } ] },
+    { time: '12:00 ~ 13:15', title: '동방명주 원형육교 · 루자쭈이 중앙녹지', memo: '낮 마천루 기념사진 + 평지 산책 (공원 05:00~22:00)', places: [
+      { name: '동방명주', amap: '东方明珠广播电视塔', apple: '东方明珠', google: 'Oriental Pearl Tower' },
+      { name: '루자쭈이 중앙녹지', amap: '陆家嘴中心绿地', apple: '陆家嘴中心绿地', google: 'Lujiazui Central Green Space' } ] },
+    { time: '13:15 ~ 14:00', title: '장위안', memo: '디디로 푸시 복귀, 스쿠먼 거리 산책', places: [
+      { name: '장위안', amap: '张园', apple: '张园', google: 'Zhangyuan' } ] },
+    { time: '14:00 ~ 16:30', title: '싱예 타이구후이', memo: '실내 위주 — 루이비통호(路易号), 스타벅스 리저브, 전기차 전시장', places: [
+      { name: '싱예 타이구후이', amap: '兴业太古汇', apple: '兴业太古汇', google: 'HKRI Taikoo Hui' } ] },
+    { time: '16:30 ~ 17:45', title: '싱예 타이구후이 내 식당 (이른 저녁)', memo: '200위안 초과 시 카카오페이', places: [
+      { name: '싱예 타이구후이', amap: '兴业太古汇', apple: '兴业太古汇', google: 'HKRI Taikoo Hui' } ] },
+    { time: '18:00 ~ 19:15', title: '따룬파 핑싱관점 (2차 장보기)', memo: '귀국 선물·간식 / 카카오페이 / 09:00~22:00', places: [
+      { name: '따룬파 핑싱관점', amap: '大润发(平型关店)', apple: '大润发 平型关店', google: "11 Yujinggang Rd, Jing'an" } ] },
+    { time: '19:30 ~', title: '숙소 복귀 · 짐 패킹', memo: '보조배터리 기내 전용, 액체류 위탁 분리', places: ['HOTEL'] }
+  ]},
+  { day: 5, date: '2027-01-01', label: '1/1(금)', title: '귀국', items: [
+    { time: '07:30 ~ 08:00', title: '체크아웃 → 홍차오 공항 T1', memo: '신정 연휴 첫날, 최소 2시간 전 도착 (디디 약 35~50분)', places: [
+      { name: '홍차오 공항 T1', amap: '上海虹桥国际机场1号航站楼', apple: '上海虹桥国际机场1号航站楼', google: 'Shanghai Hongqiao International Airport Terminal 1' } ] },
+    { time: '08:45 ~ 10:55', title: '출국 수속 및 탑승', memo: '대한항공 (10:55 출발 → 14:00 김포 도착)', places: [] }
+  ]}
+];
+
+const CATS = [
+  { id: 'all',  label: '전체' },
+  { id: 'taxi', label: '택시·이동' },
+  { id: 'food', label: '식당·주문' },
+  { id: 'pay',  label: '결제·카페' },
+  { id: 'etc',  label: '관광·마트·비상' },
+  { id: 'fav',  label: '⭐즐겨찾기' }
+];
+
+const PHRASES = {
+  taxi: [
+    { zh: '请送到这个地址，谢谢。', ko: '이 주소로 가 주세요, 감사합니다.' },
+    { zh: '请在这里停车，谢谢。', ko: '여기에서 세워 주세요, 감사합니다.' },
+    { zh: '车内可以不抽烟吗？父母闻不了烟味。', ko: '차 안에서 담배 안 피우실 수 있나요? 부모님이 담배 냄새를 못 맡으셔서요.' },
+    { zh: '请问后备箱能放下三个大行李箱吗？', ko: '트렁크에 큰 캐리어 3개가 들어갈까요?' },
+    { zh: '我要去虹桥机场T1（一号航站楼），国际出发。', ko: '홍차오 공항 1터미널(T1) 국제선 출발층으로 가 주세요.' },
+    { zh: '请问到「武昌路258号恒升半岛国际中心大厦」怎么走？', ko: "'무창루 258호 헝성 반도 국제센터 빌딩'으로 가려면 어디로 가야 하나요?" }
+  ],
+  food: [
+    { zh: '我们有三位，能安排安静一点、方便坐的座位吗？', ko: '3명인데, 조용하고 앉기 편한 자리로 주실 수 있나요?' },
+    { zh: '请问有图片菜单或可以扫码点餐吗？', ko: '사진 메뉴판이 있거나 QR로 주문할 수 있나요?' },
+    { zh: '请不要放香菜，谢谢。', ko: '고수는 빼 주세요, 감사합니다.' },
+    { zh: '麻烦做清淡一点，少油少盐，不要辣。', ko: '덜 기름지고 덜 짜게, 안 맵게 만들어 주세요.' },
+    { zh: '请问有温水或热水吗？', ko: '미지근한 물이나 따뜻한 물 있나요?' },
+    { zh: '麻烦帮我们打包一下，谢谢。', ko: '남은 음식 포장 부탁드립니다.' },
+    { zh: '你好，买单！', ko: '여기 계산해 주세요!' },
+    { zh: '今天晚上的饭，父母同行，希望能安排靠近江景的窗边座位。', ko: '오늘 저녁 부모님과 함께인데, 강변 뷰 창가 자리로 부탁드립니다.', tag: '호공관' },
+    { zh: '请问四季民福的取号现在还有吗？我们三位。', ko: '지금 번호표(웨이팅) 아직 받을 수 있나요? 3명입니다.', tag: '사계민복' }
+  ],
+  pay: [
+    { zh: '请问可以用支付宝扫码支付吗？', ko: '알리페이 QR 스캔으로 결제할 수 있나요?' },
+    { zh: '我要扫码付，请扫我的付款码。', ko: '제 결제 바코드를 스캔해 주세요.', tag: '카카오페이 200위안 초과' },
+    { zh: '因为超过200元，我可以分开两单付吗？', ko: '200위안이 넘어서 두 번에 나눠 계산할 수 있을까요?' },
+    { zh: '我自己带了杯子，麻烦做热美式。', ko: '텀블러 가져왔어요. 따뜻한 아메리카노로 주세요.', tag: '매너커피' },
+    { zh: '少冰 / 去冰 / 热的', ko: '얼음 적게 / 얼음 빼고 / 뜨겁게' },
+    { zh: '请给我一个塑料袋 / 纸袋。', ko: '비닐봉투 / 종이봉투 하나 주세요.' }
+  ],
+  etc: [
+    { zh: '请问洗手间在哪里？有没有坐便器（马桶）？', ko: '화장실이 어디인가요? 양변기가 있나요?' },
+    { zh: '请问哪里有电梯？父母腿脚不太方便。', ko: '엘리베이터가 어디 있나요? 부모님 다리가 조금 불편하셔서요.' },
+    { zh: '请问今天这里营业到几点？', ko: '오늘 여기 몇 시까지 영업하나요?' },
+    { zh: '请问可以把这个寄存在这里一会儿吗？', ko: '이것 좀 잠시 여기 맡길 수 있을까요?' },
+    { zh: '不好意思，我们是外国游客，不会说中文，可以打字用翻译软件吗？', ko: '외국인 관광객이라 중국어를 못 합니다. 번역 앱으로 써서 보여드려도 될까요?' },
+    { zh: '请问大润发超市的出口和打车点在哪里？', ko: '따룬파 마트 출구와 택시 타는 곳이 어디인가요?' },
+    { zh: '这是我的护照，请问可以参观大韩民国临时政府旧址吗？', ko: '여권 여기 있습니다. 임시정부 유적지 관람 가능할까요?', tag: '임시정부' }
+  ]
+};
+
+/* =========================================================
+   ストレージ（localStorage が使えない環境ではメモリにフォールバック）
+   ========================================================= */
+const store = (() => {
+  const mem = {};
+  let ok = false;
+  try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); ok = true; } catch (e) { ok = false; }
+  return {
+    get(k, d) {
+      if (k in mem) return mem[k];
+      if (ok) {
+        try { const v = localStorage.getItem(k); if (v !== null) return JSON.parse(v); } catch (e) {}
+      }
+      return d;
+    },
+    set(k, v) {
+      mem[k] = v;
+      if (ok) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    },
+    del(k) {
+      delete mem[k];
+      if (ok) { try { localStorage.removeItem(k); } catch (e) {} }
+    }
+  };
+})();
+
+/* =========================================================
+   ユーティリティ
+   ========================================================= */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// 'HOTEL' 参照を実際の場所オブジェクトに解決する
+function resolvePlace(p) {
+  if (p === 'HOTEL') return { name: '숙소 (무창루 258호)', amap: HOTEL.amap, apple: HOTEL.apple, google: HOTEL.google };
+  return p;
+}
+
+// 端末のローカル日付を YYYY-MM-DD で返す
+function todayStr() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+
+/* ----- トースト ----- */
+let toastTimer = null;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1500);
+}
+
+/* ----- クリップボードコピー（Clipboard API → execCommand フォールバック） ----- */
+function legacyCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, text.length); // iOS Safari 対策
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+async function copyText(text) {
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  } catch (e) { ok = false; }
+  if (!ok) ok = legacyCopy(text);
+  if (ok) {
+    toast('복사됨: ' + text);
+    try { navigator.vibrate && navigator.vibrate(30); } catch (e) {}
+  } else {
+    toast('복사 실패 — 길게 눌러 직접 복사하세요');
+  }
+}
+
+/* =========================================================
+   状態
+   ========================================================= */
+const state = {
+  tab: store.get('tab', 'plan'),
+  day: store.get('day', 1),
+  cat: store.get('cat', 'all'),
+  q: ''
+};
+// 旅行期間中なら今日の日次を自動選択
+const TODAY = todayStr();
+const todayDay = DAYS.find((d) => d.date === TODAY);
+if (todayDay) state.day = todayDay.day;
+if (!DAYS.some((d) => d.day === state.day)) state.day = 1;
+if (!['plan', 'talk', 'info'].includes(state.tab)) state.tab = 'plan';
+
+/* =========================================================
+   タブ切り替え
+   ========================================================= */
+function setTab(tab) {
+  state.tab = tab;
+  store.set('tab', tab);
+  ['plan', 'talk', 'info'].forEach((t) => { $('#view-' + t).hidden = t !== tab; });
+  document.querySelectorAll('#tabbar button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   📅 日程タブ
+   ========================================================= */
+function copyButtons(p) {
+  return '<div class="copyrow">' +
+    '<button class="cbtn amap" data-act="copy" data-v="' + esc(p.amap) + '">고덕/디디</button>' +
+    '<button class="cbtn apple" data-act="copy" data-v="' + esc(p.apple) + '">애플맵</button>' +
+    '<button class="cbtn google" data-act="copy" data-v="' + esc(p.google) + '">구글맵</button>' +
+    '</div>';
+}
+
+function renderChips() {
+  $('#dayChips').innerHTML = DAYS.map((d) => {
+    const cls = ['chip'];
+    if (d.excluded) cls.push('gray');
+    if (d.day === state.day) cls.push('on');
+    const today = d.date === TODAY ? '<span class="today">오늘</span>' : '';
+    return '<button class="' + cls.join(' ') + '" data-act="day" data-day="' + d.day + '">' +
+      d.day + '일차' + today + '<small>' + esc(d.label) + '</small></button>';
+  }).join('');
+  const on = $('#dayChips .chip.on');
+  if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+
+function renderDay() {
+  const d = DAYS.find((x) => x.day === state.day);
+  let h = '';
+  if (d.excluded) {
+    h += '<div class="dayhead"><h2>' + d.day + '일차 · ' + esc(d.label) + '</h2></div>';
+    h += '<div class="card excluded"><div class="big">우전(乌镇) 당일 투어</div><div>별도 진행 — 이 앱의 일정에서 제외됩니다.</div></div>';
+    $('#dayBody').innerHTML = h;
+    return;
+  }
+  h += '<div class="dayhead"><h2>' + esc(d.title) + '</h2><button class="smallbtn" data-act="reset">체크 초기화</button></div>';
+  if (d.notice) h += '<div class="banner">' + esc(d.notice) + '</div>';
+
+  d.items.forEach((it, i) => {
+    const done = !!store.get('done:' + d.day + ':' + i, false);
+    const warn = /^[★※]/.test(it.memo || '');
+    h += '<div class="card' + (done ? ' done' : '') + '">';
+    h += '<div class="trow"><div class="ttime">' + esc(it.time) + '</div>' +
+         '<button class="check" data-act="done" data-i="' + i + '" aria-pressed="' + done + '" aria-label="완료"><span>' + (done ? '✓' : '') + '</span></button></div>';
+    h += '<div class="ptitle">' + esc(it.title) + '</div>';
+    if (it.memo) h += '<p class="memo' + (warn ? ' warn' : '') + '">' + esc(it.memo) + '</p>';
+
+    const places = (it.places || []).map(resolvePlace);
+    places.forEach((p) => {
+      h += '<div class="place">';
+      if (places.length > 1) h += '<div class="pname">' + esc(p.name) + '</div>';
+      h += copyButtons(p);
+      h += '<div class="preview" data-long="1" data-zh="' + esc(p.amap) + '" data-ko="' + esc(p.name) + '">' +
+           '<b>' + esc(p.amap) + '</b><br>Apple: ' + esc(p.apple) + '<br>Google: ' + esc(p.google) +
+           '<span class="hint">길게 누르면 기사님께 크게 보여주기</span></div>';
+      h += '</div>';
+    });
+    h += '</div>';
+  });
+  $('#dayBody').innerHTML = h;
+}
+
+function renderPlan() { renderChips(); renderDay(); }
+
+/* =========================================================
+   💬 会話タブ
+   ========================================================= */
+const ALL_PHRASES = [];
+Object.keys(PHRASES).forEach((cat) => PHRASES[cat].forEach((p, i) => ALL_PHRASES.push(Object.assign({ id: cat + ':' + i, cat }, p))));
+const norm = (s) => String(s || '').replace(/\s+/g, '').toLowerCase();
+
+function renderCats() {
+  $('#catChips').innerHTML = CATS.map((c) =>
+    '<button class="chip' + (c.id === state.cat ? ' on' : '') + '" data-act="cat" data-cat="' + c.id + '">' + esc(c.label) + '</button>'
+  ).join('');
+}
+
+function renderPhrases() {
+  const fav = store.get('fav', []);
+  const q = norm(state.q);
+  const list = ALL_PHRASES.filter((p) => {
+    if (state.cat === 'fav' && !fav.includes(p.id)) return false;
+    if (state.cat !== 'all' && state.cat !== 'fav' && p.cat !== state.cat) return false;
+    if (q && !(norm(p.zh).includes(q) || norm(p.ko).includes(q) || norm(p.tag).includes(q))) return false;
+    return true;
+  });
+  if (!list.length) {
+    $('#plist').innerHTML = '<li class="empty">' + (state.cat === 'fav' && !q ? '즐겨찾기한 문장이 없습니다.<br>문장 옆 ☆를 눌러 추가하세요.' : '검색 결과가 없습니다.') + '</li>';
+    return;
+  }
+  $('#plist').innerHTML = list.map((p) => {
+    const on = fav.includes(p.id);
+    return '<li class="pitem">' +
+      '<button class="pbody" data-act="show" data-zh="' + esc(p.zh) + '" data-ko="' + esc(p.ko) + '">' +
+        '<div class="pzh">' + esc(p.zh) + '</div><div class="pko">' + esc(p.ko) + '</div>' +
+        (p.tag ? '<span class="tag">' + esc(p.tag) + '</span>' : '') +
+      '</button>' +
+      '<button class="star" data-act="fav" data-id="' + p.id + '" aria-pressed="' + on + '" aria-label="즐겨찾기">' + (on ? '★' : '☆') + '</button>' +
+    '</li>';
+  }).join('');
+}
+
+/* =========================================================
+   🏨 宿泊・メモタブ
+   ========================================================= */
+function renderInfo() {
+  let h = '';
+  h += '<h1>숙소</h1>';
+  h += '<div class="card hotel">';
+  h += '<div class="hlabel">🏨 택시 기사님께 보여줄 주소</div>';
+  h += '<div class="haddr" data-long="1" data-zh="' + esc(HOTEL.amap) + '" data-ko="숙소 주소">' + esc(HOTEL.amap) + '</div>';
+  h += copyButtons(HOTEL);
+  h += '<div class="altrow">' +
+       '<button class="cbtn apple" data-act="copy" data-v="' + esc(HOTEL.apple_alt) + '">애플맵(도로명)</button>' +
+       '<button class="cbtn google" data-act="copy" data-v="' + esc(HOTEL.google_alt) + '">구글맵(도로명)</button></div>';
+  h += '<button class="showbtn" data-act="show" data-zh="' + esc(HOTEL.amap) + '" data-ko="숙소: ' + esc(HOTEL.name) + '">🚕 기사님께 보여주기</button>';
+  h += '<div class="hwarn">⚠️ ' + esc(HOTEL.warning) + '</div>';
+  h += '<div style="margin-top:12px"><div class="hname">' + esc(HOTEL.name) + '</div><div class="hroom">' + esc(HOTEL.room) + '</div></div>';
+  h += '</div>';
+
+  h += '<div class="sec">✈️ 항공편</div>';
+  FLIGHTS.forEach((f) => {
+    h += '<div class="card flight"><div class="fl">' + esc(f.label) + '</div><div class="fno">' + esc(f.no) + '</div>' +
+         '<div class="fdate">' + esc(f.date) + '</div><div class="froute">' + esc(f.route) + '</div><div class="fbag">' + esc(f.baggage) + '</div></div>';
+  });
+
+  h += '<div class="sec">💳 결제 룰</div>';
+  PAYMENT.rules.forEach((r) => {
+    h += '<div class="pay ' + r.level + '"><div class="r">' + esc(r.rule) + '</div><div class="m">' + esc(r.method) + '</div><div class="e">예: ' + esc(r.examples) + '</div></div>';
+  });
+  h += '<p class="paynote">' + esc(PAYMENT.note) + '</p>';
+
+  h += '<div class="sec">📝 메모</div>';
+  h += '<textarea class="memo-free" id="memo" placeholder="호실 번호·예약번호 등 (이 휴대폰에만 저장, 서버에 올라가지 않음)"></textarea><div class="saved" id="saved"></div>';
+
+  h += '<div class="sec">ℹ️ 여행 정보</div>';
+  h += '<div class="card"><div>기간: ' + esc(TRIP.period) + '</div><div>인원: ' + esc(TRIP.people) + '</div><div>스타일: ' + esc(TRIP.style) + '</div></div>';
+
+  $('#infoBody').innerHTML = h;
+
+  const memo = $('#memo');
+  memo.value = store.get('memo', '');
+  let t = null;
+  memo.addEventListener('input', () => {
+    store.set('memo', memo.value); // 入力のたびに即保存
+    clearTimeout(t);
+    $('#saved').textContent = '저장됨';
+    t = setTimeout(() => { $('#saved').textContent = ''; }, 1200);
+  });
+}
+
+/* =========================================================
+   全画面モーダル（文字を画面いっぱいに表示）
+   ========================================================= */
+const modal = { open: false, rot: false, lock: null };
+
+async function requestWake() {
+  try { if (navigator.wakeLock) modal.lock = await navigator.wakeLock.request('screen'); } catch (e) { modal.lock = null; }
+}
+function releaseWake() {
+  try { if (modal.lock) modal.lock.release(); } catch (e) {}
+  modal.lock = null;
+}
+
+// 二分探索で枠に収まる最大フォントサイズを求める
+function fitModal() {
+  if (!modal.open) return;
+  const stage = $('#mstage'), inner = $('#minner'), zh = $('#mzh'), ko = $('#mko');
+  const sw = stage.clientWidth, sh = stage.clientHeight;
+  const W = modal.rot ? sh : sw;
+  const H = modal.rot ? sw : sh;
+  inner.style.width = W + 'px';
+  inner.style.height = H + 'px';
+  inner.classList.toggle('rot', modal.rot);
+  const pad = 32;
+  const availW = W - pad;
+  const availH = H - pad - ko.offsetHeight - 16;
+  zh.style.width = availW + 'px';
+  let lo = 40, hi = 260, best = 40;
+  while (lo <= hi) {
+    const m = (lo + hi) >> 1;
+    zh.style.fontSize = m + 'px';
+    if (zh.scrollWidth <= availW + 1 && zh.scrollHeight <= availH) { best = m; lo = m + 1; } else { hi = m - 1; }
+  }
+  zh.style.fontSize = best + 'px';
+}
+
+function openModal(zh, ko) {
+  $('#mzh').textContent = zh;
+  $('#mko').textContent = ko || '';
+  modal.open = true;
+  modal.rot = false;
+  $('#mrot').textContent = '가로로 보기';
+  $('#modal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  fitModal();
+  requestWake();
+}
+function closeModal() {
+  modal.open = false;
+  $('#modal').hidden = true;
+  document.body.style.overflow = '';
+  releaseWake();
+}
+
+$('#modal').addEventListener('click', (e) => {
+  if (e.target.closest('#mrot')) {
+    modal.rot = !modal.rot;
+    $('#mrot').textContent = modal.rot ? '세로로 보기' : '가로로 보기';
+    fitModal();
+    return;
+  }
+  closeModal(); // 閉じるボタン・画面のどこをタップしても閉じる
+});
+window.addEventListener('resize', fitModal);
+window.addEventListener('orientationchange', () => setTimeout(fitModal, 200));
+document.addEventListener('visibilitychange', () => {
+  // 画面復帰時に Wake Lock を再取得
+  if (document.visibilityState === 'visible' && modal.open) requestWake();
+});
+
+/* =========================================================
+   長押し → 全画面モーダル（日程の中国語住所・ホテル住所）
+   ========================================================= */
+let lp = null;
+document.addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('[data-long]');
+  if (!el) return;
+  lp = { x: e.clientX, y: e.clientY, timer: setTimeout(() => {
+    lp = null;
+    try { navigator.vibrate && navigator.vibrate(30); } catch (err) {}
+    openModal(el.dataset.zh, el.dataset.ko);
+  }, 500) };
+});
+const cancelLp = () => { if (lp) { clearTimeout(lp.timer); lp = null; } };
+document.addEventListener('pointermove', (e) => {
+  if (lp && (Math.abs(e.clientX - lp.x) > 10 || Math.abs(e.clientY - lp.y) > 10)) cancelLp();
+});
+document.addEventListener('pointerup', cancelLp);
+document.addEventListener('pointercancel', cancelLp);
+document.addEventListener('contextmenu', (e) => { if (e.target.closest('[data-long]')) e.preventDefault(); });
+
+/* =========================================================
+   イベント委譲
+   ========================================================= */
+document.addEventListener('click', (e) => {
+  const tabBtn = e.target.closest('#tabbar button');
+  if (tabBtn) { setTab(tabBtn.dataset.tab); return; }
+
+  const t = e.target.closest('[data-act]');
+  if (!t) return;
+  switch (t.dataset.act) {
+    case 'copy':
+      copyText(t.dataset.v);
+      break;
+    case 'day':
+      state.day = Number(t.dataset.day);
+      store.set('day', state.day);
+      renderPlan();
+      window.scrollTo(0, 0);
+      break;
+    case 'done': {
+      const k = 'done:' + state.day + ':' + t.dataset.i;
+      if (store.get(k, false)) store.del(k); else store.set(k, true);
+      const y = window.scrollY;
+      renderDay();
+      window.scrollTo(0, y);
+      break;
+    }
+    case 'reset': {
+      if (!confirm(state.day + '일차 체크를 모두 초기화할까요?')) return;
+      const d = DAYS.find((x) => x.day === state.day);
+      d.items.forEach((_, i) => store.del('done:' + state.day + ':' + i));
+      renderDay();
+      break;
+    }
+    case 'cat':
+      state.cat = t.dataset.cat;
+      store.set('cat', state.cat);
+      renderCats();
+      renderPhrases();
+      break;
+    case 'fav': {
+      const fav = store.get('fav', []);
+      const i = fav.indexOf(t.dataset.id);
+      if (i >= 0) fav.splice(i, 1); else fav.push(t.dataset.id);
+      store.set('fav', fav.slice());
+      renderPhrases();
+      break;
+    }
+    case 'show':
+      openModal(t.dataset.zh, t.dataset.ko);
+      break;
+  }
+});
+
+$('#q').addEventListener('input', (e) => { state.q = e.target.value; renderPhrases(); });
+
+/* =========================================================
+   初期化
+   ========================================================= */
+renderPlan();
+renderCats();
+renderPhrases();
+renderInfo();
+setTab(state.tab);
+
+// https で開かれた場合のみ Service Worker を登録（file:// では登録しない）
+if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
