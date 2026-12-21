@@ -26,7 +26,7 @@ body{
 }
 button{font-family:inherit;color:inherit;cursor:pointer}
 main{padding:0 16px calc(var(--tabh) + 28px + env(safe-area-inset-bottom))}
-.view[hidden]{display:none}
+[hidden]{display:none !important}
 h1{font-size:22px;margin:16px 0 8px}
 
 /* ===== 上部固定エリア ===== */
@@ -37,9 +37,6 @@ h1{font-size:22px;margin:16px 0 8px}
 .chip small{display:block;font-size:12px;font-weight:600;color:var(--sub)}
 .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .chip.on small{color:#DDE7FF}
-.chip.gray{background:#EEE;color:#888;border-color:#E2E2E2}
-.chip.gray.on{background:#777;border-color:#777;color:#fff}
-.chip.gray.on small{color:#EEE}
 .chip .today{display:inline-block;margin-left:4px;font-size:11px;padding:0 5px;border-radius:6px;background:var(--warn);color:#fff;vertical-align:1px}
 
 .dayhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 10px}
@@ -47,6 +44,7 @@ h1{font-size:22px;margin:16px 0 8px}
 .smallbtn{flex:0 0 auto;min-height:44px;padding:0 12px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:14px;font-weight:700;color:var(--sub)}
 
 .banner{background:var(--notice);border:1px solid #E8D46A;border-radius:12px;padding:12px 14px;font-weight:700;margin-bottom:12px}
+.banner div+div{margin-top:4px}
 
 /* ===== カード ===== */
 .card{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
@@ -58,70 +56,106 @@ h1{font-size:22px;margin:16px 0 8px}
 .check span{width:28px;height:28px;border:2px solid #999;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff}
 .check[aria-pressed="true"] span{background:var(--accent);border-color:var(--accent)}
 .ptitle{font-size:22px;font-weight:800;line-height:1.3;margin:2px 0 4px}
+.pzhname{font-size:15px;color:var(--sub);margin:-2px 0 6px;word-break:break-all}
 .memo{font-size:16px;color:var(--text);margin:0 0 4px}
-.memo.warn{color:var(--warn);font-weight:700}
+.memo.warn,.pmemo.warn{color:var(--warn);font-weight:700}
+.move{font-size:15px;font-weight:700;color:#003FB8;background:#EAF1FF;border-radius:10px;padding:8px 10px;margin:6px 0 4px}
+.mustTaxi{display:inline-block;font-size:13px;font-weight:800;color:#fff;background:var(--warn);border-radius:6px;padding:1px 8px;margin:2px 0 4px}
 .place{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
-.place:first-of-type{border-top:0;padding-top:4px}
-.pname{font-size:16px;font-weight:800;margin-bottom:8px}
+.place.first{border-top:0;padding-top:4px;margin-top:8px}
+.pname{font-size:16px;font-weight:800;margin-bottom:2px}
 .pname::before{content:"📍 "}
+.pmemo{font-size:14px;color:var(--sub);margin:0 0 4px}
 
-.copyrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.copyrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.copyrow.c2,.copyrow.c4{grid-template-columns:1fr 1fr}
 .cbtn{min-height:48px;border-radius:10px;font-size:17px;font-weight:800;letter-spacing:-.3px;padding:0 4px;border:2px solid transparent;line-height:1.1}
 .cbtn.amap{background:var(--accent);color:#fff}
+.cbtn.addr{background:#fff;color:var(--accent);border-color:var(--accent)}
 .cbtn.apple{background:#111;color:#fff}
 .cbtn.google{background:#fff;color:#333;border-color:#BBB}
 .cbtn:active{transform:scale(.97)}
-.altrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.altrow .cbtn{font-size:14px;min-height:44px}
+.altrow{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+.altrow .cbtn{font-size:15px;min-height:44px}
 
 .preview{margin-top:8px;font-size:13px;color:var(--sub);background:var(--soft);border-radius:8px;padding:8px 10px;line-height:1.45;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;word-break:break-all}
 .preview b{color:var(--text);font-size:15px}
 .preview .hint{display:block;font-size:12px;color:#888;margin-top:2px}
 
-.ncat{font-size:20px;font-weight:800;margin:16px 0 8px}
-.nmemo{font-size:15px;margin:0 0 6px}
-.nwarn{font-size:15px;color:var(--warn);font-weight:700;margin:0 0 6px}
-.area{display:inline-block;font-size:13px;font-weight:800;color:var(--accent);background:#E8EFFF;border-radius:6px;padding:1px 8px;margin-bottom:4px}
-.excluded{background:#F2F2F2;border-color:#E0E0E0;text-align:center;padding:32px 16px}
-.excluded .big{font-size:22px;font-weight:800;margin-bottom:6px}
+/* ===== 折りたたみ（プランB・地下鉄バックアップ） ===== */
+details.fold{border:2px solid var(--line);border-radius:14px;margin:16px 0 12px;background:#fff}
+details.fold>summary{list-style:none;min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:18px;font-weight:800;cursor:pointer}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"▼";font-size:13px;color:var(--sub)}
+details.fold[open]>summary::after{content:"▲"}
+details.fold .fbody{padding:0 12px 4px}
+details.fold.rain{border-color:#7DA7FF}
+details.fold.rain>summary{color:#003FB8}
+details.fold.subway{border-color:#9AD3A8}
+details.fold.subway>summary{color:var(--green)}
+.subhead{font-size:15px;font-weight:800;color:var(--sub);margin:14px 0 6px}
+
+/* 地下鉄バックアップ行 */
+.trn{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.trn .seg{font-size:16px;font-weight:800}
+.trn .orig{font-size:14px;color:var(--sub);margin-top:2px}
+.trn .orig.must{color:var(--warn);font-weight:800}
+.trn .bk{font-size:16px;font-weight:700;color:var(--green);margin-top:4px;word-break:break-all}
+.trn .bk::before{content:"🚇 "}
 
 /* ===== 会話タブ ===== */
 .search{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;font-size:17px;font-family:inherit;background:#fff;color:var(--text);-webkit-appearance:none;appearance:none}
 .search:focus{outline:none;border-color:var(--accent)}
-.sticky .chips{margin-top:8px}
+.search+.chips{margin-top:8px}
 .plist{list-style:none;margin:10px 0 0;padding:0}
 .pitem{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
 .pbody{flex:1;min-width:0;text-align:left;background:transparent;border:0;padding:14px 4px 14px 0}
 .pzh{font-size:22px;font-weight:800;line-height:1.35;word-break:break-all}
 .pko{font-size:15px;color:var(--sub);margin-top:3px}
-.tag{display:inline-block;font-size:12px;font-weight:700;color:#666;background:#EEE;border-radius:6px;padding:1px 7px;margin-top:5px}
 .pnote{font-size:14px;color:#777;margin-top:3px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#666;background:#EEE;border-radius:6px;padding:1px 7px;margin-top:5px}
 .star{flex:0 0 52px;border:0;background:transparent;font-size:26px;color:#C8C8C8;padding:0}
 .star[aria-pressed="true"]{color:#F5B400}
 .empty{text-align:center;color:var(--sub);padding:40px 0}
 
-/* ===== 宿泊・メモタブ ===== */
+/* ===== 場所タブ ===== */
+.ncat{font-size:20px;font-weight:800;margin:16px 0 8px}
+.nmemo{font-size:15px;margin:0 0 6px}
+.nwarn{font-size:15px;color:var(--warn);font-weight:700;margin:0 0 6px}
+.grouphead{font-size:17px;font-weight:800;margin:20px 0 8px;padding-left:10px;border-left:4px solid var(--accent)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.area{display:inline-block;font-size:13px;font-weight:800;color:var(--accent);background:#E8EFFF;border-radius:6px;padding:1px 8px}
+.bdg{display:inline-block;font-size:13px;font-weight:800;border-radius:6px;padding:1px 8px}
+.bdg.fix{background:var(--accent);color:#fff}
+.bdg.main{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.bdg.bk{background:#EEE;color:#555}
+
+/* ===== 宿泊・交通タブ ===== */
 .hotel{border:2px solid var(--accent);padding:16px}
 .hlabel{font-size:14px;font-weight:800;color:var(--accent)}
 .hname{font-size:17px;font-weight:700;margin:2px 0}
 .hroom{font-size:15px;color:var(--sub)}
-.haddr{font-size:30px;font-weight:900;line-height:1.3;margin:12px 0 14px;word-break:break-all;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.haddr{font-size:30px;font-weight:900;line-height:1.3;margin:12px 0 14px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .showbtn{width:100%;min-height:56px;margin-top:10px;border-radius:12px;border:0;background:#000;color:#fff;font-size:18px;font-weight:800}
+.hwarn{margin-top:12px;color:var(--warn);font-weight:700;font-size:15px}
 .hsub{font-size:16px;font-weight:800;margin:16px 0 6px}
 .hsub small{font-size:12px;font-weight:600;color:var(--sub);margin-left:4px}
 .hlist{margin:0;padding-left:22px;font-size:16px}
 .hlist li{margin-bottom:4px}
+.hlist li.warn{color:var(--warn);font-weight:700}
 .priv{background:#FAFAFA}
 .plabel{display:block;font-size:14px;font-weight:700;color:var(--sub);margin:8px 0 4px}
 .pinput{width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:0 12px;font-size:18px;font-family:inherit;color:var(--text);background:#fff;-webkit-appearance:none}
 .pinput:focus{outline:none;border-color:var(--accent)}
-.hwarn{margin-top:12px;color:var(--warn);font-weight:700;font-size:15px}
-.sec{font-size:18px;font-weight:800;margin:22px 0 10px}
+.sec{font-size:18px;font-weight:800;margin:24px 0 10px}
+.step{display:flex;gap:10px;margin-bottom:10px}
+.step .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.step .t{flex:1;font-size:16px}
+.step .t b{display:block}
 .flight .fl{font-size:14px;font-weight:800;color:var(--accent)}
-.flight .fno{font-size:24px;font-weight:900}
+.flight .fno{font-size:22px;font-weight:900}
 .flight .fdate{font-size:15px;color:var(--sub)}
 .flight .froute{font-size:17px;font-weight:700;margin-top:4px}
-.flight .fbag{font-size:14px;color:var(--sub);margin-top:2px}
 .pay{border-radius:12px;padding:12px 14px;margin-bottom:8px;color:#fff}
 .pay.low{background:var(--accent)}
 .pay.high{background:var(--green)}
@@ -145,7 +179,6 @@ textarea.memo-free:focus{outline:none;border-color:var(--accent)}
 
 /* ===== 全画面モーダル ===== */
 .modal{position:fixed;inset:0;z-index:50;background:#000;color:#fff;display:flex;flex-direction:column}
-.modal[hidden]{display:none}
 .mstage{position:relative;flex:1;overflow:hidden}
 .minner{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;transform:translate(-50%,-50%)}
 .minner.rot{transform:translate(-50%,-50%) rotate(90deg)}
@@ -154,7 +187,6 @@ textarea.memo-free:focus{outline:none;border-color:var(--accent)}
 .mopen-ko{font-size:14px;color:#888;margin-top:4px}
 .mzh{font-weight:900;line-height:1.25;text-align:center;word-break:normal;overflow-wrap:anywhere;font-size:40px}
 .mext{flex:0 0 auto;width:100%;text-align:center;margin-top:16px;padding-top:14px;border-top:2px solid #333}
-.mext[hidden]{display:none}
 .mext-zh{font-weight:900;color:#7FD4FF;white-space:nowrap;line-height:1.2;font-size:30px}
 .mext-ko{font-size:14px;color:#888;margin-top:4px}
 .mko{flex:0 0 auto;margin-top:16px;color:#AAA;font-size:16px;text-align:center}
@@ -173,6 +205,12 @@ textarea.memo-free:focus{outline:none;border-color:var(--accent)}
     <div id="dayBody"></div>
   </section>
 
+  <!-- 🛍 場所タブ -->
+  <section id="view-place" class="view" hidden>
+    <div class="sticky"><div class="chips" id="placeChips"></div></div>
+    <div id="placeBody"></div>
+  </section>
+
   <!-- 💬 会話タブ -->
   <section id="view-talk" class="view" hidden>
     <div class="sticky">
@@ -182,13 +220,7 @@ textarea.memo-free:focus{outline:none;border-color:var(--accent)}
     <ul class="plist" id="plist"></ul>
   </section>
 
-  <!-- 🛍 周辺タブ -->
-  <section id="view-near" class="view" hidden>
-    <div class="sticky" id="nearSticky"><div class="chips" id="nearChips"></div></div>
-    <div id="nearBody"></div>
-  </section>
-
-  <!-- 🏨 宿泊・メモタブ -->
+  <!-- 🏨 宿泊・交通タブ -->
   <section id="view-info" class="view" hidden>
     <div id="infoBody"></div>
   </section>
@@ -196,9 +228,9 @@ textarea.memo-free:focus{outline:none;border-color:var(--accent)}
 
 <nav class="tabbar" id="tabbar">
   <button data-tab="plan"><span class="ic">📅</span>일정</button>
+  <button data-tab="place"><span class="ic">🛍</span>장소</button>
   <button data-tab="talk"><span class="ic">💬</span>회화</button>
-  <button data-tab="near"><span class="ic">🛍</span>주변</button>
-  <button data-tab="info"><span class="ic">🏨</span>숙소·메모</button>
+  <button data-tab="info"><span class="ic">🏨</span>숙소·교통</button>
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -224,204 +256,361 @@ textarea.memo-free:focus{outline:none;border-color:var(--accent)}
 
 /* =========================================================
    データ（すべて内蔵・外部リクエストなし）
+   ※ 予約番号・部屋番号・連絡先・便名は公開しない（端末ローカル入力のみ）
    ========================================================= */
 
 const TRIP = {
   period: '2026-12-28(월) ~ 2027-01-01(금)',
-  people: '성인 3명 (60대 부모님 동반)',
-  style: '체력 최소화, 디디 택시 위주'
+  people: '성인 3명',
+  style: '무환승 지하철 + 도보 중심, 택시는 필수 구간만 최소화'
 };
 
-const FLIGHTS = [
-  { label: '가는 편', no: '대한항공', date: '2026-12-28(월)', route: '08:25 GMP 김포 → 09:45 SHA 홍차오 T1', baggage: '수하물 1개/인' },
-  { label: '오는 편', no: '대한항공', date: '2027-01-01(금)', route: '10:55 SHA 홍차오 T1 → 14:00 GMP 김포', baggage: '수하물 1개/인' }
-];
-
-const PAYMENT = {
-  rules: [
-    { level: 'low',  rule: '건당 200위안 이하', method: '알리페이 (Wise 연동)', examples: '디디, 카페, 간식' },
-    { level: 'high', rule: '건당 200위안 초과', method: '카카오페이 (Alipay+ 가맹점 바코드 스캔, 3% 수수료 면제)', examples: '대형 식당, 따룬파 마트' }
-  ],
-  note: '현금 불필요. 모든 지도 앱은 중국어 주소 복사 활용.'
-};
+// モーダル最上部に常に表示する固定オープニング文
+const OPENING = { zh: '您好，我不会说中文。', ko: '안녕하세요, 저는 중국어를 못 합니다.' };
+// 宿泊先を見せる時に住所の下へ追加表示（DiDi の乗車確認用・電話番号下4桁）
+const TAIL = { zh: '我的手机尾号是：0347。', ko: '제 휴대폰 번호 뒷자리는 0347입니다.' };
 
 const HOTEL = {
   name: 'The Bund River View Prelude Apartment',
-  room: '복합단지 내 레지던스 · 호실 번호는 아래 메모에 적어 두세요',
+  zh: '恒升半岛国际中心',
   amap: '上海市虹口区吴淞路205号 恒升半岛国际中心',
   apple: '吴淞路205号 恒升半岛国际中心',
   google: '205 Wusong Rd, Hongkou District, Shanghai',
   google_alt: 'Hengsheng Peninsula International Hotel',
   room: '복합단지 내 레지던스 · 12층 24시간 프론트',
-  warning: '武昌路258号는 지하 주차장 입구! 택시 하차는 吴淞路205号. 1층 桔子酒店 프론트로 가지 말 것.',
-  // 入室手順（部屋番号は公開ファイルに含めない）
+  warning: '武昌路258号는 지하주차장 입구 — 절대 입력 금지! 택시 하차는 吴淞路205号. 1층 桔子酒店(오렌지호텔) 프론트로 가지 말 것.',
   entry: [
-    '위쪽 금색 「205」 문패가 있는 유리 정문으로 들어가 직진',
-    '왼쪽 초록색 「丰巢」 택배함을 지나서',
-    '가운데 엘리베이터로 12층 (카드키 불필요)',
+    '위쪽 금색 「205」 문패가 있는 유리 정문으로 입장',
+    '직진하면서 왼쪽 초록색 「丰巢」 택배함 통과',
+    '가운데 엘리베이터로 12층 직행 (카드키 불필요)',
     '12층 24시간 프론트 (호실 번호는 아래 🔒 비공개 정보)'
   ],
   terms: [
-    '여권 실물로 숙박 등록',
-    '보증금 없음',
-    '오전 도착·퇴실 후 무료 짐 보관',
-    '1/1 이른 퇴실: 집사에게 메시지로 알리고 바로 출발'
+    '여권 실물로 숙박 등록 필수',
+    '보증금 없음 (免押金)',
+    '체크인(14:00) 전 · 체크아웃(12:00) 후 무료 짐 보관',
+    '1/1 07:30~08:00 퇴실 시 집사에게 메시지 통보 후 바로 출발'
+  ],
+  subway: [
+    '10·12호선 天潼路站 — 도보 약 800~840m (12~14분)',
+    '2·10호선 南京东路站 — 도보 약 1.2km'
   ]
 };
 
-// 'HOTEL' はホテル情報を参照する目印
-const DAYS = [
-  { day: 1, date: '2026-12-28', label: '12/28(월)', title: '북와이탄 · 예원 야경 · 외탄', items: [
-    { time: '09:45 ~ 10:45', title: '홍차오 국제공항 T1 도착', memo: '입국 수속 후 픽업 미팅 또는 디디 (P1 주차장 B2)', places: [
-      { name: '홍차오 공항 T1', amap: '上海虹桥国际机场1号航站楼', apple: '上海虹桥国际机场1号航站楼', google: 'Shanghai Hongqiao International Airport Terminal 1' } ] },
-    { time: '10:45 ~ 11:20', title: '숙소 도착 · 짐 보관', memo: '14:00 체크인 전 짐 보관 (호스트 확인)', places: ['HOTEL'] },
-    { time: '11:30 ~ 13:00', title: '사계민복 외백도교점 (점심)', memo: '베이징덕 / 10:30부터 번호표 발급 (오픈 직후 받기)', places: [
-      { name: '사계민복 외백도교점', amap: '四季民福烤鸭店(外滩外白渡桥店)', apple: '四季民福烤鸭店 外白渡桥店', google: '130 Wusong Rd, Hongkou' } ] },
-    { time: '13:00 ~ 14:30', title: '북와이탄 항해공원 · 매너커피', memo: '외백도교 거쳐 강변 평지 산책 / 텀블러 지참 시 커피 5위안 할인', places: [
-      { name: '북와이탄 항해공원', amap: '北外滩航海公园', apple: '北外滩国客中心', google: 'North Bund Green Land' },
-      { name: '매너커피 (백옥란광장)', amap: '东长治路588号', apple: 'Manner Coffee 白玉兰广场', google: 'Manner Coffee Baiyulan Plaza' } ] },
-    { time: '14:30 ~ 16:00', title: '숙소 휴식 또는 따룬파 1차 장보기', memo: '부모님 컨디션 따라 휴식 우선 / 마트 09:00~22:00', places: [
-      { name: '따룬파 핑싱관점', amap: '大润发(平型关店)', apple: '大润发 平型关店', google: "11 Yujinggang Rd, Jing'an" } ] },
-    { time: '16:20 ~ 17:45', title: '호공관 외탄·예원점 (이른 저녁)', memo: '강변 뷰 (외탄 22호 2층) / 200위안 초과 시 카카오페이', places: [
-      { name: '호공관', amap: '沪公馆·上海菜(外滩豫园店)', apple: '外滩22号', google: 'The Bund No. 22' } ] },
-    { time: '17:50 ~ 19:00', title: '예원 옛거리 야경', memo: '※월요일은 예원 유료 정원 휴관! 외부 상점가 조명만 감상', places: [
-      { name: '예원 옛거리', amap: '豫园老街', apple: '豫园老街', google: 'Yuyuan Old Street' } ] },
-    { time: '19:10 ~ 20:30', title: '월도프 아스토리아 · 외탄 · 난징동루', memo: '로비 트리 관람 후 외탄 야경 산책 / 체력 따라 난징동루 선택', places: [
-      { name: '월도프 아스토리아', amap: '上海外滩华尔道夫酒店', apple: '上海外滩华尔道夫酒店', google: 'Waldorf Astoria Shanghai on the Bund' },
-      { name: '외탄', amap: '外滩', apple: '外滩', google: 'The Bund' },
-      { name: '난징동루', amap: '南京东路步行街', apple: '南京东路步行街', google: 'Nanjing Road Pedestrian Street' } ] },
-    { time: '20:30 ~', title: '숙소 복귀', memo: '디디로 우쑹루 205호(吴淞路205号) 하차 — 무창루 258호는 지하주차장 입구', places: ['HOTEL'] }
-  ]},
-  { day: 2, date: '2026-12-29', label: '12/29(화)', title: '임시정부 · 프랑스 조계지 · 정안사', items: [
-    { time: '09:40 ~ 10:30', title: '대한민국 임시정부 유적지', memo: '★여권 실물 필수 지참', places: [
-      { name: '임시정부 유적지', amap: '大韩民国临时政府旧址', apple: '大韩民国临时政府旧址', google: '306 Madang Rd, Huangpu' } ] },
-    { time: '10:40 ~ 12:15', title: '신천지 · 점도덕 (점심)', memo: '딤섬 (홍미창펀 등) / 신천지 남리 산책 겸 환우회점 이용', places: [
-      { name: '점도덕 환우회점', amap: '点都德(中海环宇荟店)', apple: '点都德 中海环宇荟店', google: '838 Huangpi Rd S, Huangpu' },
-      { name: '신천지', amap: '上海新天地', apple: '新天地', google: 'Xintiandi' } ] },
-    { time: '12:20 ~ 13:20', title: '시난 맨션', memo: '디디 이동, 근대 양옥 거리 가벼운 산책', places: [
-      { name: '시난 맨션', amap: '思南公馆', apple: '思南公馆', google: 'Sinan Mansions' } ] },
-    { time: '13:30 ~ 14:20', title: '티엔즈팡', memo: '디디 이동, 기념품·골목 구경 (무리 금지)', places: [
-      { name: '티엔즈팡', amap: '田子坊', apple: '田子坊', google: 'Tianzifang' } ] },
-    { time: '14:30 ~ 15:20', title: '우캉루 · 우캉맨션', memo: '디디 이동, 포토존 촬영 후 카페 휴식', places: [
-      { name: '우캉맨션', amap: '武康大楼', apple: '武康大楼', google: 'Wukang Mansion' } ] },
-    { time: '15:30 ~ 16:10', title: 'WYSH 페이위에리', memo: '디디 이동, 쉬어가기 좋은 복합 문화공간', places: [
-      { name: 'WYSH 페이위에리', amap: 'WYSH翡悦里', apple: 'WYSH翡悦里', google: '168 Wuyi Rd, Changning' } ] },
-    { time: '16:15 ~ 16:45', title: '정안사', memo: '운영 07:30~17:00, 입장 마감 전 도착 (외관 위주도 OK)', places: [
-      { name: '정안사', amap: '静安寺', apple: '静安寺', google: "Jing'an Temple" } ] },
-    { time: '16:50 ~ 18:15', title: '싱예 타이구후이 인근 (이른 저녁)', memo: '※4일차 오후와 중복 구역 (타 식당 변경 가능)', places: [
-      { name: '싱예 타이구후이', amap: '兴业太古汇', apple: '兴业太古汇', google: 'HKRI Taikoo Hui' } ] },
-    { time: '18:30 ~', title: '숙소 복귀', memo: '디디 택시', places: ['HOTEL'] }
-  ]},
-  { day: 3, date: '2026-12-30', label: '12/30(수)', title: '우전(乌镇) 당일 투어 — 별도 진행', excluded: true, items: [] },
-  { day: 4, date: '2026-12-31', label: '12/31(목)', title: '루자쭈이 · 난징시루 · 마트 2차',
-    notice: '※연말 밤 외탄·난징동루는 대규모 인파 통제 + 택시 마비. 19:30 이전 숙소 복귀 유지!', items: [
-    { time: '10:00', title: '숙소 출발 → 푸둥 루자쭈이', memo: '전날 투어 피로 고려해 여유 출발 (디디)', places: [
-      { name: 'IFC 몰', amap: '上海国金中心商场', apple: '上海国金中心商场', google: 'IFC Mall Shanghai' } ] },
-    { time: '10:30 ~ 12:00', title: '루자쭈이 IFC 몰 (이른 점심)', memo: '영업 10:00~22:00, 점심 피크 전 식사', places: [
-      { name: 'IFC 몰', amap: '上海国金中心商场', apple: '上海国金中心商场', google: 'IFC Mall Shanghai' } ] },
-    { time: '12:00 ~ 13:15', title: '동방명주 원형육교 · 루자쭈이 중앙녹지', memo: '낮 마천루 기념사진 + 평지 산책 (공원 05:00~22:00)', places: [
-      { name: '동방명주', amap: '东方明珠广播电视塔', apple: '东方明珠', google: 'Oriental Pearl Tower' },
-      { name: '루자쭈이 중앙녹지', amap: '陆家嘴中心绿地', apple: '陆家嘴中心绿地', google: 'Lujiazui Central Green Space' } ] },
-    { time: '13:15 ~ 14:00', title: '장위안', memo: '디디로 푸시 복귀, 스쿠먼 거리 산책', places: [
-      { name: '장위안', amap: '张园', apple: '张园', google: 'Zhangyuan' } ] },
-    { time: '14:00 ~ 16:30', title: '싱예 타이구후이', memo: '실내 위주 — 루이비통호(路易号), 스타벅스 리저브, 전기차 전시장', places: [
-      { name: '싱예 타이구후이', amap: '兴业太古汇', apple: '兴业太古汇', google: 'HKRI Taikoo Hui' } ] },
-    { time: '16:30 ~ 17:45', title: '싱예 타이구후이 내 식당 (이른 저녁)', memo: '200위안 초과 시 카카오페이', places: [
-      { name: '싱예 타이구후이', amap: '兴业太古汇', apple: '兴业太古汇', google: 'HKRI Taikoo Hui' } ] },
-    { time: '18:00 ~ 19:15', title: '따룬파 핑싱관점 (2차 장보기)', memo: '귀국 선물·간식 / 카카오페이 / 09:00~22:00', places: [
-      { name: '따룬파 핑싱관점', amap: '大润发(平型关店)', apple: '大润发 平型关店', google: "11 Yujinggang Rd, Jing'an" } ] },
-    { time: '19:30 ~', title: '숙소 복귀 · 짐 패킹', memo: '보조배터리 기내 전용, 액체류 위탁 분리', places: ['HOTEL'] }
-  ]},
-  { day: 5, date: '2027-01-01', label: '1/1(금)', title: '귀국', items: [
-    { time: '07:30 ~ 08:00', title: '체크아웃 → 홍차오 공항 T1', memo: '신정 연휴 첫날, 최소 2시간 전 도착 (디디 약 35~50분)', places: [
-      { name: '홍차오 공항 T1', amap: '上海虹桥国际机场1号航站楼', apple: '上海虹桥国际机场1号航站楼', google: 'Shanghai Hongqiao International Airport Terminal 1' } ] },
-    { time: '08:45 ~ 10:55', title: '출국 수속 및 탑승', memo: '대한항공 (10:55 출발 → 14:00 김포 도착)', places: [] }
-  ]}
+const FLIGHTS = [
+  { label: '가는 편', no: '대한항공', date: '2026-12-28(월)', route: '08:25 GMP 김포 → 09:45 SHA 홍차오 T1' },
+  { label: '오는 편', no: '대한항공', date: '2027-01-01(금)', route: '10:55 SHA 홍차오 T1 → 14:00 GMP 김포' }
 ];
 
+const PAYMENT = {
+  rules: [
+    { level: 'low',  rule: '건당 200위안 이하', method: '알리페이 (Wise 충전) 우선', examples: '디디, 카페, 간식, 지하철' },
+    { level: 'high', rule: '건당 200위안 초과', method: '카카오페이 (Alipay+ 바코드) 또는 분할 결제', examples: '대형 식당, 따룬파 마트' }
+  ],
+  note: '현금 불필요. 지도 앱에는 중국어 이름·주소를 복사해 붙여넣기.'
+};
+
+const SUBWAY_INFO = [
+  '결제: 알리페이 「乘车码」 / 해외 Visa·Mastercard 컨택리스 터치 / 현금 모두 가능',
+  '요금 (2026-12-01 개편): 기본 3위안 (0~4km), 1일권 24위안',
+  '매 역 짐 X-ray 보안검색 있음',
+  '10호선 天潼路站 홍차오 방면: 첫차 05:46 / 막차 평일 23:06, 금·토 00:21',
+  '※휴일 시간 변동 가능 — 전날 고덕지도에서 확인'
+];
+
+const TAXI_MANUAL = [
+  { t: '1단계', d: '알리페이 안의 DiDi로 호출' },
+  { t: '2단계 (5~10분 지연·취소 시)', d: '「高德打车」 (고덕지도 다중 플랫폼 동시 호출) 실행 → 快车 외에 「出租车」(일반 택시) · 「优享」 · 「专车」 동시 체크' },
+  { t: '3단계', d: '정체 구간을 벗어나 큰길가나 대형 쇼핑몰·호텔 승하차 구역(「上车点」)으로 이동해 재호출 → 그래도 안 되면 지하철 백업 루트로 즉시 전환' }
+];
+
+// 地下鉄バックアップ（days: 該当する日次）
+const TRANSIT = [
+  { days: [1], seg: '홍차오 T1 → 숙소 (12/28 입국)', orig: '사전 예약 픽업', bk: '10호선 직통 虹桥1号航站楼站 → 天潼路站' },
+  { days: [1], seg: '숙소 ↔ 예원·외탄·난징동루', orig: '도보 (선택 택시)', bk: '10호선 직통 天潼路站 ↔ 南京东路 (1정거장) / 豫园 (2정거장)' },
+  { days: [2], seg: '숙소 → 임시정부 (오전)', orig: '10호선 직통', bk: '10호선 직통 4정거장 天潼路站 → 一大会址·新天地站' },
+  { days: [2], seg: '신천지·중해환우회 → 티엔즈팡', orig: '9호선 직통', bk: '9호선 직통 1정거장 马当路站 → 打浦桥站' },
+  { days: [2], seg: '티엔즈팡 → 우캉맨션', orig: '★필수 택시 1회', must: true, bk: '打浦桥 9호선 → 徐家汇 11호선 환승 → 交通大学站' },
+  { days: [2], seg: '안푸루 → 정안사·케리센터 (오후)', orig: '7호선 직통', bk: '7호선 직통 1정거장 常熟路站 → 静安寺站' },
+  { days: [2], seg: '정안사 → 숙소 (저녁)', orig: '2호선 직통 (선택 택시)', bk: '2호선 직통 3정거장 静安寺站 → 南京东路站 (도보 약 1.2km)' },
+  { days: [3], seg: '숙소 → 신세계성 미팅 (12:10)', orig: '2호선 직통', bk: '2호선 직통 1정거장 南京东路站 → 人民广场站' },
+  { days: [4], seg: '숙소 → 루자쭈이 IFC (오전)', orig: '2호선 직통', bk: '2호선 직통 1정거장 南京东路站 → 陆家嘴站' },
+  { days: [4], seg: '루자쭈이 → 장위안·싱예 타이구후이', orig: '2호선 직통', bk: '2호선 직통 3정거장 陆家嘴站 → 南京西路站' },
+  { days: [4], seg: '싱예 타이구후이 → 따룬파 마트', orig: '12→8호선 환승', bk: '南京西路 12호선 → 曲阜路 8호선 환승 → 西藏北路站 (1번 출구 도보 약 350~490m)' },
+  { days: [4], seg: '따룬파 → 숙소 (저녁 짐 이동)', orig: '★필수 택시 1회', must: true, bk: '西藏北路 8호선 → 曲阜路 12호선 환승 → 天潼路站 (19:30 이전 출발 권장)' },
+  { days: [5], seg: '숙소 → 홍차오 T1 (1/1 신정 새벽)', orig: '사전 예약 샌딩', bk: '10호선 직통 天潼路站 → 虹桥1号航站楼站 (첫차 05:46 / 07:30 이전 탑승 권장)' }
+];
+
+/* ----- 場所マスタ（ko: 韓国語表示名 / zh: 中国語名 / amap: 高德・DiDi 検索語（省略時 zh）/ addr: 中国語住所） ----- */
+const P = {
+  t1:        { ko: '홍차오 공항 T1', zh: '上海虹桥国际机场1号航站楼', google: 'Shanghai Hongqiao International Airport Terminal 1' },
+  sijimin:   { ko: '사계민복 외백도교점', zh: '四季民福烤鸭店(外滩外白渡桥店)', addr: '上海市虹口区吴淞路130号', apple: '四季民福烤鸭店 外白渡桥店', google: '130 Wusong Rd, Hongkou', memo: '10:30~21:30 / 「美味不用等」 10:30·16:30 대기표 오픈' },
+  northbund: { ko: '북와이탄 수변공원', zh: '北外滩航海公园', apple: '北外滩国客中心', google: 'North Bund Green Land' },
+  manner:    { ko: 'Manner Coffee 북와이탄 유리온실점', zh: 'Manner Coffee(北外滩国客滨江玻璃房店)', amap: 'Manner 北外滩国客滨江', memo: '텀블러 지참 5위안 할인, 강변 유리 카페' },
+  hugong:    { ko: '호공관 외탄·예원점', zh: '沪公馆·上海菜(外滩豫园店)', addr: '上海市黄浦区中山东二路22号 外滩22号2层', apple: '外滩22号', google: 'The Bund No. 22', memo: '강변 창가 요청 권장 (회화 탭 문장)' },
+  yuyuan:    { ko: '예원 옛거리', zh: '豫园老街', google: 'Yuyuan Old Street' },
+  bund:      { ko: '외탄', zh: '外滩', google: 'The Bund' },
+  njd:       { ko: '난징동루 보행자거리', zh: '南京东路步行街', google: 'Nanjing Road Pedestrian Street' },
+  raffles:   { ko: '북와이탄 래플스시티', zh: '北外滩来福士', addr: '上海市虹口区东大名路999号', memo: '10:00~22:00 / 12호선 提篮桥역 연결 / ※구글맵은 인민광장점 혼동 주의' },
+  bfc:       { ko: 'BFC 외탄금융센터', zh: 'BFC外滩金融中心', addr: '上海市黄浦区中山东二路600号', memo: '강변 실내 복합몰' },
+  peace:     { ko: '화평반점 재스민 라운지', zh: '和平饭店 茉莉酒廊', addr: '上海市黄浦区南京东路20号', memo: '07:00~10:30 / 14:00~17:00 안내 (클래식 라운지)' },
+  oldtea:    { ko: '라오상하이 찻집', zh: '老上海茶馆', addr: '上海市黄浦区方浜中路385号', memo: '09:00~21:00 / 전통 실내 다관' },
+  firstfood: { ko: '제일식품상점', zh: '上海市第一食品商店', addr: '上海市黄浦区南京东路720号', memo: '09:30~22:00 / 전통 간식·육포·선물세트' },
+  sanyang:   { ko: '삼양남화점', zh: '三阳南货店', addr: '上海市黄浦区南京东路630号', memo: '전통 과자·육가공 노포 (시간은 고덕에서 확인)' },
+  intlbake:  { ko: '국제반점 베이커리', zh: '国际饭店西饼屋', addr: '上海市黄浦区黄河路28号', memo: '나비파이(蝴蝶酥) 유명, 대기 여부 확인' },
+  lilian:    { ko: '릴리안 에그타르트 신세계점', zh: '莉莲蛋挞(新世界店)', addr: '上海市黄浦区南京西路2-68号 新世界城', memo: '다수 매장 10:00~22:00 / 에그타르트 간식' },
+  kaisiling: { ko: '카이쓰링 (노포 양과점)', zh: '凯司令', addr: '上海市静安区南京西路1001号', memo: '09:00~22:00' },
+  laiyifen:  { ko: '라이이펀 (건과·스낵)', zh: '来伊份', addr: '上海市静安区江宁路103号', memo: '소포장 건과·스낵류' },
+  aldi:      { ko: '알디 ALDI', zh: '奥乐齐 ALDI', addr: '上海市静安区江宁路428号', memo: '생수·과일·간식 슈퍼' },
+  rtmart:    { ko: '따룬파 핑싱관점', zh: '大润发(平型关店)', addr: '上海市静安区俞泾港路11号', apple: '大润发 平型关店', google: "11 Yujinggang Rd, Jing'an", memo: '09:00~22:00 안내 / 8호선 西藏北路 1번 출구 도보 350~490m / ※반드시 俞泾港路11号로 입력' },
+  jiuguang:  { ko: '지우광백화점 B1 식품관', zh: '久光百货 B1 鲜品馆', amap: '久光百货 静安', addr: '上海市静安区南京西路1618号', memo: '10:00~22:00 / 대형 식품관, 정안사 지하 4몰 연결' },
+  reel:      { ko: '루이어우 백화점', zh: '芮欧百货', addr: '上海市静安区南京西路1601号', memo: '10:00~22:00 / 정안사 지하 연결' },
+  cpjingan:  { ko: 'CP 정안', zh: 'CP静安', memo: '정안사 지하 4몰 연결 구역' },
+  kerry:     { ko: '정안 케리센터', zh: '静安嘉里中心', memo: '정안사 지하 4몰 연결 구역' },
+  xtdfash:   { ko: '신천지 패션 (1·2기)', zh: '新天地时尚', addr: '上海市黄浦区马当路245号', memo: '10:00~22:00 / TWINKLE TOWN 실내 연결' },
+  zhangyuan: { ko: '장위안', zh: '张园', addr: '上海市静安区威海路590弄', google: 'Zhangyuan', memo: '역사 건축 복합거리 (茂名北路 쪽 입구도 있음)' },
+  xintiandi: { ko: '신천지', zh: '上海新天地', apple: '新天地', google: 'Xintiandi', memo: '13DE MARZO TWINKLE TOWN 연말 거리 (2026.11.26~2027.01.03)' },
+  kpg:       { ko: '대한민국 임시정부 유적지', zh: '大韩民国临时政府旧址', google: '306 Madang Rd, Huangpu' },
+  diandude:  { ko: '점도덕 중해환우회점', zh: '点都德(中海环宇荟店)', addr: '上海市黄浦区黄陂南路838弄 B125号', apple: '点都德 中海环宇荟店', google: '838 Huangpi Rd S, Huangpu', memo: '딤섬 (홍미창펀·하가우), 마당루역 인근' },
+  dtfXtd:    { ko: '딘타이펑 신천지점', zh: '鼎泰丰(新天地店)', addr: '上海市黄浦区兴业路123弄5号102-103号', memo: '매일 10:00~22:00, 실패 없는 위생·서비스' },
+  taotaoju:  { ko: '타오타오쥐 신천지점', zh: '陶陶居酒家(新天地店)', addr: '上海市黄浦区太仓路181弄17号', memo: '정통 광둥 노포 (피크 대기 잦음)' },
+  tianzifang:{ ko: '티엔즈팡', zh: '田子坊', google: 'Tianzifang' },
+  wukang:    { ko: '우캉맨션', zh: '武康大楼', google: 'Wukang Mansion', memo: '1층 老麦咖啡馆은 앉아 쉬기 불편 — 구경만' },
+  jingan:    { ko: '정안사', zh: '静安寺', google: "Jing'an Temple", memo: '07:30~17:00 / 입장 30위안' },
+  yongfu:    { ko: '용푸샤오셴 정안 케리센터점', zh: '甬府小鲜(静安嘉里中心店)', addr: '上海市静安区延安中路1238号 南座S4-01室', memo: '담백한 해산물·저장 요리, 룸 보유, 인당 ~244위안 / ※구글맵 翠园 핀과 호실 충돌 — 고덕으로 확인' },
+  renhe:     { ko: '런허관 위위안루점', zh: '人和馆·上海菜(愚园路店)', addr: '上海市静安区愚园路142号', memo: '10:30~14:00 / 16:30~21:00, 상하이 요리·게살 비빔밥 / ※구글맵 肇嘉浜路점 혼동 주의' },
+  yuxingji:  { ko: '위싱지 난징시루점', zh: '裕兴记(南京西路店)', addr: '上海市静安区威海路830号', memo: '가벼운 게살면 전문' },
+  xiesanbao: { ko: '셰싼바오 인민광장점', zh: '蟹叁寳·蟹家宴(人民广场店)', amap: '蟹叁寳 人民广场', memo: '天津路 인근 / 게살 비빔밥 인당 ~104위안 / 평일 11:00~22:00, 주말 10:00~16:00·17:00~22:00' },
+  newworld:  { ko: '신세계성 (뉴월드)', zh: '新世界城', addr: '上海市黄浦区南京西路2-68号 新世界城', memo: '실내 식당가 — 완탕·국수·딤섬 가볍게' },
+  ifc:       { ko: 'IFC 몰', zh: '上海国金中心商场', google: 'IFC Mall Shanghai', memo: '10:00~22:00' },
+  dtfIfc:    { ko: '딘타이펑 IFC점', zh: '鼎泰丰(上海国金中心店)', addr: '上海市浦东新区世纪大道8号 国金中心D座LG1-17', memo: '11:00~15:00 / 16:30~21:00 안내 · 샤오롱바오·볶음밥' },
+  zhengdou:  { ko: '정더우 죽면전문점 IFC점', zh: '正斗粥面专家(国金中心IFC店)', addr: '上海市浦东新区世纪大道8号 国金中心', memo: '부드러운 죽·완탕면 (층수·시간 고덕 확인)' },
+  liyuan:    { ko: '리위안 IFC점', zh: '利苑(上海国金中心店)', addr: '上海市浦东新区世纪大道8号 国金中心', memo: '광둥 딤섬·해산물 명가 (층수·시간 고덕 확인)' },
+  pearl:     { ko: '동방명주 (외부)', zh: '东方明珠广播电视塔', apple: '东方明珠', google: 'Oriental Pearl Tower' },
+  ljzgreen:  { ko: '루자쭈이 중앙녹지', zh: '陆家嘴中心绿地', google: 'Lujiazui Central Green Space' },
+  hkri:      { ko: '싱예 타이구후이', zh: '兴业太古汇', google: 'HKRI Taikoo Hui' },
+  cuiyuan:   { ko: '취이위안 타이구후이점', zh: '翠园(兴业太古汇店)', addr: '上海市静安区南京西路789号 兴业太古汇中区LG1层', memo: '평일 11:00~15:00·17:30~22:00 / 주말 10:00~15:30·17:30~22:00 / ※현존 여부 고덕 확인' },
+  dtfHkri:   { ko: '딘타이펑 타이구후이점 / 화푸', zh: '鼎泰丰(兴业太古汇店)', addr: '上海市静安区南京西路789号 兴业太古汇', memo: '대기 적고 깔끔한 중식 / 같은 몰 「华府」(항저우 요리)도 대안' },
+  museum:    { ko: '상하이박물관 동관', zh: '上海博物馆东馆', addr: '上海市浦东新区世纪大道1952号', memo: '10:00~18:00 (17:00 입장 마감) / 일반 관람 예약 불필요, 체험관만 예약 / 2호선 上海科技馆站 / ※화요일 휴관' },
+  langham:   { ko: '신천지 랭엄 로비 라운지', zh: '新天地朗廷酒店 凯旋大堂酒廊', addr: '上海市黄浦区马当路99号', memo: '일~목 06:30~00:00 / 임시정부 바로 앞' },
+  songfang:  { ko: '쑹팡 찻집', zh: '宋芳茶馆', addr: '上海市徐汇区永嘉路227号', memo: '09:00~21:30 / 1930년대 가옥, 프랑스·중국차' },
+  yinxi:     { ko: '인시 찻집', zh: '隐溪茶馆', addr: '上海市徐汇区余庆路17号', memo: '차분한 좌석형 다관 (시간 고덕 확인)' },
+  shangri:   { ko: '정안 샹그릴라 로비 라운지', zh: '静安香格里拉 大堂酒廊', addr: '上海市静安区延安中路1218号', memo: '08:00~00:00 / 정안사 관람 후 휴식 최적' },
+  sinan:     { ko: '시난 맨션', zh: '思南公馆', google: 'Sinan Mansions' },
+  wysh:      { ko: 'WYSH 페이위에리', zh: 'WYSH翡悦里', addr: '武夷路168号', google: '168 Wuyi Rd, Changning' },
+  qzNjd66:   { ko: '칭즈 난징동루점 (66호)', zh: '青稚护手霜(上海南京东路店)', addr: '上海市黄浦区南京东路66号', apple: '青稚护手霜 南京东路66号', google: '66 Nanjing Rd E, Huangpu', memo: '난징동루역 7번 출구 도보 약 7분' },
+  qzNjd558:  { ko: '칭즈 난징동루 (558호)', zh: '青稚护手霜', addr: '上海市黄浦区南京东路558号', apple: '南京东路558号', google: '558 Nanjing Rd E, Huangpu', memo: '보행자거리 내 안내 주소' },
+  qzYuyuan:  { ko: '칭즈 예원', zh: '青稚护手霜 豫园', google: 'Yuyuan Old Street', memo: '고덕·애플맵 현장 검색으로 가까운 정품 매장 방문' },
+  qzTzf:     { ko: '칭즈 티엔즈팡 1호점', zh: '青稚护手霜(上海田子坊一店)', addr: '上海市黄浦区泰康路2弄3-6号', apple: '青稚护手霜 田子坊', google: 'Tianzifang', memo: '※田子坊三店은 폐업 표시 주의' },
+  qzAnfu:    { ko: '칭즈 안푸루 2호점', zh: '青稚护手霜(上海安福路二店)', addr: '上海市徐汇区安福路55-57号', apple: '青稚护手霜 安福路55号', google: 'Anfu Road, Xuhui', memo: '09:30~21:30 안내, 안푸루 거리' }
+};
+
+/* ----- 日程（items: time/title/memo[]/move/taxi/places、optional: 余裕時のみ、planB: 雨・寒波・体力低下） ----- */
+const DAYS = [
+  { day: 1, date: '2026-12-28', label: '12/28(월)', title: '외탄 · 북와이탄 · 예원 · 난징동루',
+    items: [
+      { time: '09:45 ~ 10:45', title: '홍차오 공항 T1 도착', memo: ['입국 수속 후 사전 예약 픽업'], move: '픽업 실패 시: 10호선 직통 虹桥1号航站楼站 → 天潼路站', places: ['t1'] },
+      { time: '10:45 ~ 11:20', title: '숙소 도착 · 짐 보관', memo: ['체크인(14:00) 전 무료 짐 보관 — 12층 프론트', '※1층 桔子酒店 프론트 아님!'], places: ['HOTEL'] },
+      { time: '11:30 ~ 13:00', title: '사계민복 (점심)', memo: ['베이징덕 / 10:30 대기표 오픈 — 오픈 직후 받기'], places: ['sijimin'] },
+      { time: '13:00 ~ 14:30', title: '외백도교 · 북와이탄 수변공원 · Manner Coffee', memo: ['강변 평지 산책 / 텀블러 지참 시 커피 5위안 할인'], places: ['northbund', 'manner'] },
+      { time: '14:30 ~ 16:00', title: '숙소 체크인 · 휴식', memo: ['컨디션 따라 충분히 휴식'], places: ['HOTEL'] },
+      { time: '16:20 ~ 17:45', title: '호공관 (이른 저녁)', memo: ['강변 창가 요청 (회화 탭) / 200위안 초과 시 카카오페이'], places: ['hugong'] },
+      { time: '17:50 ~ 19:00', title: '예원 옛거리 야경', memo: ['※월요일은 예원 유료 정원 휴관 — 외부 상점가 조명만 감상', '칭즈 핸드크림 예원 매장 (장소 탭)'], move: '10호선 豫园 ↔ 天潼路 (2정거장)', places: ['yuyuan'] },
+      { time: '19:10 ~ 20:30', title: '외탄 · 난징동루', memo: ['외탄 야경 산책 후 난징동루', '칭즈 난징동루점, 제일식품상점·삼양남화점 간식 쇼핑 (장소 탭)'], places: ['bund', 'njd'] },
+      { time: '20:30 ~', title: '숙소 복귀', memo: ['도보 또는 택시 (吴淞路205号 하차)'], move: '10호선 南京东路 → 天潼路 (1정거장)', places: ['HOTEL'] }
+    ],
+    planB: [
+      { title: '북와이탄 산책 생략 → 실내', places: ['raffles'] },
+      { title: '호공관 전후 대기·휴식', places: ['bfc', 'peace'] },
+      { title: '예원 옛거리 축소 (비 오면 돌바닥 미끄러움) → 찻집 휴식 후 실내 쇼핑', places: ['oldtea', 'firstfood'] }
+    ]
+  },
+  { day: 2, date: '2026-12-29', label: '12/29(화)', title: '임시정부 · 신천지 · 조계지 · 정안사',
+    notice: ['※임시정부 11:30~13:30 점심 휴무 — 오전 관람 필수 (여권 실물!)', '※上海博物馆东馆은 화요일 휴관 — 오늘 가지 말 것'],
+    items: [
+      { time: '09:40 ~ 10:30', title: '대한민국 임시정부 유적지', memo: ['★여권 실물 필수 지참', '입장 20위안 / 11:30~13:30 점심 휴무'], move: '10호선 직통 天潼路 → 一大会址·新天地 (4정거장)', places: ['kpg'] },
+      { time: '10:30 ~ 11:30', title: '신천지 TWINKLE TOWN 연말 거리', memo: ['남·북리 거리 + 新天地时尚 1·2기 실내 연결'], places: ['xintiandi', 'xtdfash'] },
+      { time: '11:30 ~ 12:45', title: '점도덕 (점심)', memo: ['딤섬 (홍미창펀·하가우)', '대기 실패 시: 딘타이펑 신천지점 / 타오타오쥐 (장소 탭)'], places: ['diandude'] },
+      { time: '13:00 ~ 14:00', title: '티엔즈팡', memo: ['골목 구경 (무리 금지) / 칭즈 田子坊一店 (三店 폐업)'], move: '9호선 직통 马当路 → 打浦桥 (1정거장)', places: ['tianzifang', 'qzTzf'] },
+      { time: '14:15 ~ 15:30', title: '우캉맨션 · 안푸루', memo: ['포토존 후 안푸루 산책 / 칭즈 安福路二店'], taxi: true, move: '택시 실패 시: 打浦桥 9호선 → 徐家汇 11호선 환승 → 交通大学', places: ['wukang', 'qzAnfu'] },
+      { time: '15:50 ~ 16:40', title: '정안사', memo: ['07:30~17:00 / 입장 30위안 — 입장 마감 전 도착 (외관 위주도 OK)'], move: '7호선 직통 常熟路 → 静安寺 (1정거장)', places: ['jingan'] },
+      { time: '17:00 ~ 18:30', title: '정안 케리센터 (저녁)', memo: ['甬府小鲜 — 인당 ~244위안, 룸 보유 / 200위안 초과 시 카카오페이', '대기 실패 시: 런허관 / 위싱지 (장소 탭)'], places: ['yongfu'] },
+      { time: '18:30 ~', title: '숙소 복귀', memo: ['택시 (吴淞路205号 하차) 또는 지하철'], move: '2호선 직통 静安寺 → 南京东路 (3정거장) + 도보 약 1.2km', places: ['HOTEL'] }
+    ],
+    optional: { title: '선택 — 여유 있을 때만 추가', places: ['sinan', 'wysh'] },
+    planB: [
+      { title: '신천지 실외 축소 → 실내 + 호텔 라운지', places: ['xtdfash', 'langham'] },
+      { title: '티엔즈팡·우캉루 도보 과감히 스킵 → 一大会址·新天地에서 정안사로 이동해 지하 4몰 실내 연결 구역에서 식사·차·간식·쇼핑 원스톱', places: ['jiuguang', 'reel', 'cpjingan', 'kerry'] }
+    ]
+  },
+  { day: 3, date: '2026-12-30', label: '12/30(수)', title: '우전(乌镇) 당일 투어',
+    notice: ['우전은 야외 수변이라 바람이 강함 — 허리·어깨 핫팩, 우산/방수 겉옷, 미끄럼 방지 신발 필수'],
+    items: [
+      { time: '10:30 ~ 11:50', title: '신세계성 아침·점심', memo: ['실내 식당가에서 완탕·국수·딤섬 가볍게', '莉莲蛋挞 에그타르트 간식'], move: '2호선 직통 南京东路 → 人民广场 (1정거장)', places: ['newworld', 'lilian'] },
+      { time: '12:10', title: '투어 합류 (신세계성 미팅)', memo: ['미팅 장소에 10분 전 도착'], places: ['newworld'] },
+      { time: '16:30', title: '이른 저녁 (투어 포함)', memo: [], places: [] },
+      { time: '19:30', title: '상하이 귀환 → 숙소', memo: ['지치면 야식 외출 없이 숙소 휴식'], places: ['HOTEL'] }
+    ],
+    planB: [
+      { title: '비 오는 날 우전: 실내 찻집·전시관 위주 체류', places: [] },
+      { title: '귀환 후 지치면 외출 없이 숙소 휴식', places: [] }
+    ]
+  },
+  { day: 4, date: '2026-12-31', label: '12/31(목)', title: '루자쭈이 · 난징시루 · 따룬파',
+    notice: ['※연말 밤 외탄·난징동루는 20시 이후 인파 통제 + 택시 마비 — 19:30 이전 숙소 복귀!'],
+    items: [
+      { time: '10:00', title: '숙소 출발 → 푸둥 루자쭈이', memo: ['전날 투어 피로 고려해 여유 출발'], move: '2호선 직통 南京东路 → 陆家嘴 (1정거장)', places: ['ifc'] },
+      { time: '10:30 ~ 12:00', title: 'IFC 몰 (이른 점심)', memo: ['딘타이펑 IFC점 — 점심 피크 전 식사', '대기 실패 시: 정더우 죽면 / 리위안 (장소 탭)'], places: ['dtfIfc', 'ifc'] },
+      { time: '12:00 ~ 13:15', title: '동방명주 외부 · 루자쭈이 중앙녹지', memo: ['낮 마천루 기념사진 + 평지 산책'], places: ['pearl', 'ljzgreen'] },
+      { time: '13:15 ~ 14:00', title: '장위안', memo: ['스쿠먼 역사 건축 거리 산책'], move: '2호선 직통 陆家嘴 → 南京西路 (3정거장)', places: ['zhangyuan'] },
+      { time: '14:00 ~ 16:30', title: '싱예 타이구후이', memo: ['실내 위주 구경·휴식'], places: ['hkri'] },
+      { time: '16:30 ~ 17:45', title: '취이위안 (이른 저녁)', memo: ['※평일 저녁 영업 17:30부터 — 16:30 도착 시 브레이크타임! 대기 또는 백업', '백업: 딘타이펑 타이구후이점 / 화푸 (장소 탭)'], places: ['cuiyuan', 'dtfHkri'] },
+      { time: '18:00 ~ 19:15', title: '따룬파 (장보기)', memo: ['귀국 선물·간식 + 1/1 아침거리 (빵·바나나·두유) / 카카오페이'], move: '南京西路 12호선 → 曲阜路 8호선 환승 → 西藏北路 (1번 출구 도보 350~490m)', places: ['rtmart'] },
+      { time: '19:30 이전', title: '숙소 복귀 · 짐 패킹', memo: ['보조배터리는 기내 전용, 액체류는 위탁 분리'], taxi: true, move: '택시 실패 시: 西藏北路 8호선 → 曲阜路 12호선 환승 → 天潼路 (19:30 이전 출발)', places: ['HOTEL'] }
+    ],
+    planB: [
+      { title: '루자쭈이 야외 녹지 생략 → IFC 몰 실내', places: ['ifc'] },
+      { title: '목요일 실내 문화 대안', places: ['museum'] },
+      { title: '따룬파 이동이 힘들면 → 장보기 축소', places: ['jiuguang', 'firstfood'] }
+    ]
+  },
+  { day: 5, date: '2027-01-01', label: '1/1(금)', title: '신정 귀국',
+    notice: ['신정 연휴 첫날 — 공항 최소 2시간 전 도착'],
+    items: [
+      { time: '07:30 ~ 08:00', title: '체크아웃 → 홍차오 공항 T1', memo: ['집사에게 메시지 통보 후 바로 출발', '사전 예약 공항 샌딩'], move: '샌딩 불발 시: 즉시 10호선 직통 天潼路 → 虹桥1号航站楼 (첫차 05:46, 07:30 이전 출발)', places: ['t1'] },
+      { time: '08:45 ~ 10:55', title: '출국 수속 및 탑승', memo: ['대한항공 10:55 출발 → 14:00 김포 도착'], places: [] }
+    ],
+    planB: [
+      { title: '아침은 전날 마트에서 산 빵·바나나·두유로 해결 (실패 시 T1 출발장 카페)', places: [] }
+    ]
+  }
+];
+
+/* ----- 場所タブ ----- */
+const PLACE_CATS = [
+  { id: 'food',  label: '식당' },
+  { id: 'qz',    label: '칭즈 핸드크림' },
+  { id: 'snack', label: '간식·기념품' },
+  { id: 'mall',  label: '마트·쇼핑몰' },
+  { id: 'tea',   label: '찻집·라운지' }
+];
+
+const FOOD_NOTE = [
+  '영업시간은 변동 가능 — 당일 고덕지도·다중뎬핑으로 최종 확인',
+  '기본 요청: 고수 제외 (不要香菜), 덜 짜고 덜 기름지고 안 맵게 (少油少盐，不要辣) — 회화 탭'
+];
+
+const FOOD = [
+  { when: '1일 차 점심', list: [{ b: '확정', p: 'sijimin' }] },
+  { when: '1일 차 저녁', list: [{ b: '확정', p: 'hugong' }, { b: '백업', p: 'xiesanbao' }] },
+  { when: '2일 차 점심', list: [{ b: '주력', p: 'diandude' }, { b: '백업 1', p: 'dtfXtd' }, { b: '백업 2', p: 'taotaoju' }] },
+  { when: '2일 차 저녁', list: [{ b: '주력', p: 'yongfu' }, { b: '백업 1', p: 'renhe' }, { b: '백업 2', p: 'yuxingji' }] },
+  { when: '3일 차 점심', list: [{ b: '주력', p: 'newworld' }] },
+  { when: '4일 차 점심', list: [{ b: '주력', p: 'dtfIfc' }, { b: '백업 1', p: 'zhengdou' }, { b: '백업 2', p: 'liyuan' }] },
+  { when: '4일 차 저녁', list: [{ b: '주력', p: 'cuiyuan' }, { b: '백업', p: 'dtfHkri' }] }
+];
+
+const QZ = {
+  memo: '365일 생일별 날짜·탄생화 핸드크림 (45g 약 55위안, 미니 10위안, 대용량 약 100위안). 동선상 가장 가까운 1곳만 방문.',
+  warns: [
+    '※유사 매장 많음 — QINGZHI / 青稚 정품 간판 확인!',
+    '※구글맵의 외곽(嘉定区)·오피스(张杨路) 핀 사용 금지. 푸둥 上海东方明珠一店은 폐업.'
+  ],
+  list: [
+    { area: '1일 차 난징동루', p: 'qzNjd66' },
+    { area: '1일 차 난징동루', p: 'qzNjd558' },
+    { area: '1일 차 예원', p: 'qzYuyuan' },
+    { area: '2일 차 티엔즈팡', p: 'qzTzf' },
+    { area: '2일 차 안푸루', p: 'qzAnfu' }
+  ]
+};
+
+const SNACK = [
+  { area: '1일 차 난징동루', p: 'firstfood' },
+  { area: '1일 차 난징동루', p: 'sanyang' },
+  { area: '1·3일 차 인민광장', p: 'intlbake' },
+  { area: '3일 차 인민광장', p: 'lilian' },
+  { area: '2·4일 차 난징시루', p: 'kaisiling' },
+  { area: '2·4일 차 정안·난징시루', p: 'laiyifen' },
+  { area: '2·4일 차 정안·난징시루', p: 'aldi' }
+];
+
+const MALL = [
+  { area: '4일 차 장보기 메인', p: 'rtmart' },
+  { area: '2·4일 차 정안사 (대체)', p: 'jiuguang' },
+  { area: '1일 차 북와이탄 (플랜B)', p: 'raffles' },
+  { area: '1일 차 외탄·예원 (플랜B)', p: 'bfc' },
+  { area: '2일 차 정안사 (플랜B)', p: 'reel' },
+  { area: '2일 차 신천지', p: 'xtdfash' },
+  { area: '4일 차 난징시루', p: 'zhangyuan' }
+];
+
+const TEA = {
+  list: [
+    { area: '1일 차 북와이탄', p: 'manner' },
+    { area: '1일 차 외탄', p: 'peace' },
+    { area: '1일 차 예원', p: 'oldtea' },
+    { area: '2일 차 신천지', p: 'langham' },
+    { area: '2일 차 조계지', p: 'songfang' },
+    { area: '2일 차 우캉루 인근', p: 'yinxi' },
+    { area: '2일 차 정안사', p: 'shangri' }
+  ],
+  note: '※우캉맨션 1층 老麦咖啡馆, 안푸루 13DE MARZO 1층은 오래 앉아 쉬기 불편 — 구경만.'
+};
+
+/* ----- 会話（丁寧語・個人的な理由なし）。お気に入りは中国語文そのものをキーにする ----- */
 const CATS = [
   { id: 'all',  label: '전체' },
-  { id: 'taxi', label: '택시·이동' },
+  { id: 'move', label: '택시·지하철' },
   { id: 'food', label: '식당·주문' },
-  { id: 'pay',  label: '결제·카페' },
-  { id: 'etc',  label: '관광·마트·화장실' },
-  { id: 'more', label: '찻집·핸드크림·우천' },
+  { id: 'shop', label: '결제·마트·상점' },
+  { id: 'etc',  label: '일반·화장실·찻집' },
   { id: 'fav',  label: '⭐즐겨찾기' }
 ];
 
-// モーダル最上部に常に表示する固定オープニング文
-// 宿泊先を見せる時に住所の下へ追加表示（DiDi の乗車確認用・電話番号下4桁）
-const TAIL = { zh: '我的手机尾号是0347。', ko: '제 휴대폰 뒷번호는 0347입니다.' };
-const OPENING = { zh: '您好，我不会说中文。', ko: '안녕하세요, 저는 중국어를 못 합니다.' };
-
-// 丁寧語版（個人的な理由は削除済み）。note は補足（小さく灰色で表示）
 const PHRASES = {
-  taxi: [
-    { id: 'taxi:tail', zh: '您好，我的手机尾号是0347。', ko: '안녕하세요, 제 휴대폰 뒷번호는 0347입니다.', tag: '디디 탑승 확인', note: '읽는 법: 零三四七 (líng sān sì qī · 링 싼 쓰 치)' },
+  move: [
+    { zh: '我的手机尾号是：0347。', ko: '제 휴대폰 번호 뒷자리는 0347입니다.', tag: '디디 탑승 확인', note: '읽는 법: 零三四七 (líng sān sì qī · 링 싼 쓰 치)' },
     { zh: '麻烦您送到这个地址，谢谢您。', ko: '이 주소로 모셔다 주시면 감사하겠습니다.' },
     { zh: '麻烦您在这里停一下，谢谢您。', ko: '여기에서 잠시 세워 주시겠어요? 감사합니다.' },
     { zh: '请问车内可以不要抽烟吗？谢谢您。', ko: '실례지만 차 안에서 담배를 피우지 않아 주실 수 있을까요? 감사합니다.' },
     { zh: '请问后备箱放得下三个大行李箱吗？', ko: '트렁크에 큰 캐리어 3개가 들어갈까요?' },
     { zh: '麻烦您送到虹桥机场一号航站楼（T1）国际出发，谢谢您。', ko: '홍차오 공항 제1터미널(T1) 국제선 출발층으로 부탁드립니다. 감사합니다.' },
-    { zh: '请问往「吴淞路205号恒升半岛国际中心」怎么走？谢谢您。', ko: "실례지만 '우쑹루 205호 헝성 반도 국제센터'로 가려면 어느 쪽으로 가야 하나요? 감사합니다." }
+    { zh: '请问最近的地铁站怎么走？谢谢您。', ko: '가장 가까운 지하철역으로 어떻게 가나요? 감사합니다.' },
+    { zh: '请问这个出口有扶梯或电梯吗？谢谢您。', ko: '이 출구에 에스컬레이터나 엘리베이터가 있나요? 감사합니다.' },
+    { zh: '外面下雨了，请问最近的商场入口或打车点在哪里？谢谢您。', ko: '밖에 비가 오네요. 가장 가까운 쇼핑몰 입구나 택시 타는 곳이 어디인가요? 감사합니다.' }
   ],
   food: [
-    { zh: '我们有三位，请问方便安排安静一点、舒适的座位吗？谢谢您。', ko: '3명입니다. 실례지만 조금 조용하고 편한 자리로 안내해 주실 수 있을까요? 감사합니다.' },
-    { zh: '请问有图片菜单吗？或者可以扫码点餐吗？', ko: '실례지만 사진 메뉴판이 있거나 QR로 주문할 수 있을까요?' },
+    { zh: '我们有三位，请问方便安排安静一点、舒适的座位吗？谢谢您。', ko: '3명입니다. 조용하고 편한 자리로 안내해 주실 수 있을까요? 감사합니다.' },
+    { zh: '我们有三位，请问方便安排靠窗能看到江景的座位吗？非常感谢。', ko: '3명입니다. 강변 창가 자리로 배정해 주시면 대단히 감사하겠습니다.', tag: '호공관' },
+    { zh: '请问四季民福现在还可以取号吗？我们三位，谢谢您。', ko: '지금 사계민복 대기 번호표 받을 수 있을까요? 3명입니다. 감사합니다.', tag: '사계민복' },
+    { zh: '请问有图片菜单吗？或者可以扫码点餐吗？', ko: '사진 메뉴판이 있거나 QR로 주문할 수 있을까요?' },
     { zh: '麻烦您不要放香菜，谢谢您。', ko: '고수는 빼 주시면 감사하겠습니다.' },
     { zh: '麻烦您做得清淡一点，少油少盐，不要辣，谢谢您。', ko: '덜 기름지고 덜 짜게, 안 맵게 조리해 주시면 감사하겠습니다.' },
-    { zh: '请问有温水或热水吗？谢谢您。', ko: '실례지만 미지근한 물이나 따뜻한 물이 있을까요? 감사합니다.' },
+    { zh: '请问有温水或热水吗？谢谢您。', ko: '미지근한 물이나 따뜻한 물이 있을까요? 감사합니다.' },
     { zh: '麻烦您帮我们打包一下，谢谢您。', ko: '남은 음식 포장 부탁드립니다. 감사합니다.' },
-    { zh: '您好，麻烦您帮我们买单，谢谢。', ko: '계산 부탁드립니다. 감사합니다.' },
-    { zh: '我们有三位，请问方便安排靠窗能看到江景的座位吗？非常感谢。', ko: '3명입니다. 강변이 보이는 창가 자리로 배정해 주시면 대단히 감사하겠습니다.', tag: '호공관' },
-    { zh: '请问四季民福现在还可以取号吗？我们三位，谢谢您。', ko: '실례지만 지금 사계민복 대기 번호표 받을 수 있을까요? 3명입니다. 감사합니다.', tag: '사계민복' }
+    { zh: '麻烦您帮我们买单，谢谢您。', ko: '계산 부탁드립니다. 감사합니다.' }
   ],
-  pay: [
+  shop: [
     { zh: '请问可以用支付宝扫码支付吗？', ko: '알리페이 QR 스캔으로 결제할 수 있을까요?' },
-    { zh: '麻烦您扫一下我的付款码，谢谢您。', ko: '제 결제 바코드를 스캔해 주시겠어요? 감사합니다.', tag: '카카오페이 등 바코드 제시' },
-    { zh: '请问可以分开两单付款吗？谢谢您。', ko: '실례지만 두 번에 나눠 결제할 수 있을까요? 감사합니다.', tag: '200위안 초과 분할 결제' },
-    { zh: '我自带了杯子，麻烦您做一杯热美式，谢谢您。', ko: '텀블러를 가져왔습니다. 따뜻한 아메리카노 한 잔 부탁드립니다. 감사합니다.', note: '필요 시 去冰 얼음 빼고 / 少冰 얼음 적게' },
-    { zh: '麻烦您给我一个袋子，谢谢您。', ko: '봉투 하나 주실 수 있을까요? 감사합니다.', note: '비닐 塑料袋 / 종이 纸袋' }
+    { zh: '麻烦您扫一下我的付款码，谢谢您。', ko: '제 결제 바코드를 스캔해 주시겠어요? 감사합니다.', tag: '카카오페이 등 바코드' },
+    { zh: '请问可以分开两单付款吗？谢谢您。', ko: '두 번에 나눠 결제할 수 있을까요? 감사합니다.', tag: '200위안 초과 분할' },
+    { zh: '我自带了杯子，麻烦您做一杯热美式，谢谢您。', ko: '텀블러를 가져왔습니다. 따뜻한 아메리카노 한 잔 부탁드립니다. 감사합니다.', tag: '매너커피' },
+    { zh: '麻烦您给我一个袋子，谢谢您。', ko: '봉투 하나 주실 수 있을까요? 감사합니다.' },
+    { zh: '请问生日护手霜「X月X日」的款式在哪里？可以试闻一下吗？谢谢您。', ko: "'X월 X일' 생일 핸드크림은 어디에 있나요? 향을 맡아볼 수 있을까요? 감사합니다.", tag: '칭즈' },
+    { zh: '请问可以免费刻字或包装成礼盒吗？谢谢您。', ko: '무료 각인이나 선물 포장이 가능할까요? 감사합니다.', tag: '칭즈' },
+    { zh: '请问这个保质期多久？可以带上飞机吗？谢谢您。', ko: '이 제품 유통기한이 얼마나 되나요? 기내 반입이 가능할까요? 감사합니다.' },
+    { zh: '请问大润发超市的出口和打车点在哪里？谢谢您。', ko: '따룬파 마트 출구와 택시 타는 곳이 어디인가요? 감사합니다.' }
   ],
   etc: [
-    { zh: '请问洗手间在哪里？里面有坐便器吗？谢谢您。', ko: '실례지만 화장실이 어디에 있나요? 양변기가 있을까요? 감사합니다.' },
-    { zh: '请问电梯在哪里？谢谢您。', ko: '실례지만 엘리베이터가 어디에 있나요? 감사합니다.' },
-    { zh: '请问今天营业到几点？谢谢您。', ko: '실례지만 오늘 몇 시까지 영업하나요? 감사합니다.' },
-    { zh: '请问可以把这个寄存在这里一会儿吗？谢谢您。', ko: '실례지만 이것을 잠시 맡겨둘 수 있을까요? 감사합니다.' },
-    { zh: '我想用翻译软件给您看文字，可以吗？谢谢您。', ko: '번역기 앱으로 글자를 보여드려도 될까요? 감사합니다.' },
-    { zh: '请问大润发超市的出口和打车点在哪里？谢谢您。', ko: '실례지만 따룬파 마트 출구와 택시 타는 곳이 어디인가요? 감사합니다.' },
-    { zh: '这是我的护照，请问可以参观大韩民国临时政府旧址吗？谢谢您。', ko: '여권 여기 있습니다. 대한민국 임시정부 유적지 관람이 가능할까요? 감사합니다.', tag: '임시정부' }
-  ],
-  more: [
-    { zh: '请问这附近有没有暖和、安静的地方可以坐下喝热茶？谢谢您。', ko: '실례지만 이 근처에 따뜻하고 조용하게 앉아서 차를 마실 만한 곳이 있을까요? 감사합니다.' },
-    { zh: '请问有不苦、口感温和一点的茶吗？比如茉莉花茶或乌龙茶。谢谢您。', ko: '실례지만 쓰지 않고 부드러운 차가 있을까요? 재스민차나 우롱차 같은 종류로요. 감사합니다.' },
+    { zh: '请问洗手间在哪里？里面有坐便器吗？谢谢您。', ko: '화장실이 어디에 있나요? 양변기가 있을까요? 감사합니다.' },
+    { zh: '请问电梯在哪里？谢谢您。', ko: '엘리베이터가 어디에 있나요? 감사합니다.' },
+    { zh: '这是我的护照，请问可以参观大韩民国临时政府旧址吗？谢谢您。', ko: '여권 여기 있습니다. 대한민국 임시정부 유적지 관람이 가능할까요? 감사합니다.', tag: '임시정부' },
+    { zh: '请问有不苦、口感温和一点的茶吗？比如茉莉花茶或乌龙茶。谢谢您。', ko: '쓰지 않고 부드러운 차가 있을까요? 재스민차나 우롱차 같은 종류로요. 감사합니다.' },
     { zh: '麻烦您帮我们续点热水，谢谢您。', ko: '따뜻한 물 조금 더 보충해 주실 수 있을까요? 감사합니다.' },
-    { zh: '请问生日护手霜「X月X日」的款式在哪里？可以试闻一下吗？谢谢您。', ko: "실례지만 'X월 X일' 생일 핸드크림은 어디에 있나요? 향을 먼저 맡아볼 수 있을까요? 감사합니다.", tag: '칭즈' },
-    { zh: '请问可以免费刻字或包装成礼盒吗？谢谢您。', ko: '실례지만 무료 각인이나 선물 포장이 가능할까요? 감사합니다.', tag: '칭즈' },
-    { zh: '我要作为礼物带走，麻烦您帮我单独装袋，谢谢您。', ko: '선물로 가져갈 예정입니다. 봉투에 따로 담아주시면 감사하겠습니다.' },
-    { zh: '请问这个保质期多久？可以带上飞机吗？谢谢您。', ko: '실례지만 이 제품 유통기한이 얼마나 되나요? 기내 반입이 가능할까요? 감사합니다.' },
-    { zh: '外面下雨了，请问最近的商场入口或打车点在哪里？谢谢您。', ko: '밖에 비가 오네요. 실례지만 가장 가까운 쇼핑몰 입구나 택시 타는 곳이 어디인가요? 감사합니다.' }
+    { zh: '我想用翻译软件给您看文字，可以吗？谢谢您。', ko: '번역기 앱으로 글자를 보여드려도 될까요? 감사합니다.' }
   ]
 };
-
-// 周辺スポット（カテゴリ別）。addr があれば住所コピーボタンも出す
-const NEARBY = [
-  {
-    id: 'handcream', label: '핸드크림', title: '🧴 칭즈 핸드크림 (青稚护手霜 / Qingzhi)',
-    memo: '365일 생일별 날짜·탄생화 핸드크림 (45g 약 55위안, 미니 10위안, 대용량 약 100위안). 동선상 가장 가까운 1곳만 방문.',
-    warns: [
-      '※유사 매장 주의 — QINGZHI / 青稚 정품 간판 확인!',
-      '※구글맵의 외곽(嘉定区)·오피스(张杨路) 핀은 동선과 무관하니 사용 금지. 푸둥 上海东方明珠一店은 폐업 표시됨.'
-    ],
-    shops: [
-      { name: '青稚护手霜 (南京东路66号)', area: '1일차 난징동루·외탄', memo: '난징동루역 7번 출구 도보 약 7분', amap: '青稚护手霜(上海南京东路店)', addr: '上海市黄浦区南京东路66号', apple: '青稚护手霜 南京东路66号', google: '66 Nanjing Rd E, Huangpu' },
-      { name: '青稚护手霜 (南京东路558号)', area: '1일차 난징동루', memo: '보행자거리 내 안내 주소', amap: '青稚护手霜', addr: '上海市黄浦区南京东路558号', apple: '南京东路558号', google: '558 Nanjing Rd E, Huangpu' },
-      { name: '青稚护手霜 (上海豫园店)', area: '1일차 예원', memo: '현장 지도 검색으로 가까운 정품 매장 방문', amap: '青稚护手霜 豫园', apple: '青稚护手霜 豫园', google: 'Yuyuan Old Street' },
-      { name: '青稚护手霜 (田子坊店)', area: '2일차 티엔즈팡', memo: '※一店·四店 등 이용 (三店은 폐업 표시 주의)', amap: '青稚护手霜(上海田子坊一店)', addr: '上海市黄浦区泰康路2弄3-6号', apple: '青稚护手霜 田子坊', google: 'Tianzifang' },
-      { name: '青稚护手霜 (安福路二店)', area: '2일차 우캉루 인근', memo: '09:30~21:30 안내, 안푸루 거리', amap: '青稚护手霜(上海安福路二店)', addr: '上海市徐汇区安福路55-57号', apple: '青稚护手霜 安福路55号', google: 'Anfu Road, Xuhui' }
-    ]
-  }
-];
 
 /* =========================================================
    ストレージ（localStorage が使えない環境ではメモリにフォールバック）
@@ -454,11 +643,12 @@ const store = (() => {
    ========================================================= */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const isWarn = (s) => /^[★※]/.test(s || '');
 
-// 'HOTEL' 参照を実際の場所オブジェクトに解決する
-function resolvePlace(p) {
-  if (p === 'HOTEL') return { name: '숙소 (우쑹루 205호)', amap: HOTEL.amap, apple: HOTEL.apple, google: HOTEL.google };
-  return p;
+// 場所キーを実体に解決（'HOTEL' は宿泊先）
+function getPlace(key) {
+  if (key === 'HOTEL') return { ko: '숙소 (吴淞路205号)', zh: HOTEL.zh, amap: HOTEL.amap, apple: HOTEL.apple, google: HOTEL.google, ext: 'tail' };
+  return P[key];
 }
 
 // 端末のローカル日付を YYYY-MM-DD で返す
@@ -511,24 +701,71 @@ async function copyText(text) {
 }
 
 /* =========================================================
+   共通描画パーツ
+   ========================================================= */
+// 場所1件分のコピーボタン＋プレビュー
+function placeBlock(p, opts) {
+  opts = opts || {};
+  const amap = p.amap || p.zh;
+  const apple = p.apple || amap;
+  const btns = [['amap', '고덕/디디', amap]];
+  if (p.addr) btns.push(['addr', '주소', p.addr]);
+  btns.push(['apple', '애플맵', apple]);
+  if (p.google) btns.push(['google', '구글맵', p.google]);
+
+  let h = '<div class="place' + (opts.first ? ' first' : '') + '">';
+  if (opts.title) h += '<div class="pname">' + esc(p.ko) + '</div>';
+  if (opts.memo && p.memo) h += '<p class="pmemo' + (isWarn(p.memo) ? ' warn' : '') + '">' + esc(p.memo) + '</p>';
+  h += '<div class="copyrow c' + btns.length + '">' +
+       btns.map((b) => '<button class="cbtn ' + b[0] + '" data-act="copy" data-v="' + esc(b[2]) + '">' + b[1] + '</button>').join('') + '</div>';
+  const show = p.addr || amap;
+  h += '<div class="preview" data-long="1" data-zh="' + esc(show) + '" data-ko="' + esc(p.ko + ' · ' + p.zh) + '"' + (p.ext ? ' data-ext="' + p.ext + '"' : '') + '>' +
+       '<b>' + esc(p.zh) + '</b>' +
+       (amap !== p.zh ? '<br>고덕 검색: ' + esc(amap) : '') +
+       (p.addr ? '<br>주소: ' + esc(p.addr) : '') +
+       (apple !== amap ? '<br>Apple: ' + esc(apple) : '') +
+       (p.google ? '<br>Google: ' + esc(p.google) : '') +
+       '<span class="hint">길게 누르면 크게 보여주기</span></div>';
+  h += '</div>';
+  return h;
+}
+
+// 場所タブ用カード（バッジ＋名前＋メモ＋ボタン）
+function placeCard(p, badges) {
+  let h = '<div class="card">';
+  if (badges && badges.length) h += '<div class="badges">' + badges.join('') + '</div>';
+  h += '<div class="ptitle">' + esc(p.ko) + '</div><div class="pzhname">' + esc(p.zh) + '</div>';
+  if (p.memo) h += '<p class="memo' + (isWarn(p.memo) ? ' warn' : '') + '">' + esc(p.memo) + '</p>';
+  h += placeBlock(p, { first: true });
+  h += '</div>';
+  return h;
+}
+
+function transitRow(r) {
+  return '<div class="trn"><div class="seg">' + esc(r.seg) + '</div>' +
+    '<div class="orig' + (r.must ? ' must' : '') + '">원래: ' + esc(r.orig) + '</div>' +
+    '<div class="bk">' + esc(r.bk) + '</div></div>';
+}
+
+/* =========================================================
    状態
    ========================================================= */
-const TABS = ['plan', 'talk', 'near', 'info'];
+const TABS = ['plan', 'place', 'talk', 'info'];
 const state = {
   tab: store.get('tab', 'plan'),
   day: store.get('day', 1),
   cat: store.get('cat', 'all'),
-  ncat: store.get('ncat', NEARBY[0].id),
+  pcat: store.get('pcat', 'food'),
   q: ''
 };
-// 旅行期間中なら今日の日次を自動選択
 const TODAY = todayStr();
 const todayDay = DAYS.find((d) => d.date === TODAY);
-if (todayDay) state.day = todayDay.day;
+if (todayDay) state.day = todayDay.day; // 旅行期間中なら今日の日次を自動選択
 if (!DAYS.some((d) => d.day === state.day)) state.day = 1;
+if (state.tab === 'near') state.tab = 'place'; // 旧バージョンのタブ名を移行
 if (!TABS.includes(state.tab)) state.tab = 'plan';
 if (!CATS.some((c) => c.id === state.cat)) state.cat = 'all';
-if (!NEARBY.some((c) => c.id === state.ncat)) state.ncat = NEARBY[0].id;
+if (!PLACE_CATS.some((c) => c.id === state.pcat)) state.pcat = 'food';
 
 /* =========================================================
    タブ切り替え
@@ -544,21 +781,10 @@ function setTab(tab) {
 /* =========================================================
    📅 日程タブ
    ========================================================= */
-function copyButtons(p) {
-  return '<div class="copyrow">' +
-    '<button class="cbtn amap" data-act="copy" data-v="' + esc(p.amap) + '">고덕/디디</button>' +
-    '<button class="cbtn apple" data-act="copy" data-v="' + esc(p.apple) + '">애플맵</button>' +
-    '<button class="cbtn google" data-act="copy" data-v="' + esc(p.google) + '">구글맵</button>' +
-    '</div>';
-}
-
 function renderChips() {
   $('#dayChips').innerHTML = DAYS.map((d) => {
-    const cls = ['chip'];
-    if (d.excluded) cls.push('gray');
-    if (d.day === state.day) cls.push('on');
     const today = d.date === TODAY ? '<span class="today">오늘</span>' : '';
-    return '<button class="' + cls.join(' ') + '" data-act="day" data-day="' + d.day + '">' +
+    return '<button class="chip' + (d.day === state.day ? ' on' : '') + '" data-act="day" data-day="' + d.day + '">' +
       d.day + '일차' + today + '<small>' + esc(d.label) + '</small></button>';
   }).join('');
   const on = $('#dayChips .chip.on');
@@ -567,52 +793,98 @@ function renderChips() {
 
 function renderDay() {
   const d = DAYS.find((x) => x.day === state.day);
-  let h = '';
-  if (d.excluded) {
-    h += '<div class="dayhead"><h2>' + d.day + '일차 · ' + esc(d.label) + '</h2></div>';
-    h += '<div class="card excluded"><div class="big">우전(乌镇) 당일 투어</div><div>별도 진행 — 이 앱의 일정에서 제외됩니다.</div></div>';
-    $('#dayBody').innerHTML = h;
-    return;
-  }
-  h += '<div class="dayhead"><h2>' + esc(d.title) + '</h2><button class="smallbtn" data-act="reset">체크 초기화</button></div>';
-  if (d.notice) h += '<div class="banner">' + esc(d.notice) + '</div>';
+  let h = '<div class="dayhead"><h2>' + esc(d.title) + '</h2><button class="smallbtn" data-act="reset">체크 초기화</button></div>';
+  if (d.notice && d.notice.length) h += '<div class="banner">' + d.notice.map((n) => '<div>' + esc(n) + '</div>').join('') + '</div>';
 
   d.items.forEach((it, i) => {
     const done = !!store.get('done:' + d.day + ':' + i, false);
-    const warn = /^[★※]/.test(it.memo || '');
     h += '<div class="card' + (done ? ' done' : '') + '">';
     h += '<div class="trow"><div class="ttime">' + esc(it.time) + '</div>' +
          '<button class="check" data-act="done" data-i="' + i + '" aria-pressed="' + done + '" aria-label="완료"><span>' + (done ? '✓' : '') + '</span></button></div>';
     h += '<div class="ptitle">' + esc(it.title) + '</div>';
-    if (it.memo) h += '<p class="memo' + (warn ? ' warn' : '') + '">' + esc(it.memo) + '</p>';
-
-    const places = (it.places || []).map(resolvePlace);
-    places.forEach((p) => {
-      h += '<div class="place">';
-      if (places.length > 1) h += '<div class="pname">' + esc(p.name) + '</div>';
-      h += copyButtons(p);
-      h += '<div class="preview" data-long="1" data-zh="' + esc(p.amap) + '" data-ko="' + esc(p.name) + '">' +
-           '<b>' + esc(p.amap) + '</b><br>Apple: ' + esc(p.apple) + '<br>Google: ' + esc(p.google) +
-           '<span class="hint">길게 누르면 기사님께 크게 보여주기</span></div>';
-      h += '</div>';
-    });
+    if (it.taxi) h += '<span class="mustTaxi">🚕 필수 택시 구간</span>';
+    (it.memo || []).forEach((m) => { h += '<p class="memo' + (isWarn(m) ? ' warn' : '') + '">' + esc(m) + '</p>'; });
+    if (it.move) h += '<div class="move">🚇 ' + esc(it.move) + '</div>';
+    const places = (it.places || []).map(getPlace);
+    places.forEach((p, j) => { h += placeBlock(p, { title: places.length > 1, first: j === 0, memo: places.length > 1 }); });
     h += '</div>';
   });
+
+  if (d.optional) {
+    h += '<div class="card"><div class="ptitle" style="font-size:18px">➕ ' + esc(d.optional.title) + '</div>';
+    d.optional.places.forEach((k, j) => { h += placeBlock(getPlace(k), { title: true, first: j === 0, memo: true }); });
+    h += '</div>';
+  }
+
+  if (d.planB && d.planB.length) {
+    h += '<details class="fold rain"><summary>☔ 플랜 B (비·한파·체력 저하)</summary><div class="fbody">';
+    d.planB.forEach((b) => {
+      h += '<div class="card"><div class="ptitle" style="font-size:17px">' + esc(b.title) + '</div>';
+      b.places.forEach((k, j) => { h += placeBlock(getPlace(k), { title: true, first: j === 0, memo: true }); });
+      h += '</div>';
+    });
+    h += '</div></details>';
+  }
+
+  const tr = TRANSIT.filter((r) => r.days.includes(d.day));
+  if (tr.length) {
+    h += '<details class="fold subway"><summary>🚇 택시 실패 시 지하철 백업</summary><div class="fbody">' +
+         tr.map(transitRow).join('') +
+         '<p class="paynote">호출 순서: DiDi → 高德打车 → 큰길·上车点 이동 → 지하철 (숙소·교통 탭)</p></div></details>';
+  }
   $('#dayBody').innerHTML = h;
 }
 
 function renderPlan() { renderChips(); renderDay(); }
 
 /* =========================================================
+   🛍 場所タブ
+   ========================================================= */
+function badgeClass(b) { return b === '확정' ? 'fix' : (b === '주력' ? 'main' : 'bk'); }
+
+function renderPlaces() {
+  $('#placeChips').innerHTML = PLACE_CATS.map((c) =>
+    '<button class="chip' + (c.id === state.pcat ? ' on' : '') + '" data-act="pcat" data-pcat="' + c.id + '">' + esc(c.label) + '</button>'
+  ).join('');
+  const area = (a) => '<span class="area">' + esc(a) + '</span>';
+  let h = '';
+  switch (state.pcat) {
+    case 'food':
+      h += '<div class="ncat">🍽 식당 (주력 + 대기·실패 백업)</div>';
+      FOOD_NOTE.forEach((n) => { h += '<p class="nmemo">' + esc(n) + '</p>'; });
+      FOOD.forEach((g) => {
+        h += '<div class="grouphead">' + esc(g.when) + '</div>';
+        g.list.forEach((x) => { h += placeCard(P[x.p], ['<span class="bdg ' + badgeClass(x.b) + '">' + esc(x.b) + '</span>']); });
+      });
+      break;
+    case 'qz':
+      h += '<div class="ncat">🧴 칭즈 핸드크림 (青稚护手霜)</div><p class="nmemo">' + esc(QZ.memo) + '</p>';
+      QZ.warns.forEach((w) => { h += '<p class="nwarn">' + esc(w) + '</p>'; });
+      QZ.list.forEach((x) => { h += placeCard(P[x.p], [area(x.area)]); });
+      break;
+    case 'snack':
+      h += '<div class="ncat">🥮 간식 · 노포 제과 · 기념품</div>';
+      SNACK.forEach((x) => { h += placeCard(P[x.p], [area(x.area)]); });
+      break;
+    case 'mall':
+      h += '<div class="ncat">🛒 대형마트 · 식품관 · 실내 쇼핑몰</div>';
+      MALL.forEach((x) => { h += placeCard(P[x.p], [area(x.area)]); });
+      break;
+    case 'tea':
+      h += '<div class="ncat">🍵 휴식 · 찻집 · 호텔 라운지</div><p class="nwarn">' + esc(TEA.note) + '</p>';
+      TEA.list.forEach((x) => { h += placeCard(P[x.p], [area(x.area)]); });
+      break;
+  }
+  $('#placeBody').innerHTML = h;
+}
+
+/* =========================================================
    💬 会話タブ
    ========================================================= */
 const ALL_PHRASES = [];
-// 明示 id がない文は「カテゴリ:連番」（明示 id の文は連番に数えない＝既存のお気に入りがずれない）
-Object.keys(PHRASES).forEach((cat) => {
-  let n = 0;
-  PHRASES[cat].forEach((p) => ALL_PHRASES.push(Object.assign({ cat }, p, { id: p.id || cat + ':' + (n++) })));
-});
+Object.keys(PHRASES).forEach((cat) => PHRASES[cat].forEach((p) => ALL_PHRASES.push(Object.assign({ cat }, p))));
 const norm = (s) => String(s || '').replace(/\s+/g, '').toLowerCase();
+const FAV_KEY = 'fav3'; // 中国語文をキーに保存（並び替えに強い）
 
 function renderCats() {
   $('#catChips').innerHTML = CATS.map((c) =>
@@ -621,12 +893,12 @@ function renderCats() {
 }
 
 function renderPhrases() {
-  const fav = store.get('fav2', []);
+  const fav = store.get(FAV_KEY, []);
   const q = norm(state.q);
   const list = ALL_PHRASES.filter((p) => {
-    if (state.cat === 'fav' && !fav.includes(p.id)) return false;
+    if (state.cat === 'fav' && !fav.includes(p.zh)) return false;
     if (state.cat !== 'all' && state.cat !== 'fav' && p.cat !== state.cat) return false;
-    if (q && !(norm(p.zh).includes(q) || norm(p.ko).includes(q) || norm(p.tag).includes(q) || norm(p.note).includes(q))) return false;
+    if (q && ![p.zh, p.ko, p.tag, p.note].some((s) => norm(s).includes(q))) return false;
     return true;
   });
   if (!list.length) {
@@ -634,78 +906,64 @@ function renderPhrases() {
     return;
   }
   $('#plist').innerHTML = list.map((p) => {
-    const on = fav.includes(p.id);
+    const on = fav.includes(p.zh);
     return '<li class="pitem">' +
       '<button class="pbody" data-act="show" data-zh="' + esc(p.zh) + '" data-ko="' + esc(p.ko) + '">' +
         '<div class="pzh">' + esc(p.zh) + '</div><div class="pko">' + esc(p.ko) + '</div>' +
         (p.note ? '<div class="pnote">' + esc(p.note) + '</div>' : '') +
         (p.tag ? '<span class="tag">' + esc(p.tag) + '</span>' : '') +
       '</button>' +
-      '<button class="star" data-act="fav" data-id="' + p.id + '" aria-pressed="' + on + '" aria-label="즐겨찾기">' + (on ? '★' : '☆') + '</button>' +
+      '<button class="star" data-act="fav" data-v="' + esc(p.zh) + '" aria-pressed="' + on + '" aria-label="즐겨찾기">' + (on ? '★' : '☆') + '</button>' +
     '</li>';
   }).join('');
 }
 
 /* =========================================================
-   🛍 周辺タブ
-   ========================================================= */
-function renderNear() {
-  // カテゴリが1つだけならチップ列は隠す
-  $('#nearSticky').hidden = NEARBY.length < 2;
-  $('#nearChips').innerHTML = NEARBY.map((c) =>
-    '<button class="chip' + (c.id === state.ncat ? ' on' : '') + '" data-act="ncat" data-ncat="' + c.id + '">' + esc(c.label) + '</button>'
-  ).join('');
-  const c = NEARBY.find((x) => x.id === state.ncat);
-  let h = '<div class="ncat">' + esc(c.title) + '</div>';
-  if (c.memo) h += '<p class="nmemo">' + esc(c.memo) + '</p>';
-  (c.warns || []).forEach((w) => { h += '<p class="nwarn">' + esc(w) + '</p>'; });
-  c.shops.forEach((s) => {
-    const warn = /^[★※]/.test(s.memo || '');
-    h += '<div class="card">';
-    h += '<span class="area">' + esc(s.area) + '</span>';
-    h += '<div class="ptitle">' + esc(s.name) + '</div>';
-    if (s.memo) h += '<p class="memo' + (warn ? ' warn' : '') + '">' + esc(s.memo) + '</p>';
-    h += '<div class="place">' + copyButtons(s);
-    if (s.addr) h += '<div class="altrow" style="grid-template-columns:1fr"><button class="cbtn amap" data-act="copy" data-v="' + esc(s.addr) + '">고덕/디디 주소로 복사</button></div>';
-    h += '<div class="preview" data-long="1" data-zh="' + esc(s.addr || s.amap) + '" data-ko="' + esc(s.name) + '">' +
-         '<b>' + esc(s.amap) + '</b>' + (s.addr ? '<br>주소: ' + esc(s.addr) : '') +
-         '<br>Apple: ' + esc(s.apple) + '<br>Google: ' + esc(s.google) +
-         '<span class="hint">길게 누르면 크게 보여주기</span></div>';
-    h += '</div></div>';
-  });
-  $('#nearBody').innerHTML = h;
-}
-
-/* =========================================================
-   🏨 宿泊・メモタブ
+   🏨 宿泊・交通タブ
    ========================================================= */
 function renderInfo() {
-  let h = '';
-  h += '<h1>숙소</h1>';
+  let h = '<h1>숙소</h1>';
   h += '<div class="card hotel">';
-  h += '<div class="hlabel">🏨 택시 기사님께 보여줄 주소</div>';
+  h += '<div class="hlabel">🏨 택시 기사님께 보여줄 정문 주소</div>';
   h += '<div class="haddr" data-long="1" data-zh="' + esc(HOTEL.amap) + '" data-ko="숙소 주소" data-ext="tail">' + esc(HOTEL.amap) + '</div>';
-  h += copyButtons(HOTEL);
-  h += '<div class="altrow" style="grid-template-columns:1fr">' +
-       '<button class="cbtn google" data-act="copy" data-v="' + esc(HOTEL.google_alt) + '">구글맵 참고 핀 (호텔명)</button></div>';
+  h += '<div class="copyrow">' +
+       '<button class="cbtn amap" data-act="copy" data-v="' + esc(HOTEL.amap) + '">고덕/디디</button>' +
+       '<button class="cbtn apple" data-act="copy" data-v="' + esc(HOTEL.apple) + '">애플맵</button>' +
+       '<button class="cbtn google" data-act="copy" data-v="' + esc(HOTEL.google) + '">구글맵</button></div>';
+  h += '<div class="altrow"><button class="cbtn google" data-act="copy" data-v="' + esc(HOTEL.google_alt) + '">구글맵 참고 핀 (호텔명)</button></div>';
   h += '<button class="showbtn" data-act="show" data-zh="' + esc(HOTEL.amap) + '" data-ko="숙소: ' + esc(HOTEL.name) + '" data-ext="tail">🚕 기사님께 보여주기</button>';
   h += '<div class="hwarn">⚠️ ' + esc(HOTEL.warning) + '</div>';
-  h += '<div style="margin-top:12px"><div class="hname">' + esc(HOTEL.name) + '</div><div class="hroom">' + esc(HOTEL.room) + '</div></div>';
-  h += '<div class="hsub">🚪 입실 방법</div><ol class="hlist">' + HOTEL.entry.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol>';
+  h += '<div style="margin-top:12px"><div class="hname">' + esc(HOTEL.name) + ' (' + esc(HOTEL.zh) + ')</div><div class="hroom">' + esc(HOTEL.room) + '</div></div>';
+  h += '<div class="hsub">🚪 입실 동선</div><ol class="hlist">' + HOTEL.entry.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol>';
   h += '<div class="hsub">📋 조건</div><ul class="hlist">' + HOTEL.terms.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+  h += '<div class="hsub">🚇 인근 지하철</div><ul class="hlist">' + HOTEL.subway.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>';
   h += '</div>';
 
   // 🔒 非公開情報：端末の localStorage のみに保存（公開リポジトリには含めない）
   h += '<div class="card priv"><div class="hsub" style="margin-top:0">🔒 비공개 정보 <small>이 휴대폰에만 저장</small></div>' +
-       '<label class="plabel">프론트 호실</label><input class="pinput" id="pvRoom" placeholder="예: 12층 ○○○○호" autocomplete="off">' +
+       '<label class="plabel">예약번호</label><input class="pinput" id="pvBooking" inputmode="numeric" placeholder="예약번호 입력" autocomplete="off">' +
+       '<label class="plabel">프론트 호실</label><input class="pinput" id="pvRoom" placeholder="예: 12층 ○○○○室" autocomplete="off">' +
        '<label class="plabel">집사 연락처 (WeChat / WhatsApp)</label><input class="pinput" id="pvTel" type="tel" placeholder="+86 …" autocomplete="off">' +
-       '<button class="cbtn apple" style="width:100%;margin-top:10px" data-act="copytel">연락처 복사</button></div>';
+       '<div class="copyrow c2" style="margin-top:10px">' +
+       '<button class="cbtn apple" data-act="copypv" data-k="pv:booking">예약번호 복사</button>' +
+       '<button class="cbtn apple" data-act="copypv" data-k="pv:tel">연락처 복사</button></div></div>';
 
-  h += '<div class="sec">✈️ 항공편</div>';
-  FLIGHTS.forEach((f) => {
-    h += '<div class="card flight"><div class="fl">' + esc(f.label) + '</div><div class="fno">' + esc(f.no) + '</div>' +
-         '<div class="fdate">' + esc(f.date) + '</div><div class="froute">' + esc(f.route) + '</div><div class="fbag">' + esc(f.baggage) + '</div></div>';
+  h += '<div class="sec">🚕 택시를 못 부를 때</div><div class="card">';
+  TAXI_MANUAL.forEach((s, i) => {
+    h += '<div class="step"><div class="n">' + (i + 1) + '</div><div class="t"><b>' + esc(s.t) + '</b>' + esc(s.d) + '</div></div>';
   });
+  h += '</div>';
+
+  h += '<details class="fold subway"><summary>🚇 전 구간 지하철 백업 표</summary><div class="fbody">';
+  DAYS.forEach((d) => {
+    const rows = TRANSIT.filter((r) => r.days.includes(d.day));
+    if (!rows.length) return;
+    h += '<div class="subhead">' + d.day + '일차 · ' + esc(d.label) + '</div>' + rows.map(transitRow).join('');
+  });
+  h += '</div></details>';
+
+  h += '<div class="sec">🚇 지하철 이용</div><div class="card"><ul class="hlist">' +
+       SUBWAY_INFO.map((x) => '<li' + (isWarn(x) ? ' class="warn"' : '') + '>' + esc(x) + '</li>').join('') + '</ul></div>';
 
   h += '<div class="sec">💳 결제 룰</div>';
   PAYMENT.rules.forEach((r) => {
@@ -713,15 +971,21 @@ function renderInfo() {
   });
   h += '<p class="paynote">' + esc(PAYMENT.note) + '</p>';
 
+  h += '<div class="sec">✈️ 항공편</div>';
+  FLIGHTS.forEach((f) => {
+    h += '<div class="card flight"><div class="fl">' + esc(f.label) + '</div><div class="fno">' + esc(f.no) + '</div>' +
+         '<div class="fdate">' + esc(f.date) + '</div><div class="froute">' + esc(f.route) + '</div></div>';
+  });
+
   h += '<div class="sec">📝 메모</div>';
-  h += '<textarea class="memo-free" id="memo" placeholder="호실 번호·예약번호 등 (이 휴대폰에만 저장, 서버에 올라가지 않음)"></textarea><div class="saved" id="saved"></div>';
+  h += '<textarea class="memo-free" id="memo" placeholder="자유 메모 (이 휴대폰에만 저장, 서버에 올라가지 않음)"></textarea><div class="saved" id="saved"></div>';
 
   h += '<div class="sec">ℹ️ 여행 정보</div>';
-  h += '<div class="card"><div>기간: ' + esc(TRIP.period) + '</div><div>인원: ' + esc(TRIP.people) + '</div><div>스타일: ' + esc(TRIP.style) + '</div></div>';
+  h += '<div class="card"><div>기간: ' + esc(TRIP.period) + '</div><div>인원: ' + esc(TRIP.people) + '</div><div>이동: ' + esc(TRIP.style) + '</div></div>';
 
   $('#infoBody').innerHTML = h;
 
-  [['#pvRoom', 'pv:room'], ['#pvTel', 'pv:tel']].forEach(([sel, key]) => {
+  [['#pvBooking', 'pv:booking'], ['#pvRoom', 'pv:room'], ['#pvTel', 'pv:tel']].forEach(([sel, key]) => {
     const el = $(sel);
     el.value = store.get(key, '');
     el.addEventListener('input', () => store.set(key, el.value));
@@ -754,7 +1018,7 @@ function releaseWake() {
 // 二分探索で枠に収まる最大フォントサイズを求める
 function fitModal() {
   if (!modal.open) return;
-  const stage = $('#mstage'), inner = $('#minner'), zh = $('#mzh'), ko = $('#mko'), op = $('#mopenZh');
+  const stage = $('#mstage'), inner = $('#minner'), zh = $('#mzh'), ko = $('#mko'), ext = $('#mext');
   const sw = stage.clientWidth, sh = stage.clientHeight;
   const W = modal.rot ? sh : sw;
   const H = modal.rot ? sw : sh;
@@ -773,8 +1037,7 @@ function fitModal() {
     }
     el.style.fontSize = best + 'px';
   };
-  fitLine(op, 24, 56); // 固定オープニング文
-  const ext = $('#mext');
+  fitLine($('#mopenZh'), 24, 56); // 固定オープニング文
   if (!ext.hidden) fitLine($('#mextZh'), 22, 48); // 追加行（電話番号下4桁）
   const extH = ext.hidden ? 0 : ext.offsetHeight + 16;
   const availH = H - pad - ko.offsetHeight - 16 - $('#mopen').offsetHeight - 16 - extH;
@@ -829,7 +1092,7 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* =========================================================
-   長押し → 全画面モーダル（日程の中国語住所・ホテル住所）
+   長押し → 全画面モーダル（住所プレビュー・ホテル住所）
    ========================================================= */
 let lp = null;
 document.addEventListener('pointerdown', (e) => {
@@ -862,6 +1125,11 @@ document.addEventListener('click', (e) => {
     case 'copy':
       copyText(t.dataset.v);
       break;
+    case 'copypv': {
+      const v = String(store.get(t.dataset.k, '')).trim();
+      if (v) copyText(v); else toast('먼저 값을 입력하세요');
+      break;
+    }
     case 'day':
       state.day = Number(t.dataset.day);
       store.set('day', state.day);
@@ -883,28 +1151,24 @@ document.addEventListener('click', (e) => {
       renderDay();
       break;
     }
+    case 'pcat':
+      state.pcat = t.dataset.pcat;
+      store.set('pcat', state.pcat);
+      renderPlaces();
+      window.scrollTo(0, 0);
+      break;
     case 'cat':
       state.cat = t.dataset.cat;
       store.set('cat', state.cat);
       renderCats();
       renderPhrases();
       break;
-    case 'ncat':
-      state.ncat = t.dataset.ncat;
-      store.set('ncat', state.ncat);
-      renderNear();
-      break;
     case 'fav': {
-      const fav = store.get('fav2', []);
-      const i = fav.indexOf(t.dataset.id);
-      if (i >= 0) fav.splice(i, 1); else fav.push(t.dataset.id);
-      store.set('fav2', fav.slice());
+      const fav = store.get(FAV_KEY, []);
+      const i = fav.indexOf(t.dataset.v);
+      if (i >= 0) fav.splice(i, 1); else fav.push(t.dataset.v);
+      store.set(FAV_KEY, fav.slice());
       renderPhrases();
-      break;
-    }
-    case 'copytel': {
-      const tel = String(store.get('pv:tel', '')).trim();
-      if (tel) copyText(tel); else toast('먼저 연락처를 입력하세요');
       break;
     }
     case 'show':
@@ -919,9 +1183,9 @@ $('#q').addEventListener('input', (e) => { state.q = e.target.value; renderPhras
    初期化
    ========================================================= */
 renderPlan();
+renderPlaces();
 renderCats();
 renderPhrases();
-renderNear();
 renderInfo();
 setTab(state.tab);
 
