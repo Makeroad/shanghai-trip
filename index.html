@@ -142,6 +142,11 @@ details.fold.subway>summary{color:var(--green)}
 .hwarn{margin-top:12px;color:var(--warn);font-weight:700;font-size:15px}
 .hsub{font-size:16px;font-weight:800;margin:16px 0 6px}
 .hsub small{font-size:12px;font-weight:600;color:var(--sub);margin-left:4px}
+.goods{display:flex;flex-direction:column;gap:6px;margin:6px 0 2px}
+.gbtn{display:block;width:100%;text-align:left;background:#FFF7E0;border:1.5px solid #E8C860;border-radius:10px;padding:8px 12px;color:var(--text);font:inherit}
+.gbtn b{display:block;font-size:17px}
+.gbtn span{font-size:13px;color:var(--sub)}
+.gbtn span::after{content:'  · 탭하면 크게'}
 .hlist{margin:0;padding-left:22px;font-size:16px}
 .hlist li{margin-bottom:4px}
 .hlist li.warn{color:var(--warn);font-weight:700}
@@ -425,7 +430,21 @@ const P = {
   qzNjd558:  { ko: '칭즈 난징동루 (558호)', zh: '青稚护手霜', addr: '上海市黄浦区南京东路558号', apple: '南京东路558号', google: '558 Nanjing Rd E, Huangpu', memo: '보행자거리 내 안내 주소' },
   qzYuyuan:  { ko: '칭즈 예원', zh: '青稚护手霜 豫园', google: 'Yuyuan Old Street', memo: '고덕·애플맵 현장 검색으로 가까운 정품 매장 방문' },
   qzTzf:     { ko: '칭즈 티엔즈팡 1호점', zh: '青稚护手霜(上海田子坊一店)', addr: '上海市黄浦区泰康路2弄3-6号', apple: '青稚护手霜 田子坊', google: 'Tianzifang', memo: '※田子坊三店은 폐업 표시 주의' },
-  qzAnfu:    { ko: '칭즈 안푸루 2호점', zh: '青稚护手霜(上海安福路二店)', addr: '上海市徐汇区安福路55-57号', apple: '青稚护手霜 安福路55号', google: 'Anfu Road, Xuhui', memo: '09:30~21:30 안내, 안푸루 거리' }
+  qzAnfu:    { ko: '칭즈 안푸루 2호점', zh: '青稚护手霜(上海安福路二店)', addr: '上海市徐汇区安福路55-57号', apple: '青稚护手霜 安福路55号', google: 'Anfu Road, Xuhui', memo: '09:30~21:30 안내, 안푸루 거리' },
+  /* インスタ保存スポット（必須ではない候補） */
+  hongkuijia:{ ko: '홍쿠이지아 (마라룽샤)', zh: '红盔甲·小龙虾', amap: '红盔甲', memo: '마라룽샤 + 文昌鸡煲 / 친절 호평, 사이드: 오이무침·옥수수튀김·볶음밥 / 가까운 지점 고덕 검색', goods: [{ zh: '文昌鸡煲', ko: '원창 닭 냄비' }] },
+  xijiade:   { ko: '희가덕 (만두)', zh: '喜家德', amap: '喜家德', memo: '만두 — 숙소 배달 후보 / 피가 두꺼운 편이라 호불호' },
+  dahuchun:  { ko: '대호춘 (군만두)', zh: '大壶春', amap: '大壶春', memo: '밑면만 바삭하게 구운 스타일, 속이 알참 / 가까운 지점 고덕 검색' },
+  zhuangshi: { ko: '장씨네 게살국수', zh: '庄氏隆兴', amap: '庄氏隆兴', memo: '게살국수 — 한국인 입맛 저격 후기 / 가까운 지점 고덕 검색' },
+  holiland:  { ko: '홀리랜드 정대광장점', zh: '好利来(正大广场店)', addr: '上海市浦东新区陆家嘴西路168号 正大广场', google: 'Super Brand Mall', memo: '3F-41/42 Travel 테마점 / 보냉백 제공 후기 — 당일 영업·보냉백 여부 재확인', goods: [{ zh: '奥巧披风卷', ko: '오레오 수건케이크 (캡처가 32위안)' }, { zh: '冰山熔岩', ko: '다크초코 케이크 (캡처가 69위안·티스푼 포함)' }] },
+  amam:      { ko: '아맘 론베이커리 타운 신천지점', zh: '伦敦烘焙小镇 AMAM LONBAKERY TOWN', amap: '伦敦烘焙小镇 新天地', addr: '上海市黄浦区马当路245号 新天地时尚II 1层117/118室', memo: '1층 117/118 · 2층 220 / 신천지 방문 시 선택 — 영업시간 당일 확인' },
+  franzzi:   { ko: '프란찌 (과자)', zh: '法丽兹 Franzzi', amap: '法丽兹', memo: '마트·편의점 과자 브랜드 — 아래 맛 이름을 직원에게 보여주기', goods: [{ zh: '芝士原味黄油曲奇', ko: '치즈 오리지널 버터쿠키' }, { zh: '燕麦紫薯草莓味小丸子', ko: '오트·자색고구마·딸기 (3층, 50g)' }, { zh: '黄油曲奇派 香芋厚乳味', ko: '타로밀크 버터쿠키 파이 (60g)' }, { zh: '雪融黄油曲奇 海盐芝士味', ko: '씨솔트·치즈 슬림쿠키' }] },
+  haoxiang:  { ko: '하오샹라이 (간식 할인점)', zh: '好想来品牌零食', amap: '好想来', memo: '토끼 로고 간식 할인 체인 — 주변에서 보이면 과자·간식 구매용으로 들르기' },
+  dayin:     { ko: '대은서국 우캉점 (🚻 화장실)', zh: '大隐书局·印象武康主题店', addr: '上海市徐汇区淮海中路1834号-1', memo: '우캉맨션 바로 맞은편 / 마그넷 퀄리티 호평 / 🚻 우캉맨션에서 가장 가까운 화장실 포인트' },
+  greentrain:{ ko: '그린트레인 (틴케이스 과자)', zh: '绿皮火车茶礼', amap: '绿皮火车茶礼 南京东路', memo: '난징동루 M&M\'s 앞 초록 기차 매대', goods: [{ zh: '茶语夹心脆 上海限定 茉莉风味', ko: '상하이 한정 자스민 맛 틴케이스 과자' }] },
+  heiseey:   { ko: '헤이시 (향수)', zh: '槐序 Heiseey', amap: '槐序', memo: '복숭아 향 향수 — 가까운 매장 고덕 검색', goods: [{ zh: '波密春桃 30ml', ko: 'BOMI SPRING PEACH 30ml EDP' }] },
+  sidagar:   { ko: '시다거 (텀블러) 정대광장', zh: 'Sidagar 正大广场', amap: 'Sidagar 正大广场', addr: '上海市浦东新区陆家嘴西路168号 正大广场', google: 'Super Brand Mall', memo: '3F — 홀리랜드와 같은 층, 푸둥 이동 시 함께 확인' },
+  jianguo:   { ko: '지엔궈시루 산책', zh: '建国西路', google: 'Jianguo Rd W, Shanghai', memo: '瑞金二路~衡山路 약 2.5km / 步高里·建业里 석고문 골목 인접 / 12월 말 플라타너스 낙엽 시기' }
 };
 
 /* ----- 日程（items: time/title/memo[]/move/taxi/places、optional: 余裕時のみ、planB: 雨・寒波・体力低下） ----- */
@@ -455,12 +474,12 @@ const DAYS = [
       { time: '10:30 ~ 11:30', title: '신천지 TWINKLE TOWN 연말 거리', memo: ['남·북리 거리 + 新天地时尚 1·2기 실내 연결'], places: ['xintiandi', 'xtdfash'] },
       { time: '11:30 ~ 12:45', title: '점도덕 (점심)', memo: ['딤섬 (홍미창펀·하가우)', '대기 실패 시: 딘타이펑 신천지점 / 타오타오쥐 (장소 탭)'], places: ['diandude'] },
       { time: '13:00 ~ 14:00', title: '티엔즈팡', memo: ['골목 구경 (무리 금지) / 칭즈 田子坊一店 (三店 폐업)'], move: '9호선 직통 马当路 → 打浦桥 (1정거장)', places: ['tianzifang', 'qzTzf'] },
-      { time: '14:15 ~ 15:30', title: '우캉맨션 · 안푸루', memo: ['포토존 후 안푸루 산책 / 칭즈 安福路二店'], taxi: true, move: '택시 실패 시: 打浦桥 9호선 → 徐家汇 11호선 환승 → 交通大学', places: ['wukang', 'qzAnfu'] },
+      { time: '14:15 ~ 15:30', title: '우캉맨션 · 안푸루', memo: ['포토존 후 안푸루 산책 / 칭즈 安福路二店', '🚻 화장실: 맞은편 대은서국 (大隐书局)'], taxi: true, move: '택시 실패 시: 打浦桥 9호선 → 徐家汇 11호선 환승 → 交通大学', places: ['wukang', 'dayin', 'qzAnfu'] },
       { time: '15:50 ~ 16:40', title: '정안사', memo: ['07:30~17:00 / 입장 30위안 — 입장 마감 전 도착 (외관 위주도 OK)'], move: '7호선 직통 常熟路 → 静安寺 (1정거장)', places: ['jingan'] },
       { time: '17:00 ~ 18:30', title: '정안 케리센터 (저녁)', memo: ['甬府小鲜 — 인당 ~244위안, 룸 보유 / 200위안 초과 시 카카오페이', '대기 실패 시: 런허관 / 위싱지 (장소 탭)'], places: ['yongfu'] },
       { time: '18:30 ~', title: '숙소 복귀', memo: ['택시 (吴淞路205号 하차) 또는 지하철'], move: '2호선 직통 静安寺 → 南京东路 (3정거장) + 도보 약 1.2km', places: ['HOTEL'] }
     ],
-    optional: { title: '선택 — 여유 있을 때만 추가', places: ['sinan', 'wysh'] },
+    optional: { title: '선택 — 여유 있을 때만 추가', places: ['sinan', 'wysh', 'jianguo', 'amam'] },
     planB: [
       { title: '신천지 실외 축소 → 실내 + 호텔 라운지', places: ['xtdfash', 'langham'] },
       { title: '티엔즈팡·우캉루 도보 과감히 스킵 → 一大会址·新天地에서 정안사로 이동해 지하 4몰 실내 연결 구역에서 식사·차·간식·쇼핑 원스톱', places: ['jiuguang', 'reel', 'cpjingan', 'kerry'] }
@@ -567,7 +586,8 @@ const PLACE_CATS = [
   { id: 'snack', label: '간식·기념품' },
   { id: 'mall',  label: '마트·쇼핑몰' },
   { id: 'tea',   label: '찻집·라운지' },
-  { id: 'wz',    label: '우전 서책' }
+  { id: 'wz',    label: '우전 서책' },
+  { id: 'insta', label: '📸 인스타 후보' }
 ];
 
 const FOOD_NOTE = [
@@ -631,6 +651,42 @@ const TEA = {
     { area: '2일 차 정안사', p: 'shangri' }
   ],
   note: '※우캉맨션 1층 老麦咖啡馆, 안푸루 13DE MARZO 1층은 오래 앉아 쉬기 불편 — 구경만.'
+};
+
+/* ----- インスタ保存スポット（必須ではない候補。動線優先） ----- */
+const INSTA = {
+  notes: [
+    '필수 방문 아님 — 근처에 있을 때만 들르는 선택 후보',
+    '영업시간·재고·보냉백 여부·정확한 지점은 당일 고덕지도(AMap)에서 재확인',
+    '확정 동선(1일 차 와이탄 뒷길 · 2일 차 우캉루 조계지 · 3일 차 우전)과 겹치면 동선 우선'
+  ],
+  groups: [
+    { title: '🍽 식당 · 배달', list: [
+      { area: '어디서나 (지점 검색)', p: 'hongkuijia' },
+      { area: '숙소 배달 후보', p: 'xijiade' },
+      { area: '2일 차 점심 주력 · 배달 가능', p: 'diandude' },
+      { area: '어디서나 (지점 검색)', p: 'dahuchun' },
+      { area: '어디서나 (지점 검색)', p: 'zhuangshi' }
+    ] },
+    { title: '🥧 디저트 · 베이커리', list: [
+      { area: '3일 차 신세계성', p: 'lilian' },
+      { area: '4일 차 푸둥 (IFC 옆)', p: 'holiland' },
+      { area: '2일 차 신천지', p: 'amam' }
+    ] },
+    { title: '🍪 마트 · 간식', list: [
+      { area: '마트·편의점', p: 'franzzi' },
+      { area: '보이면 들르기', p: 'haoxiang' }
+    ] },
+    { title: '🎁 기념품 · 쇼핑 · 향수', list: [
+      { area: '2일 차 우캉맨션 맞은편', p: 'dayin' },
+      { area: '1일 차 난징동루', p: 'greentrain' },
+      { area: '매장 검색', p: 'heiseey' },
+      { area: '4일 차 푸둥 (IFC 옆)', p: 'sidagar' }
+    ] },
+    { title: '🚶 산책 · 거리', list: [
+      { area: '2일 차 조계지 여유 시', p: 'jianguo' }
+    ] }
+  ]
 };
 
 /* ----- 会話（丁寧語・個人的な理由なし）。お気に入りは中国語文そのものをキーにする ----- */
@@ -819,6 +875,11 @@ function placeCard(p, badges) {
   if (badges && badges.length) h += '<div class="badges">' + badges.join('') + '</div>';
   h += '<div class="ptitle">' + esc(p.ko) + '</div><div class="pzhname">' + esc(p.zh) + '</div>';
   if (p.memo) h += '<p class="memo' + (isWarn(p.memo) ? ' warn' : '') + '">' + esc(p.memo) + '</p>';
+  if (p.goods) { // 商品名：タップで店員に大きく見せる
+    h += '<div class="goods">' + p.goods.map((g) =>
+      '<button class="gbtn" data-act="show" data-zh="' + esc(g.zh) + '" data-ko="' + esc(g.ko) + '"><b>' + esc(g.zh) + '</b><span>' + esc(g.ko) + '</span></button>'
+    ).join('') + '</div>';
+  }
   h += placeBlock(p, { first: true });
   h += '</div>';
   return h;
@@ -989,6 +1050,14 @@ function renderPlaces() {
       h += '<div class="ncat">🏮 우전 서책 식당·간식·찻집</div><p class="nmemo">※영업시간·가격은 현장·고덕지도로 당일 재확인</p>';
       WZ.food.forEach((x) => { h += placeCard(P[x.p], ['<span class="bdg ' + (x.b.indexOf('1순위') >= 0 ? 'fix' : 'bk') + '">' + esc(x.b) + '</span>']); });
       h += '<div class="grouphead">🎁 특산품</div><div class="card"><ul class="hlist">' + WZ.gifts.map((g) => '<li>' + esc(g) + '</li>').join('') + '</ul></div>';
+      break;
+    case 'insta':
+      h += '<div class="ncat">📸 인스타 저장 스팟 (선택 후보)</div>';
+      INSTA.notes.forEach((n) => { h += '<p class="nmemo">· ' + esc(n) + '</p>'; });
+      INSTA.groups.forEach((g) => {
+        h += '<div class="grouphead">' + esc(g.title) + '</div>';
+        g.list.forEach((x) => { h += placeCard(P[x.p], [area(x.area)]); });
+      });
       break;
     case 'tea':
       h += '<div class="ncat">🍵 휴식 · 찻집 · 호텔 라운지</div><p class="nwarn">' + esc(TEA.note) + '</p>';
