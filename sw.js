@@ -1,6 +1,6 @@
 // 上海旅行アプリ用 Service Worker（https ホスティング時のみ使用）
 // データを更新したら CACHE のバージョンを上げること
-const CACHE = 'trip-v10';
+const CACHE = 'trip-v11';
 const ASSETS = ['./', './index.html'];
 
 // インストール時にアプリ本体をキャッシュ
