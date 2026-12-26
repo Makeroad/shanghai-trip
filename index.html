@@ -94,7 +94,6 @@ details.fold.rain>summary{color:#003FB8}
 details.fold.subway{border-color:#9AD3A8}
 details.fold.subway>summary{color:var(--green)}
 .chips.wrap{flex-wrap:wrap;overflow:visible}
-.wzcard{border:2px solid #E0A800;background:#FFFBEA}
 .subhead{font-size:15px;font-weight:800;color:var(--sub);margin:14px 0 6px}
 
 /* 地下鉄バックアップ行 */
@@ -410,7 +409,7 @@ const TRANSIT = [
   { days: [2], seg: '티엔즈팡 → 우캉맨션', orig: '★필수 택시 1회', must: true, bk: '打浦桥 9호선 → 徐家汇 11호선 환승 → 交通大学站' },
   { days: [2], seg: '안푸루 → 정안사·케리센터 (오후)', orig: '7호선 직통', bk: '7호선 직통 1정거장 常熟路站 → 静安寺站' },
   { days: [2], seg: '정안사 → 숙소 (저녁)', orig: '2호선 직통 (선택 택시)', bk: '2호선 직통 3정거장 静安寺站 → 南京东路站 (도보 약 1.2km)' },
-  { days: [3], seg: '숙소 → 신세계성 미팅 (12:10)', orig: '2호선 직통', bk: '2호선 직통 1정거장 南京东路站 → 人民广场站' },
+  { days: [3], seg: '숙소 ↔ 上海站 (2안·복귀)', orig: '디디 약 15~20분', bk: '지하철은 고덕지도에서 「上海火车站」 검색해 경로 확인' },
   { days: [4], seg: '숙소 → 루자쭈이 IFC (오전)', orig: '2호선 직통', bk: '2호선 직통 1정거장 南京东路站 → 陆家嘴站' },
   { days: [4], seg: '루자쭈이 → 장위안·싱예 타이구후이', orig: '2호선 직통', bk: '2호선 직통 3정거장 陆家嘴站 → 南京西路站' },
   { days: [4], seg: '싱예 타이구후이 → 따룬파 마트', orig: '12→8호선 환승', bk: '南京西路 12호선 → 曲阜路 8호선 환승 → 西藏北路站 (1번 출구 도보 약 350~490m)' },
@@ -458,7 +457,6 @@ const P = {
   renhe:     { ko: '런허관 위위안루점', zh: '人和馆·上海菜(愚园路店)', addr: '上海市静安区愚园路142号', memo: '10:30~14:00 / 16:30~21:00, 상하이 요리·게살 비빔밥 / ※구글맵 肇嘉浜路점 혼동 주의' },
   yuxingji:  { ko: '위싱지 난징시루점', zh: '裕兴记(南京西路店)', addr: '上海市静安区威海路830号', memo: '가벼운 게살면 전문' },
   xiesanbao: { ko: '셰싼바오 인민광장점', zh: '蟹叁寳·蟹家宴(人民广场店)', amap: '蟹叁寳 人民广场', memo: '天津路 인근 / 게살 비빔밥 인당 ~104위안 / 평일 11:00~22:00, 주말 10:00~16:00·17:00~22:00' },
-  newworld:  { ko: '신세계성 (뉴월드)', zh: '新世界城', addr: '上海市黄浦区南京西路2-68号 新世界城', memo: '실내 식당가 — 완탕·국수·딤섬 가볍게' },
   ifc:       { ko: 'IFC 몰', zh: '上海国金中心商场', google: 'IFC Mall Shanghai', memo: '10:00~22:00' },
   dtfIfc:    { ko: '딘타이펑 IFC점', zh: '鼎泰丰(上海国金中心店)', addr: '上海市浦东新区世纪大道8号 国金中心D座LG1-17', memo: '11:00~15:00 / 16:30~21:00 안내 · 샤오롱바오·볶음밥' },
   zhengdou:  { ko: '정더우 죽면전문점 IFC점', zh: '正斗粥面专家(国金中心IFC店)', addr: '上海市浦东新区世纪大道8号 国金中心', memo: '부드러운 죽·완탕면 (층수·시간 고덕 확인)' },
@@ -475,27 +473,13 @@ const P = {
   shangri:   { ko: '정안 샹그릴라 로비 라운지', zh: '静安香格里拉 大堂酒廊', addr: '上海市静安区延安中路1218号', memo: '08:00~00:00 / 정안사 관람 후 휴식 최적' },
   sinan:     { ko: '시난 맨션', zh: '思南公馆', google: 'Sinan Mansions' },
   wysh:      { ko: 'WYSH 페이위에리', zh: 'WYSH翡悦里', addr: '武夷路168号', google: '168 Wuyi Rd, Changning' },
-  wzEast:    { ko: '우전 동책 (东栅)', zh: '乌镇东栅景区', memo: '07:00~18:00 안내 (동절기 17:30 마감 안내도 있음) — 가이드 시간 기준으로 이동' },
-  wzWest:    { ko: '우전 서책 (西栅)', zh: '乌镇西栅景区', memo: '09:00~22:00 개방 / 19:30 집결' },
-  muxin:     { ko: '목심미술관 (선택)', zh: '木心美术馆', amap: '乌镇 木心美术馆', memo: '동절기 09:00~17:00 (폐관 30분 전 매표 마감) / 월요일 휴관 → 12/30(수) 정상 개관 / 통표 30위안·상설전 20위안 (서책 입장권 별도) / 추울 때 실내 대안' },
-  wzDye:     { ko: '초목본색 염색방', zh: '草木本色染坊', amap: '乌镇西栅 草木本色染坊', memo: '전통 남색 염색 천이 걸린 마당' },
-  wzSoy:     { ko: '서창 장원 (간장 공방)', zh: '叙昌酱园', amap: '乌镇西栅 叙昌酱园', memo: '간장 항아리 마당' },
-  wzSmith:   { ko: '역창 대장간', zh: '亦昌冶坊', amap: '乌镇西栅 亦昌冶坊' },
-  wzMarket:  { ko: '수상시장', zh: '水上集市', amap: '乌镇西栅 水上集市', memo: '해 질 녘 블루아워 물길 사진 포인트' },
-  wzDingsheng:{ ko: '정승교', zh: '定升桥', amap: '乌镇西栅 定升桥', memo: '점등 후 야경 포인트' },
-  wzPost:    { ko: '우전 우체국', zh: '乌镇邮局', amap: '乌镇西栅 乌镇邮局', memo: '엽서·스탬프 구경 (운영시간 현장 확인)' },
-  wzZhaoming:{ ko: '소명서원', zh: '昭明书院', amap: '乌镇西栅 昭明书院', memo: '실내 관람 여부는 현장 개방 시간 확인' },
-  wzBailian: { ko: '백련탑 (외관만)', zh: '白莲塔', amap: '乌镇西栅 白莲塔', memo: '※내부 계단이 가파름 — 올라가지 말고 다리·광장에서 조명 켜진 외관만 감상' },
-  minguo:    { ko: '민국시대 레스토랑', zh: '民国时代餐厅', addr: '乌镇西栅水市口118号', memo: '점심 11:00~13:30 / 저녁 17:00~20:30 · 인당 ~118위안 · 전화 0573-88730635 / 홍샤오러우·양고기·술지게미 민물새우, 고풍 실내, 자극 적음' },
-  shusheng:  { ko: '서생 양고기면', zh: '书生羊肉面馆', addr: '乌镇西栅大街216-220号', memo: '10:00~22:00 · 인당 ~50위안 / 홍샤오 양고기면(红烧羊肉面)·양족면, 겨울 국물 — 양고기 호불호 확인' },
-  tongan:    { ko: '통안객잔 허자샤오관', zh: '通安客栈·何家小馆', amap: '乌镇西栅 通安客栈', memo: '강남 중식(江浙菜), 룸·물길 전망 (가격·시간 현장 확인)' },
-  momo:      { ko: '모모더자 (가정식)', zh: '默默的家', amap: '乌镇西栅 默默的家', memo: '현지 가정식(私房菜) — 위치·대기 고덕 확인' },
-  wuma:      { ko: '우마 훈툰', zh: '吴妈馄饨', addr: '乌镇西栅大街425号', memo: '13:00~20:30 (별도 안내 ~22:00) / 신선육 대훈툰(鲜肉大馄饨)·채소 훈툰 — 가벼운 저녁 대용' },
-  jinji:     { ko: '진지 떡집', zh: '锦记糕点铺', addr: '乌镇西栅大街318号', memo: '08:00~21:00 / 정승고(定胜糕)·검은 찹쌀밥(乌米饭)·발고(发糕)' },
-  zilala:    { ko: '쯔라라 튀김집', zh: '滋啦啦油煎铺', addr: '乌镇西栅大街499号', memo: '10:30~20:30 / 무채떡(萝卜丝饼, 과거 공식가 3위안/개)' },
-  qlqBing:   { ko: '차오리차오 샤오빙', zh: '桥里桥烧饼铺', amap: '乌镇西栅 桥里桥烧饼', memo: '매건채 샤오빙(梅干菜烧饼, 과거가 5~6위안/개)' },
-  maolaotai: { ko: '마오라오타이 취두부', zh: '茅老太臭豆腐', amap: '乌镇西栅 茅老太臭豆腐', memo: '水上集市口 인근 / 향 호불호 강함 (도전용)' },
-  qlqTea:    { ko: '차오리차오 찻집', zh: '桥里桥茶楼', addr: '乌镇西栅通济桥东堍', memo: '3개 다리가 겹치는 「桥中桥」 창가 뷰, 국화차(杭白菊茶) 휴식 (시간 현장 확인)' },
+  zhuozheng: { ko: '졸정원', zh: '拙政园', addr: '苏州市姑苏区东北街178号', google: "Humble Administrator's Garden, Suzhou", memo: '동·중·서 3구역 / ★입장 시 3인 여권 실물 필수 / 온라인 티켓 사전 예매 권장' },
+  pingjiang: { ko: '핑장루 역사거리', zh: '平江路历史街区', amap: '苏州 平江路', google: 'Pingjiang Road, Suzhou', memo: '졸정원에서 도보 연계 / 입구~중간 다리 구간 위주로만 왕복' },
+  szMuseum:  { ko: '쑤저우박물관 본관', zh: '苏州博物馆(本馆)', addr: '苏州市姑苏区东北街204号', google: 'Suzhou Museum, 204 Dongbei St', memo: '졸정원 바로 옆 / 수요일 정상 개관 / 예약 잔여석 확인 — 마감 시 서관' },
+  szMuseumW: { ko: '쑤저우박물관 서관 (대안)', zh: '苏州博物馆西馆', amap: '苏州博物馆西馆', google: 'Suzhou Museum West', memo: '무예약 무료 / 본관에서 디디 이동 필요' },
+  shantang:  { ko: '산탕제', zh: '山塘街', amap: '苏州 山塘街', google: 'Shantang Street, Suzhou', memo: '17:00 전후 점등 / 인파 많은 다리보다 운하변 평지 위주 / 18:30 이전 이동' },
+  szStation: { ko: '쑤저우역 (苏州站)', zh: '苏州站', amap: '苏州火车站', google: 'Suzhou Railway Station', memo: '※苏州北站·苏州南站 아님 — 반드시 苏州站' },
+  shStation: { ko: '상하이역 (上海站)', zh: '上海站', amap: '上海火车站', google: 'Shanghai Railway Station', memo: '※上海虹桥站·上海南站 아님' },
   qzNjd66:   { ko: '칭즈 난징동루점 (66호)', zh: '青稚护手霜(上海南京东路店)', addr: '上海市黄浦区南京东路66号', apple: '青稚护手霜 南京东路66号', google: '66 Nanjing Rd E, Huangpu', memo: '난징동루역 7번 출구 도보 약 7분' },
   qzNjd558:  { ko: '칭즈 난징동루 (558호)', zh: '青稚护手霜', addr: '上海市黄浦区南京东路558号', apple: '南京东路558号', google: '558 Nanjing Rd E, Huangpu', memo: '보행자거리 내 안내 주소' },
   qzYuyuan:  { ko: '칭즈 예원', zh: '青稚护手霜 豫园', google: 'Yuyuan Old Street', memo: '고덕·애플맵 현장 검색으로 가까운 정품 매장 방문' },
@@ -558,19 +542,31 @@ const DAYS = [
       { title: '티엔즈팡·우캉루 도보 과감히 스킵 → 一大会址·新天地에서 정안사로 이동해 지하 4몰 실내 연결 구역에서 식사·차·간식·쇼핑 원스톱', places: ['jiuguang', 'reel', 'cpjingan', 'kerry'] }
     ]
   },
-  { day: 3, date: '2026-12-30', label: '12/30(수)', title: '우전(乌镇) 당일 투어 · 서책 야경',
-    notice: ['우전은 야외 수변이라 바람이 강함 — 허리·어깨 핫팩, 우산/방수 겉옷, 미끄럼 방지 신발 필수', '투어 전 체크: 저녁 식사 포함/불포함 → 아래 자유시간 시나리오 선택', '※영업시간·가격은 현장·고덕지도·다중뎬핑으로 당일 재확인'],
-    wuzhen: true,
+  { day: 3, date: '2026-12-30', label: '12/30(수)', title: '쑤저우(苏州) 당일치기',
+    notice: ['날씨: 대체로 흐림, 최고 11°C / 최저 4°C — 08~20시 비 10~15%, 21시~ 약한 비 35% → 21시 전 상하이 복귀', '★3인 여권 실물 필수 (졸정원 입장·고속열차)', '남은 확인: 쑤저우박물관 본관 잔여석 (마감 시 서관) · 졸정원 티켓 · 고속열차 예매 (苏州站)'],
     items: [
-      { time: '10:30 ~ 11:50', title: '신세계성 아침·점심', memo: ['실내 식당가에서 완탕·국수·딤섬 가볍게', '莉莲蛋挞 에그타르트 간식'], move: '2호선 직통 南京东路 → 人民广场 (1정거장)', places: ['newworld', 'lilian'] },
-      { time: '12:10', title: '투어 합류 (신세계성 미팅)', memo: ['미팅 장소에 10분 전 도착'], places: ['newworld'] },
-      { time: '오후 초반', title: '동책(东栅) 주간 관람', memo: ['보통 가이드 인솔 — 가이드 안내 시간 기준으로 이동'], places: ['wzEast'] },
-      { time: '늦은 오후 ~ 밤', title: '서책(西栅) 자유시간 · 야경', memo: ['12월 일몰·점등은 보통 17~18시경 — 점등 맞춰 야경', '동선은 아래 「자유시간 시나리오」에서 선택'], places: ['wzWest'] },
-      { time: '19:30', title: '서책 집결 → 상하이 귀환', memo: ['★집결 주차장 위치를 미리 확인 (회화 탭 「우전」 문장)', '야경 후 출구 복귀는 셔틀 카트(西栅游览车) 추천', '귀환 후 지치면 야식 외출 없이 숙소 휴식'], places: ['HOTEL'] }
+      { time: '07:30 ~ 08:00', title: '숙소 출발', memo: ['1안: 디디 시외 직행 → 졸정원 입구', '2안: 디디로 上海站 (약 15~20분) → 고속열차 苏州站'], places: ['zhuozheng', 'shStation'] },
+      { time: '09:00 ~ 11:10', title: '졸정원', memo: ['동·중·서 3구역 여유 있게 관람 (정자 휴식 포함 약 2시간)', '★입장 시 3인 여권 실물 필수 / 온라인 티켓 사전 예매 권장'], places: ['zhuozheng'] },
+      { time: '11:15 ~ 13:45', title: '점심 · 핑장루', memo: ['졸정원에서 도보 연계', '입구~중간 다리 구간 위주로만 왕복해 보행량 조절'], places: ['pingjiang'] },
+      { time: '14:00 ~ 15:45', title: '쑤저우박물관 본관', memo: ['졸정원 바로 옆, 실내 휴식 겸 관람 (수요일 정상 개관)', '본관 예약 마감 시 → 서관 (무예약 무료, 디디 이동)'], places: ['szMuseum', 'szMuseumW'] },
+      { time: '16:15 ~ 18:30', title: '산탕제 이른 저녁 · 야경', memo: ['17:00 전후 점등 확인', '인파 많은 다리보다 운하변 평지 위주 → 18:30 이전 이동'], places: ['shantang'] },
+      { time: '18:30 ~ 19:30', title: '苏州站 → 상하이 복귀', memo: ['산탕제 → 苏州站 디디 약 10~15분', '고속열차 苏州站 → 上海站 약 30분 (19:00~19:30 출발)', '※苏州北站·苏州南站 아님!', '숙소 도착 20:15~20:30 예상'], places: ['szStation', 'shStation', 'HOTEL'] }
+    ],
+    extra: [
+      { title: '🚄 이동 방식 (택 1)', steps: [
+        { t: '1안 (추천)', d: '갈 때 디디 시외 직행 (졸정원 입구) + 올 때 고속열차 苏州站 → 上海站 (19:00~19:30 출발)' },
+        { t: '2안', d: '왕복 고속열차 上海站 ↔ 苏州站 — 반드시 苏州北站·苏州南站이 아닌 苏州站 선택' },
+        { t: '3안 (백업)', d: '비·추위·체력 저하 시 산탕제 생략 → 16:30 조기 복귀' }
+      ] },
+      { title: '💳 결제 분담 · 준비', steps: [
+        { t: '200위안 초과', d: '일반 식당·매장 → 카카오페이 (200위안 초과 3% 수수료 없음)' },
+        { t: '소액·노점·미지원 QR', d: '알리페이 + Wise' },
+        { t: '필수 지참', d: '3인 여권 실물' }
+      ] }
     ],
     planB: [
-      { title: '비 오는 날: 실내 찻집·전시관 위주 체류 (시나리오 3안 참고)', places: ['muxin', 'qlqTea'] },
-      { title: '귀환 후 지치면 외출 없이 숙소 휴식', places: [] }
+      { title: '비·추위·체력 저하 시: 산탕제 생략 → 16:30 조기 복귀', places: ['szStation'] },
+      { title: '박물관 본관 예약 마감 시 → 서관 (무예약 무료)', places: ['szMuseumW'] }
     ]
   },
   { day: 4, date: '2026-12-31', label: '12/31(목)', title: '루자쭈이 · 난징시루 · 따룬파',
@@ -603,55 +599,6 @@ const DAYS = [
   }
 ];
 
-/* ----- 우전 서책（3日目専用） ----- */
-const WZ = {
-  plans: [
-    { id: '1', label: '1안 저녁 불포함 (추천)', steps: [
-      '염색방·수상시장 산책',
-      '16:50~17:00 民国时代餐厅 저녁 (저녁 영업 17:00~)',
-      '점등 후 定升桥·우체국 야경',
-      '셔틀 카트(西栅游览车, 10위안) 타고 19:30 집결'
-    ] },
-    { id: '2', label: '2안 저녁 포함·소식', steps: [
-      '식당 대기 생략',
-      '滋啦啦 무채떡 + 锦记 정승고 + 吴妈馄饨 나눠 먹기',
-      '桥里桥茶楼에서 따뜻한 차',
-      '야경 후 셔틀 카트로 복귀'
-    ] },
-    { id: '3', label: '3안 강풍·한파', steps: [
-      '17시 전 木心美术馆 실내 관람 (17:00 폐관, 16:30 매표 마감)',
-      '书生羊肉面馆 국물 식사',
-      '나룻배 합승(拼船)으로 앉아서 야경',
-      '셔틀 카트로 복귀'
-    ] }
-  ],
-  route: [
-    { title: '① 목심미술관 (선택 · 추울 때 실내)', places: ['muxin'] },
-    { title: '② 초입 전통 공방 — 염색방 → 간장 공방 → 대장간', places: ['wzDye', 'wzSoy', 'wzSmith'] },
-    { title: '③ 수상시장 → 정승교 (블루아워·야경)', places: ['wzMarket', 'wzDingsheng'] },
-    { title: '④ 우전 우체국', places: ['wzPost'] },
-    { title: '⑤ 소명서원', places: ['wzZhaoming'] },
-    { title: '⑥ 백련탑 — 외관만', places: ['wzBailian'] }
-  ],
-  move: [
-    { t: '셔틀 카트 (西栅游览车)', d: '24시간 운행, 남·북 2개 노선, 비숙박객 10위안/인/회 — 야경 후 출구 복귀 시 강력 추천' },
-    { t: '나룻배 (摇橹船)', d: '07:30~21:30 / 합승(拼船) 약 60위안/인 (75위안 표기도 있어 현장 확인) / 단독 전세(包船) 480위안/척 (최대 8인) / 편도, 중간 하차 불가' }
-  ],
-  food: [
-    { b: '정식 1순위', p: 'minguo' },
-    { b: '정식 대안 1', p: 'shusheng' },
-    { b: '정식 대안 2', p: 'tongan' },
-    { b: '정식 대안 3', p: 'momo' },
-    { b: '간식·국물', p: 'wuma' },
-    { b: '간식 (떡)', p: 'jinji' },
-    { b: '간식 (튀김)', p: 'zilala' },
-    { b: '간식 (화덕빵)', p: 'qlqBing' },
-    { b: '간식 (도전용)', p: 'maolaotai' },
-    { b: '찻집 (휴식)', p: 'qlqTea' }
-  ],
-  gifts: ['姑嫂饼 — 고수빙 과자', '桐乡杭白菊 — 항백국화차', '乌镇三白酒 — 삼백주', '蓝印花布 — 쪽빛 염색 소품']
-};
-
 /* ----- 場所タブ ----- */
 const PLACE_CATS = [
   { id: 'food',  label: '식당' },
@@ -659,7 +606,6 @@ const PLACE_CATS = [
   { id: 'snack', label: '간식·기념품' },
   { id: 'mall',  label: '마트·쇼핑몰' },
   { id: 'tea',   label: '찻집·라운지' },
-  { id: 'wz',    label: '우전 서책' },
   { id: 'insta', label: '📸 인스타 후보' }
 ];
 
@@ -673,7 +619,7 @@ const FOOD = [
   { when: '1일 차 저녁', list: [{ b: '확정', p: 'hugong' }, { b: '백업', p: 'xiesanbao' }, { b: '선택 후보', p: 'feiNjd' }] },
   { when: '2일 차 점심', list: [{ b: '주력', p: 'diandude' }, { b: '백업 1', p: 'dtfXtd' }, { b: '백업 2', p: 'taotaoju' }] },
   { when: '2일 차 저녁', list: [{ b: '주력', p: 'yongfu' }, { b: '백업 1', p: 'renhe' }, { b: '백업 2', p: 'yuxingji' }] },
-  { when: '3일 차 점심', list: [{ b: '주력', p: 'newworld' }, { b: '선택 후보', p: 'feiRaffles' }] },
+  { when: '인민광장 (선택 후보)', list: [{ b: '선택 후보', p: 'feiRaffles' }] },
   { when: '4일 차 점심', list: [{ b: '주력', p: 'dtfIfc' }, { b: '백업 1', p: 'zhengdou' }, { b: '백업 2', p: 'liyuan' }] },
   { when: '4일 차 저녁', list: [{ b: '주력', p: 'cuiyuan' }, { b: '백업', p: 'dtfHkri' }] }
 ];
@@ -696,8 +642,8 @@ const QZ = {
 const SNACK = [
   { area: '1일 차 난징동루', p: 'firstfood' },
   { area: '1일 차 난징동루', p: 'sanyang' },
-  { area: '1·3일 차 인민광장', p: 'intlbake' },
-  { area: '3일 차 인민광장', p: 'lilian' },
+  { area: '인민광장', p: 'intlbake' },
+  { area: '인민광장', p: 'lilian' },
   { area: '2·4일 차 난징시루', p: 'kaisiling' },
   { area: '2·4일 차 정안·난징시루', p: 'laiyifen' },
   { area: '2·4일 차 정안·난징시루', p: 'aldi' }
@@ -731,7 +677,7 @@ const INSTA = {
   notes: [
     '필수 방문 아님 — 근처에 있을 때만 들르는 선택 후보',
     '영업시간·재고·보냉백 여부·정확한 지점은 당일 고덕지도(AMap)에서 재확인',
-    '확정 동선(1일 차 와이탄 뒷길 · 2일 차 우캉루 조계지 · 3일 차 우전)과 겹치면 동선 우선'
+    '확정 동선(1일 차 와이탄 뒷길 · 2일 차 우캉루 조계지 · 3일 차 쑤저우)과 겹치면 동선 우선'
   ],
   groups: [
     { title: '🍽 식당 · 배달', list: [
@@ -742,7 +688,7 @@ const INSTA = {
       { area: '어디서나 (지점 검색)', p: 'zhuangshi' }
     ] },
     { title: '🥧 디저트 · 베이커리', list: [
-      { area: '3일 차 신세계성', p: 'lilian' },
+      { area: '인민광장 신세계성', p: 'lilian' },
       { area: '4일 차 푸둥 (IFC 옆)', p: 'holiland' },
       { area: '2일 차 신천지', p: 'amam' }
     ] },
@@ -769,7 +715,7 @@ const CATS = [
   { id: 'food', label: '식당·주문' },
   { id: 'shop', label: '결제·마트·상점' },
   { id: 'etc',  label: '일반·화장실·찻집' },
-  { id: 'wz',   label: '우전' },
+  { id: 'sz',   label: '쑤저우' },
   { id: 'fav',  label: '⭐즐겨찾기' }
 ];
 
@@ -827,12 +773,12 @@ const PHRASES = {
     { zh: '麻烦您帮我们续点热水，谢谢您。', ko: '따뜻한 물 조금 더 보충해 주실 수 있을까요? 감사합니다.' },
     { zh: '我想用翻译软件给您看文字，可以吗？谢谢您。', ko: '번역기 앱으로 글자를 보여드려도 될까요? 감사합니다.' }
   ],
-  wz: [
-    { zh: '请问西栅游览车在哪里坐？我们要去出口，谢谢您。', ko: '서책 셔틀 카트 어디서 타나요? 출구로 가려고 합니다. 감사합니다.', tag: '셔틀 카트' },
-    { zh: '请问拼船坐摇橹船在哪里买票？谢谢您。', ko: '나룻배 합승 표는 어디서 사나요? 감사합니다.', tag: '나룻배' },
-    { zh: '请问桥里桥茶楼怎么走？谢谢您。', ko: '차오리차오 찻집으로 어떻게 가나요? 감사합니다.' },
-    { zh: '我们有三位，请问有清淡一点的杭白菊茶吗？谢谢您。', ko: '3명입니다. 순한 항백국화차 있을까요? 감사합니다.' },
-    { zh: '请问集合停车场往哪边走？谢谢您。', ko: '집결 주차장으로 가려면 어느 쪽으로 가야 하나요? 감사합니다.', tag: '19:30 집결' }
+  sz: [
+    { zh: '麻烦您送到苏州拙政园门口，谢谢您。', ko: '쑤저우 졸정원 입구까지 부탁드립니다. 감사합니다.', tag: '디디 시외 직행' },
+    { zh: '请问拙政园的入口在哪里？谢谢您。', ko: '졸정원 입구가 어디인가요? 감사합니다.' },
+    { zh: '请问苏州博物馆本馆今天还可以进去吗？谢谢您。', ko: '쑤저우박물관 본관에 오늘 아직 들어갈 수 있나요? 감사합니다.' },
+    { zh: '麻烦您送到苏州站，不是苏州北站，谢谢您。', ko: '쑤저우역(苏州站)으로 부탁드립니다. 쑤저우북역 아닙니다. 감사합니다.', tag: '苏州站' },
+    { zh: '请问去上海站的高铁在哪里检票？谢谢您。', ko: '상하이역 가는 고속열차 개찰구가 어디인가요? 감사합니다.', tag: '고속열차' }
   ]
 };
 
@@ -985,7 +931,6 @@ const state = {
   day: store.get('day', 1),
   cat: store.get('cat', 'all'),
   pcat: store.get('pcat', 'food'),
-  wz: store.get('wz', '1'),
   q: ''
 };
 const TODAY = todayStr();
@@ -1046,7 +991,11 @@ function renderDay() {
     h += '</div>';
   }
 
-  if (d.wuzhen) h += renderWuzhen();
+  (d.extra || []).forEach((x) => {
+    h += '<details class="fold"><summary>' + esc(x.title) + '</summary><div class="fbody"><div class="card">';
+    x.steps.forEach((m, i) => { h += '<div class="step"><div class="n">' + (i + 1) + '</div><div class="t"><b>' + esc(m.t) + '</b>' + esc(m.d) + '</div></div>'; });
+    h += '</div></div></details>';
+  });
 
   if (d.planB && d.planB.length) {
     h += '<details class="fold rain"><summary>☔ 플랜 B (비·한파·체력 저하)</summary><div class="fbody">';
@@ -1068,35 +1017,6 @@ function renderDay() {
 }
 
 function renderPlan() { renderChips(); renderDay(); }
-
-// 우전 서책：シナリオ切替＋平地ルート・移動手段・食事・特産品
-function renderWuzhen() {
-  const cur = WZ.plans.find((x) => x.id === state.wz) || WZ.plans[0];
-  let h = '<div class="card wzcard"><div class="ptitle" style="font-size:19px">🏮 서책 자유시간 시나리오</div>' +
-    '<div class="chips wrap">' + WZ.plans.map((x) =>
-      '<button class="chip' + (x.id === cur.id ? ' on' : '') + '" data-act="wzplan" data-id="' + x.id + '">' + esc(x.label) + '</button>').join('') + '</div>' +
-    '<ol class="hlist" style="margin-top:10px">' + cur.steps.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ol></div>';
-
-  h += '<details class="fold"><summary>🚶 서책 평지 동선</summary><div class="fbody">';
-  WZ.route.forEach((r) => {
-    h += '<div class="card"><div class="ptitle" style="font-size:17px">' + esc(r.title) + '</div>';
-    r.places.forEach((k, j) => { h += placeBlock(P[k], { title: true, first: j === 0, memo: true }); });
-    h += '</div>';
-  });
-  h += '</div></details>';
-
-  h += '<details class="fold"><summary>🛺 체력 세이브 이동 수단</summary><div class="fbody"><div class="card">';
-  WZ.move.forEach((m, i) => { h += '<div class="step"><div class="n">' + (i + 1) + '</div><div class="t"><b>' + esc(m.t) + '</b>' + esc(m.d) + '</div></div>'; });
-  h += '</div></div></details>';
-
-  h += '<details class="fold"><summary>🍜 서책 식당·간식·찻집</summary><div class="fbody">' +
-       WZ.food.map((x) => placeCard(P[x.p], ['<span class="bdg ' + (x.b.indexOf('1순위') >= 0 ? 'fix' : 'bk') + '">' + esc(x.b) + '</span>'])).join('') +
-       '</div></details>';
-
-  h += '<details class="fold"><summary>🎁 우전 특산품</summary><div class="fbody"><div class="card"><ul class="hlist">' +
-       WZ.gifts.map((g) => '<li>' + esc(g) + '</li>').join('') + '</ul></div></div></details>';
-  return h;
-}
 
 /* =========================================================
    🛍 場所タブ
@@ -1130,19 +1050,6 @@ function renderPlaces() {
     case 'mall':
       h += '<div class="ncat">🛒 대형마트 · 식품관 · 실내 쇼핑몰</div>';
       MALL.forEach((x) => { h += placeCard(P[x.p], [area(x.area)]); });
-      break;
-    case 'wz':
-      h += '<div class="ncat">🏮 우전 서책 식당·간식·찻집</div><p class="nmemo">※영업시간·가격은 현장·고덕지도로 당일 재확인</p>';
-      WZ.food.forEach((x) => { h += placeCard(P[x.p], ['<span class="bdg ' + (x.b.indexOf('1순위') >= 0 ? 'fix' : 'bk') + '">' + esc(x.b) + '</span>']); });
-      h += '<div class="grouphead">🎁 특산품</div><div class="card"><ul class="hlist">' + WZ.gifts.map((g) => '<li>' + esc(g) + '</li>').join('') + '</ul></div>';
-      break;
-    case 'insta':
-      h += '<div class="ncat">📸 인스타 저장 스팟 (선택 후보)</div>';
-      INSTA.notes.forEach((n) => { h += '<p class="nmemo">· ' + esc(n) + '</p>'; });
-      INSTA.groups.forEach((g) => {
-        h += '<div class="grouphead">' + esc(g.title) + '</div>';
-        g.list.forEach((x) => { h += placeCard(P[x.p], [area(x.area)]); });
-      });
       break;
     case 'tea':
       h += '<div class="ncat">🍵 휴식 · 찻집 · 호텔 라운지</div><p class="nwarn">' + esc(TEA.note) + '</p>';
@@ -1447,14 +1354,6 @@ document.addEventListener('click', (e) => {
       const d = DAYS.find((x) => x.day === state.day);
       d.items.forEach((_, i) => store.del('done:' + state.day + ':' + i));
       renderDay();
-      break;
-    }
-    case 'wzplan': {
-      state.wz = t.dataset.id;
-      store.set('wz', state.wz);
-      const y = window.scrollY;
-      renderDay();
-      window.scrollTo(0, y);
       break;
     }
     case 'pcat':
