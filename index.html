@@ -409,7 +409,7 @@ const TRANSIT = [
   { days: [2], seg: '티엔즈팡 → 우캉맨션', orig: '★필수 택시 1회', must: true, bk: '打浦桥 9호선 → 徐家汇 11호선 환승 → 交通大学站' },
   { days: [2], seg: '안푸루 → 정안사·케리센터 (오후)', orig: '7호선 직통', bk: '7호선 직통 1정거장 常熟路站 → 静安寺站' },
   { days: [2], seg: '정안사 → 숙소 (저녁)', orig: '2호선 직통 (선택 택시)', bk: '2호선 직통 3정거장 静安寺站 → 南京东路站 (도보 약 1.2km)' },
-  { days: [3], seg: '숙소 ↔ 上海站 (2안·복귀)', orig: '디디 약 15~20분', bk: '지하철은 고덕지도에서 「上海火车站」 검색해 경로 확인' },
+  { days: [3], seg: '숙소 ↔ 上海站 (08:15 출발 / 19:42 도착)', orig: '디디 약 15~20분', bk: '지하철은 고덕지도에서 「上海火车站」 검색해 경로 확인' },
   { days: [4], seg: '숙소 → 루자쭈이 IFC (오전)', orig: '2호선 직통', bk: '2호선 직통 1정거장 南京东路站 → 陆家嘴站' },
   { days: [4], seg: '루자쭈이 → 장위안·싱예 타이구후이', orig: '2호선 직통', bk: '2호선 직통 3정거장 陆家嘴站 → 南京西路站' },
   { days: [4], seg: '싱예 타이구후이 → 따룬파 마트', orig: '12→8호선 환승', bk: '南京西路 12호선 → 曲阜路 8호선 환승 → 西藏北路站 (1번 출구 도보 약 350~490m)' },
@@ -473,10 +473,9 @@ const P = {
   shangri:   { ko: '정안 샹그릴라 로비 라운지', zh: '静安香格里拉 大堂酒廊', addr: '上海市静安区延安中路1218号', memo: '08:00~00:00 / 정안사 관람 후 휴식 최적' },
   sinan:     { ko: '시난 맨션', zh: '思南公馆', google: 'Sinan Mansions' },
   wysh:      { ko: 'WYSH 페이위에리', zh: 'WYSH翡悦里', addr: '武夷路168号', google: '168 Wuyi Rd, Changning' },
-  zhuozheng: { ko: '졸정원', zh: '拙政园', addr: '苏州市姑苏区东北街178号', google: "Humble Administrator's Garden, Suzhou", memo: '동·중·서 3구역 / ★입장 시 3인 여권 실물 필수 / 온라인 티켓 사전 예매 권장' },
+  zhuozheng: { ko: '졸정원', zh: '拙政园', addr: '苏州市姑苏区东北街178号', google: "Humble Administrator's Garden, Suzhou", memo: '★예매 완료 10:30~11:30 / 입장 시 3인 여권 실물 필수 / 동·중·서 3구역' },
   pingjiang: { ko: '핑장루 역사거리', zh: '平江路历史街区', amap: '苏州 平江路', google: 'Pingjiang Road, Suzhou', memo: '졸정원에서 도보 연계 / 입구~중간 다리 구간 위주로만 왕복' },
-  szMuseum:  { ko: '쑤저우박물관 본관', zh: '苏州博物馆(本馆)', addr: '苏州市姑苏区东北街204号', google: 'Suzhou Museum, 204 Dongbei St', memo: '졸정원 바로 옆 / 수요일 정상 개관 / 예약 잔여석 확인 — 마감 시 서관' },
-  szMuseumW: { ko: '쑤저우박물관 서관 (대안)', zh: '苏州博物馆西馆', amap: '苏州博物馆西馆', google: 'Suzhou Museum West', memo: '무예약 무료 / 본관에서 디디 이동 필요' },
+  szMuseum:  { ko: '쑤저우박물관 본관', zh: '苏州博物馆(本馆)', addr: '苏州市姑苏区东北街204号', google: 'Suzhou Museum, 204 Dongbei St', memo: '졸정원 바로 옆 / 예약 14:00~15:00 (13:30 조기 입장 가능)' },
   shantang:  { ko: '산탕제', zh: '山塘街', amap: '苏州 山塘街', google: 'Shantang Street, Suzhou', memo: '17:00 전후 점등 / 인파 많은 다리보다 운하변 평지 위주 / 18:30 이전 이동' },
   szStation: { ko: '쑤저우역 (苏州站)', zh: '苏州站', amap: '苏州火车站', google: 'Suzhou Railway Station', memo: '※苏州北站·苏州南站 아님 — 반드시 苏州站' },
   shStation: { ko: '상하이역 (上海站)', zh: '上海站', amap: '上海火车站', google: 'Shanghai Railway Station', memo: '※上海虹桥站·上海南站 아님' },
@@ -508,7 +507,7 @@ const P = {
 const DAYS = [
   { day: 1, date: '2026-12-28', label: '12/28(월)', title: '외탄 · 북와이탄 · 예원 · 난징동루',
     items: [
-      { time: '09:45 ~ 10:45', title: '홍차오 공항 T1 도착', memo: ['입국 수속 후 사전 예약 픽업'], move: '픽업 실패 시: 10호선 직통 虹桥1号航站楼站 → 天潼路站', places: ['t1'] },
+      { time: '09:45 ~ 10:45', title: '홍차오 공항 T1 도착', memo: ['공항 픽업 10:15 — 정시 픽업 확인 완료', '기사·차량번호는 숙소·교통 탭 🔒 비공개 정보'], move: '픽업 실패 시: 10호선 직통 虹桥1号航站楼站 → 天潼路站', places: ['t1'] },
       { time: '10:45 ~ 11:20', title: '숙소 도착 · 짐 보관', memo: ['체크인(14:00) 전 무료 짐 보관 — 12층 프론트', '※1층 桔子酒店 프론트 아님!'], places: ['HOTEL'] },
       { time: '11:30 ~ 13:00', title: '사계민복 (점심)', memo: ['베이징덕 / 10:30 대기표 오픈 — 오픈 직후 받기'], places: ['sijimin'] },
       { time: '13:00 ~ 14:30', title: '외백도교 · 북와이탄 수변공원 · Manner Coffee', memo: ['강변 평지 산책 / 텀블러 지참 시 커피 5위안 할인'], places: ['northbund', 'manner'] },
@@ -543,30 +542,31 @@ const DAYS = [
     ]
   },
   { day: 3, date: '2026-12-30', label: '12/30(수)', title: '쑤저우(苏州) 당일치기',
-    notice: ['날씨: 대체로 흐림, 최고 11°C / 최저 4°C — 08~20시 비 10~15%, 21시~ 약한 비 35% → 21시 전 상하이 복귀', '★3인 여권 실물 필수 (졸정원 입장·고속열차)', '남은 확인: 쑤저우박물관 본관 잔여석 (마감 시 서관) · 졸정원 티켓 · 고속열차 예매 (苏州站)'],
+    notice: ['★3인 여권 실물 필수 — 기차 탑승은 여권만 (QR·종이표 불필요)', '날씨: 흐림, 최고 11°C / 최저 4°C — 18:00~20:00 약한 비 25% → 접이식 우산 지참', '예약 완료: 졸정원 10:30~11:30 · 쑤저우박물관 본관 14:00~15:00 (13:30 조기 입장 가능) · 기차 왕복 (편명은 🔒 비공개 정보)'],
     items: [
-      { time: '07:30 ~ 08:00', title: '숙소 출발', memo: ['1안: 디디 시외 직행 → 졸정원 입구', '2안: 디디로 上海站 (약 15~20분) → 고속열차 苏州站'], places: ['zhuozheng', 'shStation'] },
-      { time: '09:00 ~ 11:10', title: '졸정원', memo: ['동·중·서 3구역 여유 있게 관람 (정자 휴식 포함 약 2시간)', '★입장 시 3인 여권 실물 필수 / 온라인 티켓 사전 예매 권장'], places: ['zhuozheng'] },
-      { time: '11:15 ~ 13:45', title: '점심 · 핑장루', memo: ['졸정원에서 도보 연계', '입구~중간 다리 구간 위주로만 왕복해 보행량 조절'], places: ['pingjiang'] },
-      { time: '14:00 ~ 15:45', title: '쑤저우박물관 본관', memo: ['졸정원 바로 옆, 실내 휴식 겸 관람 (수요일 정상 개관)', '본관 예약 마감 시 → 서관 (무예약 무료, 디디 이동)'], places: ['szMuseum', 'szMuseumW'] },
-      { time: '16:15 ~ 18:30', title: '산탕제 이른 저녁 · 야경', memo: ['17:00 전후 점등 확인', '인파 많은 다리보다 운하변 평지 위주 → 18:30 이전 이동'], places: ['shantang'] },
-      { time: '18:30 ~ 19:30', title: '苏州站 → 상하이 복귀', memo: ['산탕제 → 苏州站 디디 약 10~15분', '고속열차 苏州站 → 上海站 약 30분 (19:00~19:30 출발)', '※苏州北站·苏州南站 아님!', '숙소 도착 20:15~20:30 예상'], places: ['szStation', 'shStation', 'HOTEL'] }
+      { time: '08:15 ~ 08:25', title: '숙소 출발 → 上海站', memo: ['보안검사·배차 여유 포함한 권장 출발 시간', '디디 목적지: 上海火车站'], taxi: true, places: ['shStation'] },
+      { time: '09:29 → 09:58', title: '기차 上海站 → 苏州站 (29분)', memo: ['★탑승구: 检票口 候车室9', '여권 실물로 개찰'], places: ['shStation', 'szStation'] },
+      { time: '10:30 ~ 11:30', title: '졸정원 (예매 완료)', memo: ['苏州站에서 디디 이동', '동·중·서 3구역, 정자에서 쉬어가며 관람'], taxi: true, places: ['zhuozheng'] },
+      { time: '11:30 ~ 13:30', title: '점심 · 핑장루', memo: ['졸정원에서 도보 연계', '입구~중간 다리 구간 위주로만 왕복해 보행량 조절'], places: ['pingjiang'] },
+      { time: '13:30 ~ 15:00', title: '쑤저우박물관 본관 (예약 완료)', memo: ['예약 14:00~15:00 / 13:30 조기 입장 가능', '졸정원 바로 옆, 실내 휴식 겸 관람'], places: ['szMuseum'] },
+      { time: '15:30 ~ 18:30', title: '산탕제 저녁 · 야경', memo: ['17:00 전후 점등', '인파 많은 다리보다 운하변 평지 위주', '★18:30 전 苏州站으로 출발'], taxi: true, places: ['shantang'] },
+      { time: '19:16 → 19:42', title: '기차 苏州站 → 上海站 (26분)', memo: ['산탕제 → 苏州站 디디 약 10~15분', '★탑승구: 检票口 北一楼1A', '※苏州北站·苏州南站 아님!'], places: ['szStation'] },
+      { time: '19:42 ~', title: '上海站 → 숙소', memo: ['디디 (吴淞路205号 하차)'], taxi: true, places: ['shStation', 'HOTEL'] }
     ],
     extra: [
-      { title: '🚄 이동 방식 (택 1)', steps: [
-        { t: '1안 (추천)', d: '갈 때 디디 시외 직행 (졸정원 입구) + 올 때 고속열차 苏州站 → 上海站 (19:00~19:30 출발)' },
-        { t: '2안', d: '왕복 고속열차 上海站 ↔ 苏州站 — 반드시 苏州北站·苏州南站이 아닌 苏州站 선택' },
-        { t: '3안 (백업)', d: '비·추위·체력 저하 시 산탕제 생략 → 16:30 조기 복귀' }
+      { title: '🚆 기차 정보 (예매 완료)', steps: [
+        { t: '갈 때 09:29 → 09:58', d: '上海站 → 苏州站 / 탑승구 检票口 候车室9' },
+        { t: '올 때 19:16 → 19:42', d: '苏州站 → 上海站 / 탑승구 检票口 北一楼1A' },
+        { t: '탑승', d: '3인 여권 실물로 개찰 (QR·종이표 불필요) / 편명은 숙소·교통 탭 🔒 비공개 정보' }
       ] },
       { title: '💳 결제 분담 · 준비', steps: [
         { t: '200위안 초과', d: '일반 식당·매장 → 카카오페이 (200위안 초과 3% 수수료 없음)' },
         { t: '소액·노점·미지원 QR', d: '알리페이 + Wise' },
-        { t: '필수 지참', d: '3인 여권 실물' }
+        { t: '필수 지참', d: '3인 여권 실물 · 접이식 우산' }
       ] }
     ],
     planB: [
-      { title: '비·추위·체력 저하 시: 산탕제 생략 → 16:30 조기 복귀', places: ['szStation'] },
-      { title: '박물관 본관 예약 마감 시 → 서관 (무예약 무료)', places: ['szMuseumW'] }
+      { title: '비·추위·체력 저하 시: 산탕제 축소 → 일찍 苏州站 대합실에서 휴식 (기차는 19:16 고정, 앞당기려면 표 변경 필요)', places: ['szStation'] }
     ]
   },
   { day: 4, date: '2026-12-31', label: '12/31(목)', title: '루자쭈이 · 난징시루 · 따룬파',
@@ -774,11 +774,12 @@ const PHRASES = {
     { zh: '我想用翻译软件给您看文字，可以吗？谢谢您。', ko: '번역기 앱으로 글자를 보여드려도 될까요? 감사합니다.' }
   ],
   sz: [
-    { zh: '麻烦您送到苏州拙政园门口，谢谢您。', ko: '쑤저우 졸정원 입구까지 부탁드립니다. 감사합니다.', tag: '디디 시외 직행' },
+    { zh: '麻烦您送到拙政园门口，谢谢您。', ko: '졸정원 입구까지 부탁드립니다. 감사합니다.', tag: '苏州站 → 졸정원' },
     { zh: '请问拙政园的入口在哪里？谢谢您。', ko: '졸정원 입구가 어디인가요? 감사합니다.' },
-    { zh: '请问苏州博物馆本馆今天还可以进去吗？谢谢您。', ko: '쑤저우박물관 본관에 오늘 아직 들어갈 수 있나요? 감사합니다.' },
+    { zh: '我们预约了两点，请问现在可以提前入馆吗？谢谢您。', ko: '2시로 예약했는데, 지금 미리 입장할 수 있을까요? 감사합니다.', tag: '박물관 13:30' },
     { zh: '麻烦您送到苏州站，不是苏州北站，谢谢您。', ko: '쑤저우역(苏州站)으로 부탁드립니다. 쑤저우북역 아닙니다. 감사합니다.', tag: '苏州站' },
-    { zh: '请问去上海站的高铁在哪里检票？谢谢您。', ko: '상하이역 가는 고속열차 개찰구가 어디인가요? 감사합니다.', tag: '고속열차' }
+    { zh: '请问候车室9在哪里？谢谢您。', ko: '9번 대합실(候车室9)이 어디인가요? 감사합니다.', tag: '上海站 갈 때' },
+    { zh: '请问北一楼1A检票口怎么走？谢谢您。', ko: '북쪽 1층 1A 개찰구로 어떻게 가나요? 감사합니다.', tag: '苏州站 올 때' }
   ]
 };
 
@@ -1125,6 +1126,8 @@ function renderInfo() {
        '<label class="plabel">예약번호</label><input class="pinput" id="pvBooking" inputmode="numeric" placeholder="예약번호 입력" autocomplete="off">' +
        '<label class="plabel">프론트 호실</label><input class="pinput" id="pvRoom" placeholder="예: 12층 ○○○○室" autocomplete="off">' +
        '<label class="plabel">집사 연락처 (WeChat / WhatsApp)</label><input class="pinput" id="pvTel" type="tel" placeholder="+86 …" autocomplete="off">' +
+       '<label class="plabel">공항 픽업 기사 · 차량번호 (12/28)</label><input class="pinput" id="pvPickup" placeholder="예: ○师傅 / 沪A○○○○○" autocomplete="off">' +
+       '<label class="plabel">쑤저우 기차 편명 (12/30 갈 때 / 올 때)</label><input class="pinput" id="pvTrain" placeholder="예: 갈 때 ○○○ / 올 때 ○○○○" autocomplete="off">' +
        '<div class="copyrow c2" style="margin-top:10px">' +
        '<button class="cbtn apple" data-act="copypv" data-k="pv:booking">예약번호 복사</button>' +
        '<button class="cbtn apple" data-act="copypv" data-k="pv:tel">연락처 복사</button></div></div>';
@@ -1190,7 +1193,7 @@ function renderInfo() {
 
   $('#infoBody').innerHTML = h;
 
-  [['#pvBooking', 'pv:booking'], ['#pvRoom', 'pv:room'], ['#pvTel', 'pv:tel']].forEach(([sel, key]) => {
+  [['#pvBooking', 'pv:booking'], ['#pvRoom', 'pv:room'], ['#pvTel', 'pv:tel'], ['#pvPickup', 'pv:pickup'], ['#pvTrain', 'pv:train']].forEach(([sel, key]) => {
     const el = $(sel);
     el.value = store.get(key, '');
     el.addEventListener('input', () => store.set(key, el.value));
